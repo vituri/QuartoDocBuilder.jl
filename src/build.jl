@@ -25,6 +25,80 @@ function quarto_index(; title::String="")
     write("docs/index.qmd", "---\ntitle: \"$(_yaml_escape(page_title))\"\n---\n\n", readme)
 end
 
+# Only refresh our starter if its body still matches what we wrote.
+# Any manual change (including removing the comment) takes ownership.
+function _write_starter(path, body)
+    if isfile(path)
+        old = read(path, String)
+        parts = match(r"(?s)^(.*)\n<!-- QuartoDocBuilder: ([0-9a-f]{64}) -->\n\z", old)
+        parts === nothing && return false
+        bytes2hex(sha256(parts[1])) == parts[2] || return false
+    end
+    write(path, body, "\n<!-- QuartoDocBuilder: $(bytes2hex(sha256(body))) -->\n")
+    true
+end
+
+function _homepage(config, catalog)
+    title = _sitename(config)
+    readme = isfile("README.md") ? read("README.md", String) : ""
+    readme = replace(readme, r"^# [^\n]*\n+" => "")
+    lead = config.description
+    if isempty(lead)
+        intro = match(r"(?s)^([\p{L}][^\n]*(?:\n[^\n]+)*)(?:\n\n|$)", readme)
+        if intro !== nothing && length(intro[1]) <= 360
+            lead = String(intro[1])
+            readme = replace(readme, intro.match => ""; count=1)
+        else
+            lead = "Julia package documentation"
+        end
+    end
+    primary = isempty(config.get_started) ? "" :
+        "[Get started]($(config.get_started)){.btn .btn-primary}"
+    art = isempty(config.logo) ? "```{=html}\n" * read(joinpath(@__DIR__, "book.svg"), String) * "```" :
+        "![]($(config.logo)){.qdb-book}"
+    heading = replace(replace(replace(title, "&"=>"&amp;"), "<"=>"&lt;"), ">"=>"&gt;")
+    body = """---
+pagetitle: "$(_yaml_escape(title))"
+toc: false
+page-layout: full
+repo-actions: false
+---
+
+::::: {.qdb-home}
+
+:::: {.qdb-intro .grid}
+
+::: {.qdb-lead .g-col-12 .g-col-md-8}
+
+```{=html}
+<header class="quarto-title-block" id="title-block-header"><h1 class="title">$heading</h1></header>
+```
+
+$lead
+
+$primary [API reference](reference.qmd){.btn .btn-outline-primary}
+
+:::
+
+::: {.g-col-12 .g-col-md-4}
+
+$art
+
+:::
+
+::::
+
+$readme
+
+:::::
+"""
+    if _write_starter("docs/index.qmd", _autolink_file_content(body,
+            _reference_index(config.module_name, catalog.pages, "reference");
+            auto=config.autolink, strict=config.strict, source="README.md"))
+        @info "Generated docs/index.qmd"
+    end
+end
+
 """
     quarto_git_ignore(output_dir="site")
 
@@ -306,8 +380,8 @@ $desc
 
     quarto_yaml_from_config(config; force=true, catalog=catalog)
 
-    # Copy README as index with module name as title
-    quarto_index(title=_sitename(config))
+    # Seed a customizable landing page
+    _homepage(config, catalog)
 
     # Generate styles
     quarto_styles_from_config(config)

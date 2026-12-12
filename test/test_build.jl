@@ -361,3 +361,22 @@ end
         @test calls == [(AutolinkSample, false)]
     end
 end
+
+@testset "Editable README landing page" begin
+    with_temp_project() do _
+        write("README.md", "# AutolinkSample\n\nFirst paragraph.\n\n## Usage\n\nTry `alpha_func`.")
+        quarto_build_site(AutolinkSample)
+        page = read("docs/index.qmd", String)
+        @test occursin(".qdb-intro", page)
+        @test occursin("reference/alpha_func.qmd", page)
+        @test count("First paragraph.", page) == 1
+        write("README.md", "# AutolinkSample\n\nSecond paragraph.")
+        quarto_build_site(AutolinkSample)
+        updated = read("docs/index.qmd", String)
+        @test occursin("Second paragraph.", updated)
+        modified = replace(updated, "Second"=>"My own")
+        write("docs/index.qmd", modified)
+        quarto_build_site(AutolinkSample)
+        @test read("docs/index.qmd", String) == modified
+    end
+end

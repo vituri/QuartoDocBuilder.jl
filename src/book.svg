@@ -1,0 +1,20 @@
+<svg class="qdb-book" aria-hidden="true" viewBox="0 0 360 276" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 190 157 262 340 166 204 97Z" fill="currentColor" opacity=".07"/>
+    <path d="M26 171 157 240 333 147 202 80Z" fill="#5041ba" stroke="#423397" stroke-width="6"/>
+    <path d="M26 151V170L157 239V220Z" fill="#9287ec"/>
+    <path d="M158 220V236L329 146V131Z" fill="#ccc9ff"/>
+    <path d="M25 148 157 218 332 126 202 59Z" fill="#7364dc" stroke="#5041ba" stroke-width="5"/>
+    <path d="M202 39 326 105 158 195 34 130Z" fill="#d4d2ff" stroke="#5c50bd" stroke-width="2"/>
+    <path d="M200 26 326 93 158 181 34 116Z" fill="#ebeaff" stroke="#5446b0" stroke-width="2"/>
+    <path d="M34 94 201 7 326 72 158 160Z" fill="#fafaff" stroke="#5446b0" stroke-width="2.4"/>
+    <path d="M124 72 202 31M144 82 220 42M165 92 198 75" stroke="#8681d4" stroke-width="6"/>
+    <path d="M161 132 280 70M223 84 260 64" stroke="#c3bff4" stroke-width="5"/>
+    <g transform="matrix(.93 -.49 .93 .49 86 99)">
+      <circle cy="-12" r="11" fill="#33995b"/>
+      <circle cx="-13" cy="11" r="11" fill="#d34c53"/>
+      <circle cx="13" cy="11" r="11" fill="#9260bc"/>
+    </g>
+    <path d="M238 155 265 141V196L251 191 238 210Z" fill="#f7b146" stroke="#b65a26" stroke-width="1.8"/>
+  </g>
+</svg>

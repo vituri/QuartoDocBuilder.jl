@@ -32,6 +32,7 @@ end
 
 function _navigation(config, catalog)
     nav = _Options()
+    _should_apply_default_styles(config.theme) && (nav["background"] = "light")
     isempty(config.logo) || (nav["logo"] = config.logo)
     left = _Options[]
     if !isempty(config.get_started)
@@ -110,14 +111,17 @@ end
 
 function _html(config)
     theme = config.theme
-    light = isempty(theme.bootswatch) ? "flatly" : theme.bootswatch
+    light = isempty(theme.bootswatch) ? "default" : theme.bootswatch
     style(name) = _has_custom_theme_scss(theme) ? [name, "custom.scss"] : name
     html = _Options(
         "theme"=>theme.dark_mode ? _Options("light"=>style(light), "dark"=>style(get_dark_theme(light))) : style(light),
         "css"=>["styles.css"], "code-copy"=>true, "code-overflow"=>"wrap",
         "anchor-sections"=>true, "preview-links"=>true, "toc"=>true,
         "toc-depth"=>3, "toc-expand"=>true)
-    isempty(theme.code_highlight) || (html["highlight-style"] = theme.code_highlight)
+    if !isempty(theme.code_highlight)
+        html["highlight-style"] = theme.dark_mode && theme.code_highlight == "github" ?
+            _Options("light"=>"github", "dark"=>"github-dark") : theme.code_highlight
+    end
     if config.version.enabled
         push!(html["css"], "version-selector.css")
         html["include-after-body"] = [_Options("text"=>"<script src=\"/version-selector.js\"></script>")]

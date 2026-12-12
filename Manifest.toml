@@ -2,7 +2,7 @@
 
 julia_version = "1.12.5"
 manifest_format = "2.0"
-project_hash = "0854fa309f678b843837a32fa2ef2f895bb2ead3"
+project_hash = "f365a1c9540d10a5a479a7cd6cc070d9ebc8f96e"
 
 [[deps.ArgTools]]
 uuid = "0dad84c5-d112-42e6-8d28-ef12dabb789f"
@@ -140,7 +140,7 @@ uuid = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 version = "1.11.0"
 
 [[deps.QuartoDocBuilder]]
-deps = ["CodecZlib", "Downloads", "Markdown", "OrderedCollections", "REPL", "TOML", "YAML"]
+deps = ["CodecZlib", "Downloads", "Markdown", "OrderedCollections", "REPL", "SHA", "TOML", "YAML"]
 path = "."
 uuid = "164f4f01-dadb-4e86-a767-9a3bba57cbbb"
 version = "0.4.0"

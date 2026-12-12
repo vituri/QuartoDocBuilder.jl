@@ -81,6 +81,7 @@ using REPL
 using TOML
 using OrderedCollections: OrderedDict
 import YAML
+using SHA: sha256
 
 # ============================================================================
 # Configuration (must be loaded first as other modules depend on it)
