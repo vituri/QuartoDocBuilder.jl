@@ -2,522 +2,522 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/tutorials/multiple-sections.html</loc>
-    <lastmod>2026-12-12T18:03:54.179Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.925Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/showcase.html</loc>
-    <lastmod>2026-12-12T18:03:54.179Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/write_inventory.html</loc>
-    <lastmod>2026-12-12T18:04:18.471Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.791Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/starts_with.html</loc>
-    <lastmod>2026-12-12T18:04:18.470Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.790Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/resolve_reference.html</loc>
-    <lastmod>2026-12-12T18:04:18.469Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.789Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/resolve_external_ref.html</loc>
-    <lastmod>2026-12-12T18:04:18.469Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.789Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/register_common_packages.html</loc>
-    <lastmod>2026-12-12T18:04:18.467Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.787Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/read_versions_manifest.html</loc>
-    <lastmod>2026-12-12T18:04:18.454Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.775Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_styles_from_config.html</loc>
-    <lastmod>2026-12-12T18:04:18.444Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.767Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_rebuild_reference.html</loc>
-    <lastmod>2026-12-12T18:04:18.443Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.767Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_news_page.html</loc>
-    <lastmod>2026-12-12T18:04:18.443Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.766Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_index.html</loc>
-    <lastmod>2026-12-12T18:04:18.443Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.765Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_github_action_simple.html</loc>
-    <lastmod>2026-12-12T18:04:18.442Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.765Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_git_ignore.html</loc>
-    <lastmod>2026-12-12T18:04:18.442Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.764Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_docs_project_toml.html</loc>
-    <lastmod>2026-12-12T18:04:18.441Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.764Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_doc_page.html</loc>
-    <lastmod>2026-12-12T18:04:18.441Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.763Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_callout_block.html</loc>
-    <lastmod>2026-12-12T18:04:18.440Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.762Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_build_refpage_grouped.html</loc>
-    <lastmod>2026-12-12T18:04:18.440Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.762Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/parse_news.html</loc>
-    <lastmod>2026-12-12T18:04:18.438Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.761Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/parse_content_selector.html</loc>
-    <lastmod>2026-12-12T18:04:18.433Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.761Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/merge_config.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.760Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/load_inventory.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.759Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/list_external_docs.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.758Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/link_julia_docs.html</loc>
-    <lastmod>2026-12-12T18:04:18.431Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.757Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/is_release_tag.html</loc>
-    <lastmod>2026-12-12T18:04:18.431Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.757Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/is_exported.html</loc>
-    <lastmod>2026-12-12T18:04:18.431Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.756Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/has_news.html</loc>
-    <lastmod>2026-12-12T18:04:18.430Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.755Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/group_objects.html</loc>
-    <lastmod>2026-12-12T18:04:18.430Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.754Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_external_docs_url.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.753Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_current_tag.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.753Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_article_title.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.752Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_article_info.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.752Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/generate_inventory.html</loc>
-    <lastmod>2026-12-12T18:04:18.428Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.751Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/find_undefined_references.html</loc>
-    <lastmod>2026-12-12T18:04:18.428Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.750Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/extract_links_from_file.html</loc>
-    <lastmod>2026-12-12T18:04:18.428Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.750Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/ends_with.html</loc>
-    <lastmod>2026-12-12T18:04:18.427Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.749Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/discover_articles_recursive.html</loc>
-    <lastmod>2026-12-12T18:04:18.426Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.748Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/determine_version_segment.html</loc>
-    <lastmod>2026-12-12T18:04:18.426Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.747Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/detect_repo.html</loc>
-    <lastmod>2026-12-12T18:04:18.426Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.747Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/default_config.html</loc>
-    <lastmod>2026-12-12T18:04:18.425Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.746Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/create_news_template.html</loc>
-    <lastmod>2026-12-12T18:04:18.425Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.746Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/contains.html</loc>
-    <lastmod>2026-12-12T18:04:18.425Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.745Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/check_missing_docstrings.html</loc>
-    <lastmod>2026-12-12T18:04:18.424Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.745Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/check_link.html</loc>
-    <lastmod>2026-12-12T18:04:18.424Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.744Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/build_reference_index.html</loc>
-    <lastmod>2026-12-12T18:04:18.423Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.743Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/autolink_external.html</loc>
-    <lastmod>2026-12-12T18:04:18.410Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.731Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/auto_group_objects.html</loc>
-    <lastmod>2026-12-12T18:04:18.407Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.730Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/VersionConfig.html</loc>
-    <lastmod>2026-12-12T18:04:18.470Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.791Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/SectionConfig.html</loc>
-    <lastmod>2026-12-12T18:04:18.469Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.790Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/ReferenceGroup.html</loc>
-    <lastmod>2026-12-12T18:04:18.454Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.776Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/QuartoConfig.html</loc>
-    <lastmod>2026-12-12T18:04:18.452Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.774Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/NavbarItem.html</loc>
-    <lastmod>2026-12-12T18:04:18.433Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.760Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/LinkCheckReport.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.758Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/Inventory.html</loc>
-    <lastmod>2026-12-12T18:04:18.430Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.755Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/HomeConfig.html</loc>
-    <lastmod>2026-12-12T18:04:18.430Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.755Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/ExternalRef.html</loc>
-    <lastmod>2026-12-12T18:04:18.427Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.749Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/ArticleInfo.html</loc>
-    <lastmod>2026-12-12T18:04:18.399Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.721Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/recipes.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/manual/selectors.html</loc>
-    <lastmod>2026-12-12T18:04:19.493Z</lastmod>
+    <lastmod>2026-12-12T18:26:34.820Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to/organize-reference.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to/homepage.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to/customize-theme.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to/configure.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/explanation/docstring-processing.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/explanation.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/compare.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/explanation/architecture.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to/cross-package-links.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to/deploy-github-pages.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/how-to/import-manual.html</loc>
-    <lastmod>2026-12-12T18:03:54.178Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/index.html</loc>
-    <lastmod>2026-12-12T18:04:21.582Z</lastmod>
+    <lastmod>2026-12-12T18:26:36.889Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/news.html</loc>
-    <lastmod>2026-12-12T18:04:19.494Z</lastmod>
+    <lastmod>2026-12-12T18:26:34.821Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference.html</loc>
-    <lastmod>2026-12-12T18:04:18.112Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.512Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/ExternalDocsRegistry.html</loc>
-    <lastmod>2026-12-12T18:04:18.427Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.749Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/FooterConfig.html</loc>
-    <lastmod>2026-12-12T18:04:18.428Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.751Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/HomeLink.html</loc>
-    <lastmod>2026-12-12T18:04:18.430Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.755Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/InventoryItem.html</loc>
-    <lastmod>2026-12-12T18:04:18.431Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.756Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/LinkCheckResult.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.758Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/NewsVersion.html</loc>
-    <lastmod>2026-12-12T18:04:18.433Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.760Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/QuartoDocBuilder.html</loc>
-    <lastmod>2026-12-12T18:04:18.452Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.775Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/ReferenceIndex.html</loc>
-    <lastmod>2026-12-12T18:04:18.454Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.776Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/ThemeConfig.html</loc>
-    <lastmod>2026-12-12T18:04:18.470Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.790Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/apply_selector.html</loc>
-    <lastmod>2026-12-12T18:04:18.397Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.721Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/autodocs_group.html</loc>
-    <lastmod>2026-12-12T18:04:18.408Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.731Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/autolink_references.html</loc>
-    <lastmod>2026-12-12T18:04:18.422Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.742Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/check_internal_links.html</loc>
-    <lastmod>2026-12-12T18:04:18.424Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.744Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/check_links.html</loc>
-    <lastmod>2026-12-12T18:04:18.424Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.744Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/clear_external_docs.html</loc>
-    <lastmod>2026-12-12T18:04:18.424Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.745Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/create_article_template.html</loc>
-    <lastmod>2026-12-12T18:04:18.425Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.746Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/create_reference_report.html</loc>
-    <lastmod>2026-12-12T18:04:18.425Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.746Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/detect_get_started.html</loc>
-    <lastmod>2026-12-12T18:04:18.426Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.747Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/detect_version.html</loc>
-    <lastmod>2026-12-12T18:04:18.426Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.747Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/discover_articles.html</loc>
-    <lastmod>2026-12-12T18:04:18.426Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.748Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/documentation_coverage.html</loc>
-    <lastmod>2026-12-12T18:04:18.427Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.748Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/extract_links.html</loc>
-    <lastmod>2026-12-12T18:04:18.427Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.750Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/filter_objects.html</loc>
-    <lastmod>2026-12-12T18:04:18.428Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.750Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/format_linkcheck_report.html</loc>
-    <lastmod>2026-12-12T18:04:18.428Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.751Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/generate_versions_manifest.html</loc>
-    <lastmod>2026-12-12T18:04:18.428Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.751Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_article_order.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.752Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_current_branch.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.753Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_dark_theme.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.753Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/get_objects_from_module.html</loc>
-    <lastmod>2026-12-12T18:04:18.429Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.754Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/has_docstring.html</loc>
-    <lastmod>2026-12-12T18:04:18.430Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.754Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/is_const_symbol.html</loc>
-    <lastmod>2026-12-12T18:04:18.431Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.756Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/is_function_symbol.html</loc>
-    <lastmod>2026-12-12T18:04:18.431Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.757Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/is_type_symbol.html</loc>
-    <lastmod>2026-12-12T18:04:18.431Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.757Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/linkify_github_refs.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.758Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/load_config.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.759Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/matches.html</loc>
-    <lastmod>2026-12-12T18:04:18.432Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.759Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/news_summary.html</loc>
-    <lastmod>2026-12-12T18:04:18.433Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.760Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/parse_external_ref.html</loc>
-    <lastmod>2026-12-12T18:04:18.433Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.761Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_build_refpage.html</loc>
-    <lastmod>2026-12-12T18:04:18.439Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.762Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_build_site.html</loc>
-    <lastmod>2026-12-12T18:04:18.440Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.762Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_doc.html</loc>
-    <lastmod>2026-12-12T18:04:18.441Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.763Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_doc_short.html</loc>
-    <lastmod>2026-12-12T18:04:18.441Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.763Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_format.html</loc>
-    <lastmod>2026-12-12T18:04:18.442Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.764Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_github_action.html</loc>
-    <lastmod>2026-12-12T18:04:18.442Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.765Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_github_action_versioned.html</loc>
-    <lastmod>2026-12-12T18:04:18.442Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.765Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_makejl_template.html</loc>
-    <lastmod>2026-12-12T18:04:18.443Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.766Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_rebuild_all.html</loc>
-    <lastmod>2026-12-12T18:04:18.443Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.766Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_setup_instructions.html</loc>
-    <lastmod>2026-12-12T18:04:18.443Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.767Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/quarto_yaml_from_config.html</loc>
-    <lastmod>2026-12-12T18:04:18.444Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.767Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/reference_page_names.html</loc>
-    <lastmod>2026-12-12T18:04:18.454Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.776Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/register_external_docs.html</loc>
-    <lastmod>2026-12-12T18:04:18.468Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.788Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/resolve_inventory.html</loc>
-    <lastmod>2026-12-12T18:04:18.469Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.789Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/setup_documentation.html</loc>
-    <lastmod>2026-12-12T18:04:18.470Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.790Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/validate_config.html</loc>
-    <lastmod>2026-12-12T18:04:18.470Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.791Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/reference/write_version_selector_assets.html</loc>
-    <lastmod>2026-12-12T18:04:18.471Z</lastmod>
+    <lastmod>2026-12-12T18:26:33.792Z</lastmod>
   </url>
   <url>
     <loc>https://vituri.github.io/QuartoDocBuilder.jl/dev/tutorials/getting-started.html</loc>
-    <lastmod>2026-12-12T18:03:54.179Z</lastmod>
+    <lastmod>2026-12-12T18:26:14.924Z</lastmod>
   </url>
 </urlset>

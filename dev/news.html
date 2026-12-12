@@ -358,7 +358,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#version-0.4.0-2026-06-11" id="toc-version-0.4.0-2026-06-11" class="nav-link active" data-scroll-target="#version-0.4.0-2026-06-11">Version 0.4.0 (2026-06-11)</a></li>
+  <li><a href="#version-0.5.0-2026-12-12" id="toc-version-0.5.0-2026-12-12" class="nav-link active" data-scroll-target="#version-0.5.0-2026-12-12">Version 0.5.0 (2026-12-12)</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/vituri/QuartoDocBuilder.jl/edit/main/docs/news.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vituri/QuartoDocBuilder.jl/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -385,8 +385,52 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="version-0.4.0-2026-06-11" class="level2">
-<h2 class="anchored" data-anchor-id="version-0.4.0-2026-06-11">Version 0.4.0 (2026-06-11)</h2>
+<section id="version-0.5.0-2026-12-12" class="level2">
+<h2 class="anchored" data-anchor-id="version-0.5.0-2026-12-12">Version 0.5.0 (2026-12-12)</h2>
+<section id="api-and-manuals" class="level3">
+<h3 class="anchored" data-anchor-id="api-and-manuals">API and manuals</h3>
+<ul>
+<li>Filter the API index by name, group or description. Jump between groups using the table of contents on desktop or a compact picker on mobile. Each binding page includes its signatures and links to source when available.</li>
+<li>Set <code>exports_only=true</code> to restrict the generated API and inventory to documented exports. Set <code>checkdocs=:exports</code> with <code>strict=true</code> to fail on undocumented exports.</li>
+<li>Order guides with <code>pages</code> and mix native Quarto pages with selected Documenter Markdown files. The importer supports <code>@docs</code>, module lists in <code>@autodocs</code>, <code>@ref</code>, <code>@index</code>, <code>@contents</code> and unnamed example and setup blocks.</li>
+<li>Pass <code>doctest=Documenter.doctest</code> to check package docstrings before generating the site. This optional hook leaves manual doctests to Documenter.</li>
+</ul>
+</section>
+<section id="building-a-site" class="level3">
+<h3 class="anchored" data-anchor-id="building-a-site">Building a site</h3>
+<ul>
+<li>Build a project directly from a module with <code>quarto_build_site(MyPackage; render=true)</code>. The builder discovers guide directories and the getting-started page. Omit <code>render=true</code> to run Quarto separately.</li>
+<li>Use <code>HomeConfig</code> and <code>HomeLink</code> to add a headline, a Quarto preview, shortcuts and a custom page body. An existing hand-edited <code>docs/index.qmd</code> stays intact.</li>
+<li>Configure native Quarto options through the <code>quarto</code> dictionary in Julia or the <code>[quarto]</code> tables in TOML. This includes search, branding, code annotations and layout.</li>
+<li>The default theme now includes responsive navigation, light and dark palettes, keyboard search, reader mode and styled tabsets.</li>
+</ul>
+</section>
+<section id="fixes" class="level3">
+<h3 class="anchored" data-anchor-id="fixes">Fixes</h3>
+<ul>
+<li>The changelog preserves inline code such as <code>@docs</code> and existing Markdown links when turning GitHub references into links.</li>
+</ul>
+</section>
+<section id="upgrading-from-0.4" class="level3">
+<h3 class="anchored" data-anchor-id="upgrading-from-0.4">Upgrading from 0.4</h3>
+<ul>
+<li>Existing keyword-based <code>QuartoConfig</code> builds remain supported. Code that constructs <code>QuartoConfig</code> positionally must account for the new fields. The build now returns the absolute path to the generated project or rendered site.</li>
+<li>Keep persistent changes to <code>docs/_quarto.yml</code> in the build configuration. Back up and move an older <code>docs/index.qmd</code> before rebuilding if you want to adopt the new generated homepage.</li>
+<li>Julia 1.6 remains supported. Rendering HTML requires the Quarto CLI. Review imported executable examples before rendering them.</li>
+</ul>
+<hr>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Version 0.4.0 (2026-06-11)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <section id="breaking-changes" class="level3">
 <h3 class="anchored" data-anchor-id="breaking-changes">Breaking Changes</h3>
 <ul>
@@ -415,9 +459,12 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Submodule documentation</strong>: new <code>QuartoConfig</code> field <code>include_submodules</code> (default <code>false</code>) documents bindings from nested submodules, with collision-safe page names (<code>Inner.foo.qmd</code> when <code>foo</code> exists in two modules). A warning now tells you when documented submodules are being skipped.</li>
 <li>New exports: <code>Inventory</code>, <code>InventoryItem</code>, <code>load_inventory</code>, <code>write_inventory</code>, <code>generate_inventory</code>, <code>resolve_inventory</code>, <code>reference_page_names</code>.</li>
 </ul>
-<hr>
+</section>
+</div>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -426,7 +473,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <section id="breaking-changes-1" class="level3">
 <h3 class="anchored" data-anchor-id="breaking-changes-1">Breaking Changes</h3>
@@ -462,7 +509,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -471,7 +518,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <section id="dependencies" class="level3">
 <h3 class="anchored" data-anchor-id="dependencies">Dependencies</h3>

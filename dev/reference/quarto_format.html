@@ -1204,7 +1204,7 @@ window.Quarto = {
 <p><span class="qdb-kind">Function</span> <span class="qdb-owner"><a href="../reference/QuartoDocBuilder.html"><code>QuartoDocBuilder</code></a></span></p>
 <section id="method-1" class="level2">
 <h2 class="anchored" data-anchor-id="method-1">Method 1</h2>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/quarto_format.jl#L14" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/03c01f548ae0c8d21ad56e21ca3e4831ae40e524/src/quarto_format.jl#L14" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_format</span>(m<span class="op">::</span><span class="dt">Markdown.Code</span>, eval <span class="op">=</span> <span class="cn">false</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Format a block of markdown code to Quarto.</p>
 <p>Code blocks with language <code>"jldoctest"</code> or <code>""</code> are rendered as <code>julia</code> blocks. When <code>eval</code> is <code>false</code> (the default) the block is a plain fenced block (not executed by Quarto); when <code>true</code> it is a Quarto executable <code>{julia}</code> block.</p>
@@ -1218,38 +1218,38 @@ window.Quarto = {
 </section>
 <section id="method-2" class="level2">
 <h2 class="anchored" data-anchor-id="method-2">Method 2</h2>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/quarto_format.jl#L52" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/03c01f548ae0c8d21ad56e21ca3e4831ae40e524/src/quarto_format.jl#L52" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_format</span>(m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return a plain text representation of <code>m</code> via <code>Markdown.plain</code>.</p>
 <p>This is the generic fallback used for any node type without a more specific method (lists, tables, block quotes, horizontal rules, …). <code>Markdown.plain</code> preserves inline math (<span class="math inline">\(`x`\)</span> becomes <code>$x$</code>) and display math.</p>
 </section>
 <section id="method-3" class="level2">
 <h2 class="anchored" data-anchor-id="method-3">Method 3</h2>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/quarto_format.jl#L64" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/03c01f548ae0c8d21ad56e21ca3e4831ae40e524/src/quarto_format.jl#L64" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_format</span>(m<span class="op">::</span><span class="dt">Markdown.Paragraph</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return a plain text of <code>m</code> and a line break.</p>
 </section>
 <section id="method-4" class="level2">
 <h2 class="anchored" data-anchor-id="method-4">Method 4</h2>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/quarto_format.jl#L71" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/03c01f548ae0c8d21ad56e21ca3e4831ae40e524/src/quarto_format.jl#L71" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_format</span>(m<span class="op">::</span><span class="dt">AbstractString</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Returns <code>m</code>.</p>
 </section>
 <section id="method-5" class="level2">
 <h2 class="anchored" data-anchor-id="method-5">Method 5</h2>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/quarto_format.jl#L85" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/03c01f548ae0c8d21ad56e21ca3e4831ae40e524/src/quarto_format.jl#L85" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_format</span>(m<span class="op">::</span><span class="dt">Markdown.Header</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Render a Markdown header, demoting its level by two (H1 -&gt; H3, H2 -&gt; H4, H3 -&gt; H5, H4 and deeper are capped at H6). Demotion keeps docstring headers below the page H1 title and out of the page-level table of contents.</p>
 </section>
 <section id="method-6" class="level2">
 <h2 class="anchored" data-anchor-id="method-6">Method 6</h2>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/quarto_format.jl#L120" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/03c01f548ae0c8d21ad56e21ca3e4831ae40e524/src/quarto_format.jl#L120" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_format</span>(md<span class="op">::</span><span class="dt">Markdown.MD</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Given a markdown block, flatten its (possibly nested) content, apply <code>quarto_format</code> to each leaf node, and concatenate the resulting strings.</p>
 </section>
 <section id="method-7" class="level2">
 <h2 class="anchored" data-anchor-id="method-7">Method 7</h2>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/quarto_format.jl#L143" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/03c01f548ae0c8d21ad56e21ca3e4831ae40e524/src/quarto_format.jl#L143" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_format</span>(md<span class="op">::</span><span class="dt">Markdown.Admonition</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Format a Markdown.Admonition into a Quarto callout block, mapping the Julia admonition category to the appropriate callout class:</p>
 <ul>
