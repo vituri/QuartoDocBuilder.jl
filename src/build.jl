@@ -1,11 +1,3 @@
-"""
-    quarto_index(; title::String="")
-
-Generate the index.qmd file from README.md with proper YAML front matter.
-
-# Arguments
-- `title::String`: Title for the page (shown in browser tab). Defaults to "Home".
-"""
 function _yaml_escape(value::AbstractString)
     replace(String(value), "\\" => "\\\\", "\"" => "\\\"")
 end
@@ -44,47 +36,43 @@ function _append_navbar_item!(lines::Vector{String}, item::NavbarItem, indent::I
     end
 end
 
+"""
+    quarto_index(; title::String="")
+
+Generate the index.qmd file from README.md with proper YAML front matter.
+
+# Arguments
+- `title::String`: Title for the page (shown in browser tab). Defaults to "Home".
+"""
 function quarto_index(; title::String="")
     _ensure_docs_dir()
 
-    if isfile("docs/index.qmd")
-        @warn "docs/index.qmd already exists!"
-        return
-    end
-
-    if !isfile("README.md")
-        @warn "README.md not found!"
-        return
-    end
-
-    # Read README content
-    readme_content = read("README.md", String)
-
-    # Use provided title or default
+    isfile("docs/index.qmd") && return
     page_title = isempty(title) ? "Home" : title
-
-    # Create index.qmd with YAML front matter
-    index_content = """---
-title: "$page_title"
----
-
-$readme_content
-    """
-
-    write("docs/index.qmd", index_content)
-    @info "Created docs/index.qmd"
+    readme = isfile("README.md") ? read("README.md", String) : "[Reference](reference.qmd)"
+    # A README normally starts with the same title as the generated page.
+    readme = replace(readme, r"^# [^\n]*\n+" => "")
+    write("docs/index.qmd", "---\ntitle: \"$(_yaml_escape(page_title))\"\n---\n\n", readme)
 end
 
-function quarto_git_ignore()
-_ensure_docs_dir()
-texto = """site/
-.quarto/
-.jupyter_cache/
-_freeze/
 """
+    quarto_git_ignore(output_dir="site")
 
-write("docs/.gitignore", texto)
+Add missing Quarto build artifacts to `docs/.gitignore`, retaining user rules.
+"""
+function quarto_git_ignore(output_dir::String="site")
+    _ensure_docs_dir()
+    file = "docs/.gitignore"
+    current = isfile(file) ? read(file, String) : ""
+    missing = setdiff(["$output_dir/", ".quarto/", ".jupyter_cache/", "_freeze/"],
+                      split(current, '\n'))
+    isempty(missing) && return
+    open(file, "a") do io
+        isempty(current) || endswith(current, "\n") || println(io)
+        println(io, join(missing, "\n"))
+    end
 end
+
 
 
 """
@@ -161,7 +149,7 @@ function quarto_yaml_from_config(config::QuartoConfig; force::Bool=false)
         return nothing
     end
 
-    module_str = config.module_name !== nothing ? string(config.module_name) : "Documentation"
+    module_str = config.module_name !== nothing ? string(nameof(config.module_name)) : "Documentation"
     repo = config.repo
 
     yaml = String[]
@@ -268,7 +256,7 @@ function _build_navbar_yaml(config::QuartoConfig, module_str::String)
         index_file = !isempty(section.index_file) ? section.index_file : "$(section.dir).qmd"
 
         if isdir(section_dir)
-            section_files = discover_articles(section_dir)
+            section_files = sort(discover_articles(section_dir); by=f -> get_article_order("docs/" * f))
 
             if !isempty(section_files) && section.dropdown && length(section_files) <= section.dropdown_limit
                 menu_items = NavbarItem[
@@ -578,46 +566,50 @@ function _validate_internal_links(docs_dir::String; strict::Bool=false)
     end
 end
 
-function quarto_build_site(module_name::Module; kwargs...)
-    error("""
-    `quarto_build_site(module; kwargs...)` is no longer supported.
-
-    Construct a `QuartoConfig` and call `quarto_build_site(config)` instead, for example:
-
-        config = QuartoConfig(module_name = $module_name; kwargs...)
-        quarto_build_site(config)
-    """)
-end
-
 """
-    quarto_build_site(config::QuartoConfig)
+    quarto_build_site(mod::Module; root=pwd(), render=false, kwargs...)
+    quarto_build_site(config::QuartoConfig; root=pwd(), render=false)
 
-Build the documentation site from a `QuartoConfig` struct.
-Supports all pkgdown-like features including grouped references, multiple sections, news, etc.
+Generate a Quarto project in `root/docs`. Set `render=true` to run the Quarto CLI
+and produce HTML in the same call. Returns the absolute project or output path.
 
-# Arguments
-- `config::QuartoConfig`: Full configuration struct
+With a module, pass any `QuartoConfig` option directly. By default this form
+detects the GitHub remote, looks for articles under `tutorials`, `guides`,
+`how-to`, `articles` and `explanation`, and leaves comments off. Pass
+`sections=SectionConfig[]` to disable discovery. Explicit options take priority.
 
-# Example (with multiple sections)
 ```julia
-config = QuartoConfig(
-    module_name = MyPackage,
-    repo = "user/MyPackage.jl",
-    reference = [
-        ReferenceGroup(title="Core", contents=[:main_func]),
-        ReferenceGroup(title="Utils", contents=[starts_with("util_")])
-    ],
-    sections = [
-        SectionConfig(title="Tutorials", dir="tutorials", order=1),
-        SectionConfig(title="Explanation", dir="explanation", order=2),
-        SectionConfig(title="How-to Guides", dir="how-to", order=3)
-    ],
-    theme = ThemeConfig(bootswatch="cosmo", dark_mode=true)
-)
-quarto_build_site(config)
+quarto_build_site(MyPackage; root=dirname(@__DIR__), strict=true, render=true)
 ```
 """
-function quarto_build_site(config::QuartoConfig)
+function quarto_build_site(mod::Module; root::AbstractString=pwd(), render::Bool=false, kwargs...)
+    cd(root) do
+        sections = get(kwargs, :sections) do
+            [SectionConfig(title=title, dir=dir) for (title, dir) in
+                (("Tutorials", "tutorials"), ("Guides", "guides"), ("How-to", "how-to"),
+                 ("Articles", "articles"), ("Explanation", "explanation"))
+                if !isempty(discover_articles("docs/$dir"))]
+        end
+        start = ""
+        for section in sort(sections; by=s -> s.order)
+            candidate = detect_get_started(mod; dir="docs/" * section.dir)
+            candidate === nothing && continue
+            start = candidate
+            break
+        end
+        config = QuartoConfig(; module_name=mod, repo=detect_repo(), comments=false,
+                              sections=sections, get_started=start, kwargs...)
+        _build_site(config, render)
+    end
+end
+
+function quarto_build_site(config::QuartoConfig; root::AbstractString=pwd(), render::Bool=false)
+    cd(root) do
+        _build_site(config, render)
+    end
+end
+
+function _build_site(config::QuartoConfig, render::Bool)
     if config.module_name === nothing
         error("QuartoConfig.module_name must be set")
     end
@@ -626,11 +618,8 @@ function quarto_build_site(config::QuartoConfig)
 
     _ensure_docs_dir()
 
-    # Generate _quarto.yml
-    quarto_yaml_from_config(config; force=true)
-
     # Create .gitignore
-    quarto_git_ignore()
+    quarto_git_ignore(config.output_dir)
 
     # Create reference directory and pages
     if !isdir("docs/reference")
@@ -675,13 +664,16 @@ $desc
         end
     end
 
+    # Discover section indexes on the very first build, too.
+    quarto_yaml_from_config(config; force=true)
+
     # Generate news page
     if config.news && isfile(config.news_file)
         quarto_news_page(config)
     end
 
     # Copy README as index with module name as title
-    module_str = string(module_name)
+    module_str = string(nameof(module_name))
     quarto_index(title = module_str * ".jl")
 
     # Generate individual function documentation pages, using collision-safe
@@ -745,8 +737,15 @@ $desc
     # Validate internal links
     _validate_internal_links("docs"; strict=config.strict)
 
-    @info "Documentation site built successfully!"
-    @info "Run 'cd docs && quarto preview' to preview locally."
+    if render
+        cli = Sys.which("quarto")
+        cli === nothing && error("Install the Quarto CLI or pass render=false to generate only the project")
+        cd("docs") do
+            run(`$cli render`)
+        end
+        return abspath("docs", config.output_dir)
+    end
+    return abspath("docs")
 end
 
 """

@@ -46,17 +46,29 @@ include("test_version_selector.jl")
 include("test_github_actions.jl")
 
 @testset "QuartoDocBuilder" begin
-    @testset "Old API Guard" begin
-        err = try
-            quarto_build_site(SampleDocsPackage; repo = "user/SampleDocsPackage.jl")
-            nothing
-        catch e
-            e
+    @testset "One-call build from outside the package" begin
+        mktempdir() do root
+            here = pwd()
+            docs = joinpath(root, "docs")
+            mkpath(joinpath(docs, "guides"))
+            write(joinpath(docs, ".gitignore"), "personal/")
+            write(joinpath(docs, "guides", "quickstart.qmd"), "---\ntitle: Start\norder: 1\n---")
+            write(joinpath(docs, "guides", "advanced.qmd"), "# Advanced")
+            @test quarto_build_site(SampleDocsPackage; root=root, repo="user/test", output_dir="public") == docs
+            @test pwd() == here
+            yaml = read(joinpath(docs, "_quarto.yml"), String)
+            @test occursin("guides/quickstart.qmd", yaml)
+            @test findfirst("Start", yaml) < findfirst("Advanced", yaml)
+            @test !occursin("giscus", yaml)
+            @test isfile(joinpath(docs, "index.qmd"))
+            ignore = read(joinpath(docs, ".gitignore"), String)
+            @test occursin("personal/\npublic/", ignore)
+            write(joinpath(docs, "index.qmd"), "# Handwritten")
+            quarto_build_site(SampleDocsPackage; root=root, sections=SectionConfig[], output_dir="public")
+            @test !occursin("guides/", read(joinpath(docs, "_quarto.yml"), String))
+            @test read(joinpath(docs, "index.qmd"), String) == "# Handwritten"
+            @test read(joinpath(docs, ".gitignore"), String) == ignore
         end
-
-        @test err isa ErrorException
-        @test occursin("no longer supported", sprint(showerror, err))
-        @test occursin("QuartoConfig", sprint(showerror, err))
     end
 
     @testset "merge_config preserves base values" begin
