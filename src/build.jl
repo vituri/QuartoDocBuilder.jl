@@ -82,19 +82,36 @@ Apply `autolink_references` to `text` while:
 - Skipping existing markdown links to avoid double-linking.
 - Skipping the self-reference entry (the page for `foo` won't link `foo` to itself).
 """
-function _autolink_file_content(text::String, index::ReferenceIndex; self_name::String="")
-    # Build a page-local index that excludes the self-entry
+function _autolink_file_content(text::String, index::ReferenceIndex; self_name::String="",
+                                auto=true, strict=false, source="")
     local_entries = copy(index.entries)
     if !isempty(self_name) && haskey(local_entries, self_name)
-        delete!(local_entries, self_name)
+        target = local_entries[self_name]
+        filter!(pair -> last(pair) != target, local_entries)
     end
     local_index = ReferenceIndex(local_entries, index.module_name)
-
     # Use one pass: separate stores would reuse the same placeholder number
     # for both a fenced example and a link and silently corrupt the example.
     protected = r"(?ms)\A---\r?\n.*?^---[ \t]*$|^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$|!?\[[^\]\n]*\]\([^\n)]*\)|``[^`]*``"
     masked, regions = _mask_regions(text, protected)
-    _unmask_regions(autolink_references(masked, local_index), regions)
+    # Explicit Documenter links are meaningful even with implicit links off.
+    ref = r"^\[([^\]]+)\]\(@ref(?:\s+([^)]+))?\)$"
+    for (i, region) in enumerate(regions)
+        m = match(ref, region)
+        m === nothing && continue
+        label, target = m.captures
+        name = strip(target === nothing ? label : target, ['`', ' '])
+        url = resolve_reference(String(name), index)
+        if url === nothing
+            msg = "Unresolved @ref '$name' in $source"
+            strict && error(msg)
+            @warn msg
+            regions[i] = label
+        else
+            regions[i] = "[$label]($url)"
+        end
+    end
+    _unmask_regions(auto ? autolink_references(masked, local_index) : masked, regions)
 end
 
 """

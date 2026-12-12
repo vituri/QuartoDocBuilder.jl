@@ -320,3 +320,31 @@ end
         @test doc["project"]["resources"] == ["objects.inv"]
     end
 end
+
+@testset "Documenter links, method sections and source locations" begin
+    index = build_reference_index(AutolinkSample)
+    link = QuartoDocBuilder._autolink_file_content
+    md = "[`alpha_func`](@ref) [second](@ref beta_func)\n\n```julia\n[missing](@ref)\n```\n"
+    rendered = link(md, index; auto=false, strict=true)
+    @test occursin("[`alpha_func`](reference/alpha_func.qmd)", rendered)
+    @test occursin("[second](reference/beta_func.qmd)", rendered)
+    @test occursin("[missing](@ref)", rendered)
+    @test_throws ErrorException link("[missing](@ref)", index; strict=true)
+    @test resolve_reference("Other.alpha_func", index) === nothing
+    mktempdir() do dir
+        cd(dirname(@__DIR__)) do
+            quarto_doc_page(bind(:multi_method); dir=dir, repo="user/pkg", revision="topic")
+            page = read(joinpath(dir, "multi_method.qmd"), String)
+            @test occursin("## Method 2", page)
+            @test occursin("github.com/user/pkg/blob/topic/test/test_format.jl#L", page)
+            @test !occursin("docblock", page)
+        end
+    end
+    with_temp_project() do _
+        quarto_build_site(AutolinkSample)
+        write("docs/reference/mine.qmd", "Manual page")
+        quarto_build_site(SampleDocsPackage)
+        @test !isfile("docs/reference/alpha_func.qmd")
+        @test isfile("docs/reference/mine.qmd")
+    end
+end

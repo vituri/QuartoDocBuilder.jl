@@ -29,7 +29,7 @@ block (not executed by Quarto); when `true` it is a Quarto executable
 function quarto_format(m::Markdown.Code, eval = false)
 
     l = m.language
-    l ∈ ["jldoctest", ""] && (l = "julia")
+    (isempty(l) || occursin(r"^jldoctest\b", l)) && (l = "julia")
 
     if eval == false
 """
@@ -311,24 +311,48 @@ When `name` is given, it is used for both the output file name
 (`<dir>/<name>.qmd`) and the page H1 title; otherwise the name is derived from
 `s` via `_doc_page_name`, preserving the default behaviour.
 """
-function quarto_doc_page(s; dir = "docs/reference", name::Union{Nothing,String}=nothing)
+function quarto_doc_page(s; dir="docs/reference", name::Union{Nothing,String}=nothing,
+                         repo="", revision="main")
     mkpath(dir)
+    title = name === nothing ? _doc_page_name(s) : name
+    path = joinpath(dir, _page_stem(title) * ".qmd")
+    blocks = quarto_doc(s)
+    md = _doc_lookup(s)
+    results = md isa Markdown.MD ? get(md.meta, :results, []) : []
+    io = IOBuffer()
+    println(io, """---
+title: "$(_yaml_escape(title))"
+engine: markdown
+repo-actions: false
+qdb-generated: true
+---
 
-    blocks = quarto_doc(s) .|> quarto_callout_block
-    st = name === nothing ? _doc_page_name(s) : name
+::::: {#sec-doc .qdb-doc}
+""")
+    if s isa Base.Docs.Binding
+        owner = replace(string(s.mod), r"^Main\."=>"")
+        println(io, "[$(_kind(s))]{.qdb-kind} [`$owner`]{.qdb-owner}\n")
+    end
+    for (i, block) in enumerate(blocks)
+        length(blocks) > 1 && println(io, "## Method $i {#method-$i}\n")
+        if !isempty(repo) && i <= length(results)
+            data = results[i].data
+            url = _source_url(get(data, :path, ""), get(data, :linenumber, 0), repo, revision)
+            url === nothing || println(io, "[View source]($url){.qdb-source}\n")
+        end
+        println(io, strip(block), "\n")
+    end
+    println(io, ":::::")
+    write(path, take!(io))
+end
 
-    qmd = """
-      ---
-      engine: markdown
-      ---
-
-      # $(st) {#sec-doc}
-
-      $(str_concat(blocks, sep = "\n --- \n "))
-      """
-    path = joinpath(dir, _page_stem(st) * ".qmd")
-    @info "Writing docs to file $path"
-    write(path, qmd)
+# Docstrings from dependencies and the REPL have no file in this repository.
+function _source_url(path, line, repo, revision)
+    path isa AbstractString && isfile(path) && line isa Integer && line > 0 || return nothing
+    rel = relpath(abspath(path), pwd())
+    first(splitpath(rel)) == ".." && return nothing
+    file = join(replace.(splitpath(rel), " "=>"%20"), "/")
+    "https://github.com/$repo/blob/$revision/$file#L$line"
 end
 
 function _doc_page_name(s)

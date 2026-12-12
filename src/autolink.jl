@@ -84,7 +84,7 @@ autolink_references(text, index)
 ```
 """
 function autolink_references(text::String, index::ReferenceIndex)
-    pattern = r"`([A-Za-z_][\w\.]*)(\(\))?`"
+    pattern = r"`(@?[\p{L}_][\p{L}\p{N}\p{M}_.!@]*)(\(\))?`"
     replace(text, pattern => function(token)
         m = match(pattern, token)
         m === nothing && return token
@@ -154,13 +154,15 @@ URL string if found, `nothing` otherwise.
 function resolve_reference(name::String, index::ReferenceIndex)
     clean_name = replace(name, r"\(\)$" => "")
 
-    for candidate in (clean_name, split(clean_name, ".")[end])
-        if haskey(index.entries, candidate)
-            return index.entries[candidate]
+    haskey(index.entries, clean_name) && return index.entries[clean_name]
+    if index.module_name !== nothing
+        prefix = string(nameof(index.module_name), ".")
+        if startswith(clean_name, prefix)
+            return get(index.entries, chop(clean_name; head=length(prefix), tail=0), nothing)
         end
     end
-
-    nothing
+    external = parse_external_ref(clean_name)
+    external === nothing ? nothing : resolve_external_ref(external)
 end
 
 """

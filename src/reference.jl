@@ -59,7 +59,7 @@ function _reference_list(catalog)
 title: "Reference"
 engine: markdown
 toc-depth: 2
-repo-actions: none
+repo-actions: false
 ---
 
 ```{=html}
@@ -114,18 +114,24 @@ function _write_reference(config, catalog)
     mod = config.module_name
     mkpath("docs/reference")
     index = _reference_list(catalog)
-    if config.autolink
-        index = _autolink_file_content(index, _reference_index(mod, catalog.pages, "reference"))
-    end
+    index = _autolink_file_content(index, _reference_index(mod, catalog.pages, "reference");
+                                   auto=config.autolink, strict=config.strict, source="reference.qmd")
     write("docs/reference.qmd", index)
     siblings = _reference_index(mod, catalog.pages, ".")
+    revision = get(ENV, "GITHUB_SHA", config.version.dev_branch)
     for b in catalog.bindings
         name = catalog.pages[b]
-        quarto_doc_page(b; name=name)
-        if config.autolink
-            path = joinpath("docs", _reference_href(name))
-            write(path, _autolink_file_content(read(path, String), siblings; self_name=name))
-        end
+        quarto_doc_page(b; name=name, repo=config.repo, revision=revision)
+        path = joinpath("docs", _reference_href(name))
+        write(path, _autolink_file_content(read(path, String), siblings; self_name=name,
+                                           auto=config.autolink, strict=config.strict, source=path))
+    end
+    # Drop pages from earlier builds only if this generator owns them.
+    active = Set(_page_stem(n) * ".qmd" for n in values(catalog.pages))
+    for file in setdiff(readdir("docs/reference"), active)
+        path = joinpath("docs/reference", file)
+        endswith(file, ".qmd") && isfile(path) || continue
+        occursin(r"\A---\ntitle: [^\n]+\nengine: markdown\nrepo-actions: false\nqdb-generated: true\n---", read(path, String)) && rm(path)
     end
     inv = _inventory(mod, catalog.bindings, catalog.pages, string(nameof(mod)), detect_version(), "")
     write_inventory(inv, "docs/objects.inv")
