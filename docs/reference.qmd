@@ -26,11 +26,14 @@ Types and functions for configuring documentation generation.
 | [`get_current_branch`](reference/get_current_branch.qmd) | Get the current git branch name. Returns empty string if not in a git repository. |
 | [`get_current_tag`](reference/get_current_tag.qmd) | Get the current git tag if on a tagged commit. Returns empty string if not on a tag. |
 | [`get_dark_theme`](reference/get_dark_theme.qmd) | Get the corresponding dark theme for a light Bootswatch theme. |
+| [`HomeConfig`](reference/HomeConfig.qmd) | Customize the generated homepage. A plain-text `headline` replaces the visible site name. Set `preview` and `body` to Quarto include files relative to `docs/` to replace ... |
+| [`HomeLink`](reference/HomeLink.qmd) | A shortcut below the homepage introduction. Use a path relative to `docs/` or an absolute URL. The title and description accept inline Markdown. |
 | [`is_release_tag`](reference/is_release_tag.qmd) | Check if current git state is a release tag (v*.*.*) |
 | [`load_config`](reference/load_config.qmd) | Load configuration from a TOML file. Returns `nothing` if the file doesn't exist. |
 | [`merge_config`](reference/merge_config.qmd) | Merge two configurations, with `overrides` taking precedence for any field that differs from its default constructor value. Useful for combining file-based config with pr... |
 | [`NavbarItem`](reference/NavbarItem.qmd) | Configuration for navbar items. |
 | [`QuartoConfig`](reference/QuartoConfig.qmd) | Main configuration struct for QuartoDocBuilder. |
+| [`QuartoDocBuilder`](reference/QuartoDocBuilder.qmd) | A Julia package for building documentation websites using Quarto, inspired by R's pkgdown package and Documenter.jl. |
 | [`ReferenceGroup`](reference/ReferenceGroup.qmd) | Configuration for a reference section group. |
 | [`SectionConfig`](reference/SectionConfig.qmd) | Configuration for a navbar section (supports multiple dropdowns). |
 | [`ThemeConfig`](reference/ThemeConfig.qmd) | Configuration for theming and appearance. |
@@ -181,12 +184,6 @@ CI/CD workflow generation and deployment helpers.
 | [`quarto_makejl_template`](reference/quarto_makejl_template.qmd) | Generate a docs/make.jl template file. |
 | [`quarto_setup_instructions`](reference/quarto_setup_instructions.qmd) | Return setup instructions for GitHub Pages deployment. |
 | [`setup_documentation`](reference/setup_documentation.qmd) | One-stop setup for documentation infrastructure. |
-
-## Other {#sec-other .qdb-group}
-
-| Name | Description |
-|:-----|:------------|
-| [`QuartoDocBuilder`](reference/QuartoDocBuilder.qmd) | A Julia package for building documentation websites using Quarto, inspired by R's pkgdown package and Documenter.jl. |
 
 ```{=html}
 <script>

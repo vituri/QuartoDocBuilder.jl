@@ -25,7 +25,8 @@ config = QuartoConfig(
         ReferenceGroup(
             title = "Configuration",
             desc = "Types and functions for configuring documentation generation.",
-            contents = [:QuartoConfig, :ReferenceGroup, :SectionConfig, :ThemeConfig,
+            contents = [:QuartoDocBuilder, :QuartoConfig, :HomeConfig, :HomeLink,
+                         :ReferenceGroup, :SectionConfig, :ThemeConfig,
                        :FooterConfig, :NavbarItem, :VersionConfig, :load_config,
                        :default_config, :validate_config, :merge_config,
                        :get_dark_theme, :detect_repo, :detect_version,

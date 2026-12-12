@@ -38,7 +38,22 @@ function _write_starter(path, body)
     true
 end
 
+function _home_include(path)
+    if isabspath(path) || ".." in splitpath(path) || occursin(r"[{}\r\n\"]", path)
+        throw(ArgumentError("Expected a homepage include path relative to docs/, got $path"))
+    end
+    isfile(joinpath("docs", path)) || throw(ArgumentError("Missing homepage include docs/$path"))
+    "{{< include \"$path\" >}}"
+end
+
+function _home_links(links)
+    isempty(links) && return ""
+    items = ["::: .qdb-path\n\n[$(l.title)]($(l.href))\n\n$(l.description)\n\n:::" for l in links]
+    ":::: .qdb-paths\n\n" * join(items, "\n\n") * "\n\n::::\n\n"
+end
+
 function _homepage(config, catalog)
+    home = something(config.home, HomeConfig())
     title = _sitename(config)
     readme = isfile("README.md") ? read("README.md", String) : ""
     readme = replace(readme, r"^# [^\n]*\n+" => "")
@@ -54,9 +69,15 @@ function _homepage(config, catalog)
     end
     primary = isempty(config.get_started) ? "" :
         "[Get started]($(config.get_started)){.btn .btn-primary}"
-    art = isempty(config.logo) ? "```{=html}\n" * read(joinpath(@__DIR__, "book.svg"), String) * "```" :
+    layout = isempty(home.preview) ? "" : " .qdb-showcase"
+    shortcuts = _home_links(home.links)
+    isempty(shortcuts) || (layout *= " .qdb-with-paths")
+    headline = isempty(home.headline) ? title : home.headline
+    content = isempty(home.body) ? readme : _home_include(home.body)
+    art = !isempty(home.preview) ? _home_include(home.preview) :
+        isempty(config.logo) ? "```{=html}\n" * read(joinpath(@__DIR__, "book.svg"), String) * "```" :
         "![]($(config.logo)){.qdb-book}"
-    heading = replace(replace(replace(title, "&"=>"&amp;"), "<"=>"&lt;"), ">"=>"&gt;")
+    heading = replace(replace(replace(headline, "&"=>"&amp;"), "<"=>"&lt;"), ">"=>"&gt;")
     body = """---
 pagetitle: "$(_yaml_escape(title))"
 toc: false
@@ -66,7 +87,7 @@ repo-actions: false
 
 ::::: {.qdb-home}
 
-:::: {.qdb-intro .grid}
+:::: {.qdb-intro .grid$layout}
 
 ::: {.qdb-lead .g-col-12 .g-col-md-8}
 
@@ -88,7 +109,7 @@ $art
 
 ::::
 
-$readme
+$shortcuts$content
 
 :::::
 """

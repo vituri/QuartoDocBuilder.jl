@@ -126,6 +126,10 @@ website:
               href: "reference/get_current_tag.qmd"
             - text: "get_dark_theme"
               href: "reference/get_dark_theme.qmd"
+            - text: "HomeConfig"
+              href: "reference/HomeConfig.qmd"
+            - text: "HomeLink"
+              href: "reference/HomeLink.qmd"
             - text: "is_release_tag"
               href: "reference/is_release_tag.qmd"
             - text: "load_config"
@@ -136,6 +140,8 @@ website:
               href: "reference/NavbarItem.qmd"
             - text: "QuartoConfig"
               href: "reference/QuartoConfig.qmd"
+            - text: "QuartoDocBuilder"
+              href: "reference/QuartoDocBuilder.qmd"
             - text: "ReferenceGroup"
               href: "reference/ReferenceGroup.qmd"
             - text: "SectionConfig"
@@ -340,10 +346,6 @@ website:
               href: "reference/quarto_setup_instructions.qmd"
             - text: "setup_documentation"
               href: "reference/setup_documentation.qmd"
-        - section: "Other"
-          contents:
-            - text: "QuartoDocBuilder"
-              href: "reference/QuartoDocBuilder.qmd"
   site-url: "https://vituri.github.io/QuartoDocBuilder.jl/dev/"
   open-graph: true
   twitter-card: true

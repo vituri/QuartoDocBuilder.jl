@@ -168,6 +168,39 @@ Base.@kwdef struct ThemeConfig
 end
 
 """
+    HomeLink(title, href, description)
+
+A shortcut below the homepage introduction. Use a path relative to `docs/`
+or an absolute URL. The title and description accept inline Markdown.
+"""
+struct HomeLink
+    title::String
+    href::String
+    description::String
+end
+
+"""
+    HomeConfig(; headline="", preview="", links=HomeLink[], body="")
+
+Customize the generated homepage. A plain-text `headline` replaces the visible
+site name. Set `preview` and `body` to Quarto include files relative to `docs/`
+to replace the illustration and README respectively. Prefix include filenames
+with an underscore so Quarto skips them as standalone pages. References in
+includes are relative to `docs/index.qmd`. Keep any field empty for its default.
+
+```julia
+HomeConfig(headline="Explore signals in Julia", preview="_plot.qmd",
+           links=[HomeLink("Examples", "examples.qmd", "Plot your first signal.")])
+```
+"""
+Base.@kwdef struct HomeConfig
+    headline::String = ""
+    preview::String = ""
+    links::Vector{HomeLink} = HomeLink[]
+    body::String = ""
+end
+
+"""
 Main configuration struct for QuartoDocBuilder.
 
 # Fields
@@ -191,6 +224,7 @@ Main configuration struct for QuartoDocBuilder.
 
 ## Sections (Multiple Navbar Dropdowns)
 - `sections::Vector{SectionConfig}`: Multiple navbar sections with dropdowns
+- `home`: Optional `HomeConfig` for a custom headline, live preview, shortcuts and page body
 - `get_started::String`: Path to "Get Started" page (shown prominently in navbar)
 
 ## News
@@ -254,6 +288,7 @@ Base.@kwdef struct QuartoConfig
     description::String = ""
     logo::String = ""
     site_url::String = ""
+    home::Union{Nothing,HomeConfig} = nothing
     quarto::Dict{String,Any} = Dict{String,Any}()
 
     # Execution
@@ -576,6 +611,14 @@ function _toml_to_config(data::Dict)
     # Parse project section
     project = get(data, "project", Dict())
 
+    h = get(data, "home", nothing)
+    home = h === nothing ? nothing : HomeConfig(
+        headline=get(h, "headline", ""), preview=get(h, "preview", ""),
+        body=get(h, "body", ""),
+        links=[HomeLink(link["title"], link["href"], get(link, "description", ""))
+               for link in get(h, "links", [])]
+    )
+
     # Parse execution section
     execution = get(data, "execution", Dict())
 
@@ -655,6 +698,7 @@ function _toml_to_config(data::Dict)
         sitename = get(project, "sitename", ""),
         description = get(project, "description", ""),
         logo = get(project, "logo", ""),
+        home = home,
         site_url = get(project, "site_url", ""),
         quarto = get(data, "quarto", Dict()),
         freeze = string(get(execution, "freeze", "auto")),
@@ -728,6 +772,7 @@ function merge_config(base::QuartoConfig, overrides::QuartoConfig)
         sitename = !isempty(overrides.sitename) ? overrides.sitename : base.sitename,
         description = !isempty(overrides.description) ? overrides.description : base.description,
         logo = !isempty(overrides.logo) ? overrides.logo : base.logo,
+        home = overrides.home === nothing ? base.home : overrides.home,
         site_url = !isempty(overrides.site_url) ? overrides.site_url : base.site_url,
         quarto = _merge_options(base.quarto, overrides.quarto),
         freeze = overrides.freeze != "auto" ? overrides.freeze : base.freeze,

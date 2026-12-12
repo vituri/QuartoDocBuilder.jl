@@ -111,7 +111,35 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
 .qdb-lead .btn-outline-primary { color: var(--qdb-link); border-color: var(--qdb-line); }
 .qdb-lead .btn:hover { background: var(--qdb-ink); border-color: var(--qdb-ink); color: var(--qdb-paper); }
 .qdb-book { width: 100%; max-height: 17rem; object-fit: contain; }
-.qdb-home > :not(.qdb-intro) { max-width: 48rem; margin-inline: auto; }
+.qdb-home > :not(.qdb-intro,.qdb-paths) { max-width: 48rem; margin-inline: auto; }
+
+.grid.qdb-showcase {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: clamp(1.5rem, 4vw, 4.2rem);
+}
+.qdb-showcase > :last-child { min-width: 0; }
+.grid.qdb-with-paths { margin-bottom: 0; }
+.qdb-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem 2.25rem;
+  border-bottom: 1px solid var(--qdb-line);
+  padding-block: 1.25rem;
+  margin-bottom: 3rem;
+}
+.qdb-path { position: relative; line-height: 1.4; }
+.qdb-path p { margin: 0; font-size: .96rem; color: var(--qdb-muted); }
+.qdb-path p:first-child a {
+  display: inline-block;
+  font-size: 1.06rem;
+  font-weight: 680;
+  text-decoration: none;
+  color: var(--qdb-ink);
+  margin-bottom: .2rem;
+}
+.qdb-path p:first-child a::after { content: " →"; color: var(--qdb-link); }
+.qdb-path p:first-child a::before { content: ""; position: absolute; inset: 0; }
+.qdb-path p:first-child a:is(:hover,:focus-visible) { color: var(--qdb-link); }
 
 /* API filter, signatures, methods and descriptions */
 .qdb-filter:not([hidden]) { margin-bottom: 1.75rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--qdb-line); padding-block: .6rem; }
@@ -136,6 +164,9 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
 @media (max-width: 767px) {
   .grid.qdb-intro { display: flex; align-items: flex-start; flex-direction: column-reverse; gap: 1rem; }
   .qdb-intro > :last-child { max-width: 7rem; margin: 0; }
+  .grid.qdb-showcase { flex-direction: column; gap: 2rem; }
+  .qdb-showcase > :last-child { max-width: none; width: 100%; }
+  .qdb-paths { grid-template-columns: 1fr; margin-bottom: 2rem; }
   .qdb-lead { min-width: 0; width: 100%; }
   .qdb-lead h1 { font-size: min(8.5vw, 3rem); }
   .qdb-lead .btn { padding: .55rem .85rem; font-size: .95rem; }

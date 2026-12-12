@@ -54,6 +54,27 @@ Documenter Markdown pages, run Documenter doctests and link packages through
 `objects.inv`. Check the generated `docs/_quarto.yml` into version control if
 useful. Put lasting changes in the build configuration.
 
+## Design a homepage
+
+The homepage starts from your README. To put a plot or a runnable example
+next to the introduction, save a Quarto snippet in `docs/_preview.qmd`.
+
+```julia
+quarto_build_site(MyPackage;
+    home=HomeConfig(
+        headline="Explore signals in Julia",
+        preview="_preview.qmd",
+        links=[HomeLink("API reference", "reference.qmd", "Find a function.")],
+    ),
+    render=true,
+)
+```
+
+Set `body="_home.qmd"` inside `HomeConfig` to replace the README below the
+introduction. Editing `docs/index.qmd` directly takes ownership of the page
+and stops automatic updates. Keep your edits in the snippets to continue
+using the generator.
+
 ## Documentation
 
 See the [guides and API reference](https://vituri.github.io/QuartoDocBuilder.jl/)

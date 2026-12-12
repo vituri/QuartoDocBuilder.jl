@@ -461,3 +461,39 @@ end
         @test_throws ErrorException quarto_build_site(AutolinkSample; pages=pages)
     end
 end
+
+@testset "Homepage partials and shortcuts" begin
+    with_temp_project() do _
+        mkpath("docs")
+        write("README.md", "# Package\n\nSummary.\n\nLong README.")
+        write("docs/_example.qmd", "Example")
+        write("docs/_start.qmd", "A custom guide")
+        write("settings.toml", """
+        [home]
+        headline = "Time & space <3"
+        preview = "_example.qmd"
+        body = "_start.qmd"
+        [[home.links]]
+        title = "Browse"
+        href = "reference.qmd"
+        description = "Look up a method."
+        """)
+        config = merge_config(load_config("settings.toml"), QuartoConfig(module_name=AutolinkSample))
+        quarto_build_site(config)
+        page = read("docs/index.qmd", String)
+        @test occursin("Time &amp; space &lt;3", page)
+        @test occursin("Summary.", page)
+        @test occursin("{{< include \"_example.qmd\" >}}", page)
+        @test occursin("{{< include \"_start.qmd\" >}}", page)
+        @test occursin("[Browse](reference.qmd)", page)
+        @test occursin("Look up a method.", page)
+        @test !occursin("Long README.", page)
+        @test !occursin("qdb-book", page)
+        reset = merge_config(config, QuartoConfig(home=HomeConfig()))
+        quarto_build_site(reset)
+        @test occursin("Long README.", read("docs/index.qmd", String))
+        for file in ["missing.qmd", "../README.md", abspath("README.md")]
+            @test_throws ArgumentError quarto_build_site(AutolinkSample; home=HomeConfig(preview=file))
+        end
+    end
+end

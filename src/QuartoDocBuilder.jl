@@ -29,6 +29,7 @@ using SHA: sha256
 include("config.jl")
 
 export QuartoConfig, ReferenceGroup, SectionConfig, ThemeConfig, FooterConfig, NavbarItem, VersionConfig
+export HomeConfig, HomeLink
 export load_config, default_config, validate_config, merge_config
 export get_dark_theme, detect_repo, detect_version, determine_version_segment
 export is_release_tag, get_current_tag, get_current_branch
