@@ -277,3 +277,7 @@ include("test_github_actions.jl")
         end
     end
 end
+
+if get(ENV, "QDB_TEST_RENDER", "false") == "true"
+    include("test_render.jl")
+end

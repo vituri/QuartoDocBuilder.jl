@@ -23,9 +23,9 @@ end
 
         yaml = read(path, String)
 
-        # 1. Valid YAML (pyyaml must parse it without error)
-        ok = success(pipeline(`python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" $path`; stderr=devnull))
-        @test ok
+        # 1. Validate the generated workflow without requiring Python packages.
+        workflow = QuartoDocBuilder.YAML.load_file(path)
+        @test haskey(workflow["jobs"], "deploy")
 
         # 2. No symlink creation
         @test !occursin("ln -s", yaml)
