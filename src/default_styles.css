@@ -147,3 +147,14 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
   html { scroll-behavior: auto !important; }
   .qdb-home *, .navbar * { transition: none !important; }
 }
+
+/* Julia signatures and neighbouring API names can be a single long word. */
+.page-navigation .nav-page, .page-navigation .pagination-link { min-width: 0; }
+.page-navigation .nav-page-text { white-space: normal; overflow-wrap: anywhere; }
+main :not(pre) > code:not(.sourceCode) { white-space: normal; }
+main pre.code-with-copy, main pre.sourceCode { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  main .sourceCode code > span, main .sourceCode code > span > span { overflow-wrap: anywhere; }
+  .page-navigation { gap: 1rem; }
+  .page-navigation .nav-page { max-width: 48%; font-size: .9rem; }
+}
