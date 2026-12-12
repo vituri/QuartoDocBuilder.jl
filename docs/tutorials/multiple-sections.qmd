@@ -1,10 +1,28 @@
 ---
-title: "Multiple Navbar Sections"
+title: "Organize navigation"
 description: "Learn how to create multiple dropdown sections in your documentation"
 order: 2
 ---
 
-QuartoDocBuilder supports multiple dropdown sections in the navbar. This allows you to organize your documentation into logical categories like "Tutorials", "Explanation", and "How-to Guides".
+The first tutorial in this site opens directly from **Get started**. The
+next article follows in the sidebar. Longer collections, such as the
+[how-to guides](../how-to.qmd), have their own overview.
+
+## Start with an article
+
+To use the first article as the section index, give `index_file` the same path
+as `get_started`. This puts it first in the sidebar, followed by the other
+articles in `order`. Setting `dropdown=false` leaves a single entry in the
+navbar.
+
+```julia
+start = "tutorials/getting-started.qmd"
+quarto_build_site(MyPackage;
+    get_started=start,
+    sections=[SectionConfig(title="Get started", dir="tutorials",
+                            index_file=start, dropdown=false)],
+)
+```
 
 ## Using SectionConfig
 
@@ -105,7 +123,7 @@ dropdown_limit = 20
 
 ## Controlling Dropdown Behavior
 
-By default, sections with fewer than 15 items show as dropdown menus. For sections with many items, the dropdown falls back to linking to an index page.
+By default, sections with up to 15 items show as dropdown menus. For sections with many items, the dropdown falls back to linking to an index page.
 
 ```julia
 # This section will always show as a dropdown (up to 50 items)

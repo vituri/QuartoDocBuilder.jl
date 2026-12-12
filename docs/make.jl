@@ -39,7 +39,6 @@ config = QuartoConfig(
                 Dict("text"=>"Get started", "href"=>"tutorials/getting-started.qmd"),
                 Dict("text"=>"Showcase", "href"=>"showcase.qmd"),
                 Dict("text"=>"Guides", "menu"=>[
-                    Dict("text"=>"Tutorials", "href"=>"tutorials.qmd"),
                     Dict("text"=>"How-to guides", "href"=>"how-to.qmd"),
                     Dict("text"=>"Under the hood", "href"=>"explanation.qmd"),
                 ]),
@@ -55,7 +54,8 @@ config = QuartoConfig(
     ),
     get_started = "tutorials/getting-started.qmd",
     sections = [
-        SectionConfig(title="Tutorials", dir="tutorials"),
+        SectionConfig(title="Get started", dir="tutorials", dropdown=false,
+                      index_file="tutorials/getting-started.qmd"),
         SectionConfig(title="How-to", dir="how-to"),
         SectionConfig(title="Explanation", dir="explanation")
     ],

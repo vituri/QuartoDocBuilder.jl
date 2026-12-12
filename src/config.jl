@@ -47,7 +47,7 @@ in the navbar and as a sidebar when browsing that section.
 - `desc::String`: Description for the section index page
 - `dropdown::Bool`: Whether to show as dropdown menu (default: true)
 - `dropdown_limit::Int`: Max items before falling back to index link (default: 15)
-- `index_file::String`: Name of index file (default: "{dir}.qmd" in docs/)
+- `index_file::String`: Path relative to `docs/` (defaults to `{dir}.qmd`). Choose an article in the section to start there without a separate overview.
 - `sidebar::Bool`: Whether to show sidebar when in this section (default: true)
 - `order::Int`: Order in navbar (lower = more left, default: 100)
 

@@ -48,13 +48,18 @@ function _navigation(config, catalog)
         pages = _section_pages(section)
         index = _section_index(section)
         isempty(pages) && !isfile("docs/$index") && continue
-        overview = _Options("text"=>section.title, "href"=>index)
+        # An existing article can introduce a section directly. Keep it first,
+        # even if a different article has a lower order, and list it only once.
+        article_index = index in pages
+        filter!(!=(index), pages)
+        first_label = article_index ? get_article_title("docs/$index") : section.title
+        overview = _Options("text"=>first_label, "href"=>index)
         entries = [_Options("text"=>get_article_title("docs/$f"), "href"=>f) for f in pages]
         if section.dropdown && 0 < length(pages) <= section.dropdown_limit
-            menu = [_Options("text"=>"Overview", "href"=>index); entries]
+            menu = article_index ? [overview; entries] : [_Options("text"=>"Overview", "href"=>index); entries]
             push!(left, _Options("text"=>section.title, "menu"=>menu))
-        else
-            push!(left, overview)
+        elseif index != config.get_started
+            push!(left, _Options("text"=>section.title, "href"=>index))
         end
         section.sidebar && push!(sidebars, _Options("title"=>section.title,
             "style"=>"docked", "contents"=>[overview; entries]))

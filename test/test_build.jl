@@ -498,3 +498,25 @@ end
         end
     end
 end
+
+@testset "A section can open directly on its first lesson" begin
+    with_temp_project() do _
+        mkpath("docs/tutorials")
+        start = "tutorials/first.qmd"
+        write("docs/$start", "---\ntitle: First lesson\norder: 2\n---\n")
+        write("docs/tutorials/later.qmd", "---\ntitle: Next lesson\norder: 1\n---\n")
+        for dropdown in (true, false)
+            section = SectionConfig(title="Learn", dir="tutorials", index_file=start, dropdown=dropdown)
+            quarto_build_site(AutolinkSample; sections=[section], get_started=start)
+            site = QuartoDocBuilder.YAML.load_file("docs/_quarto.yml")["website"]
+            entries = site["sidebar"][1]["contents"]
+            @test [e["text"] for e in entries] == ["First lesson", "Next lesson"]
+            @test !isfile("docs/tutorials.qmd")
+            navbar = site["navbar"]["left"]
+            @test count(e -> get(e, "href", "") == start, navbar) == 1
+            if dropdown
+                @test navbar[2]["menu"] == entries
+            end
+        end
+    end
+end

@@ -2,6 +2,8 @@
 title: "Getting started"
 description: "Build a Julia package website, add a tutorial and check the rendered site."
 order: 1
+aliases:
+  - /tutorials.html
 ---
 
 Start in the directory containing your package's `Project.toml`. You'll need Julia
@@ -116,5 +118,5 @@ Keep the reference open while trying the examples.
 - Toggle the color scheme or use reader mode to hide the sidebars.
 - Try the [feature showcase](../showcase.qmd) or [design your homepage](../how-to/homepage.qmd)
   with a live example. Editing `docs/index.qmd` directly stops automatic updates.
-- Continue with [multiple sections](multiple-sections.qmd) or
+- Continue with [organizing navigation](multiple-sections.qmd) or
   [import an existing manual](../how-to/import-manual.qmd).

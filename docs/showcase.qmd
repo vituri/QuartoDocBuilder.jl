@@ -83,10 +83,10 @@ a large API, including [submodules](how-to/organize-reference.qmd#documenting-su
 ## Write and navigate guides
 
 Press `/` to search, or switch to reader mode on a guide to hide the sidebars.
-Each section has a linked overview and previous and next pages.
+Previous and next links follow the sidebar order.
 
-- [Tutorials](tutorials.qmd) and [how-to guides](how-to.qmd) use automatic
-  section discovery, Quarto listings and the `order` field in page metadata.
+- [Get started](tutorials/getting-started.qmd) opens the first lesson directly.
+  [How-to guides](how-to.qmd) use a Quarto listing to help you pick a task.
 - [The imported manual](manual/selectors.qmd) uses an explicit reading order.
   Compare the Documenter input with the rendered `@docs`, `@ref` and `@contents`.
 - [Docstring processing](explanation/docstring-processing.qmd) explains how
