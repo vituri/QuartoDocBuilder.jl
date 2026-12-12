@@ -1,3 +1,29 @@
+# QuartoDocBuilder 0.5.0 (2026-12-12)
+
+## Building a site
+
+- Build a project directly from a module with `quarto_build_site(MyPackage; render=true)`. The builder discovers guide directories and the getting-started page. Omit `render=true` to run Quarto separately.
+- Use `HomeConfig` and `HomeLink` to add a headline, a Quarto preview, shortcuts and a custom page body. An existing hand-edited `docs/index.qmd` stays intact.
+- Configure native Quarto options through the `quarto` dictionary in Julia or the `[quarto]` tables in TOML. This includes search, branding, code annotations and layout.
+- The default theme now includes responsive navigation, light and dark palettes, keyboard search, reader mode and styled tabsets.
+
+## API and manuals
+
+- Filter the API index by name, group or description. Jump between groups using the table of contents on desktop or a compact picker on mobile. Each binding page includes its signatures and links to source when available.
+- Set `exports_only=true` to restrict the generated API and inventory to documented exports. Set `checkdocs=:exports` with `strict=true` to fail on undocumented exports.
+- Order guides with `pages` and mix native Quarto pages with selected Documenter Markdown files. The importer supports `@docs`, module lists in `@autodocs`, `@ref`, `@index`, `@contents` and unnamed example and setup blocks.
+- Pass `doctest=Documenter.doctest` to check package docstrings before generating the site. This optional hook leaves manual doctests to Documenter.
+
+## Fixes
+
+- The changelog preserves inline code such as `@docs` and existing Markdown links when turning GitHub references into links.
+
+## Upgrading from 0.4
+
+- Existing keyword-based `QuartoConfig` builds remain supported. Code that constructs `QuartoConfig` positionally must account for the new fields. The build now returns the absolute path to the generated project or rendered site.
+- Keep persistent changes to `docs/_quarto.yml` in the build configuration. Back up and move an older `docs/index.qmd` before rebuilding if you want to adopt the new generated homepage.
+- Julia 1.6 remains supported. Rendering HTML requires the Quarto CLI. Review imported executable examples before rendering them.
+
 # QuartoDocBuilder 0.4.0 (2026-06-11)
 
 ## New Features

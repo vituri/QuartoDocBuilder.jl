@@ -1,6 +1,6 @@
 name = "QuartoDocBuilder"
 uuid = "164f4f01-dadb-4e86-a767-9a3bba57cbbb"
-version = "0.4.0"
+version = "0.5.0"
 authors = ["G. Vituri <56522687+vituri@users.noreply.github.com>"]
 
 [deps]

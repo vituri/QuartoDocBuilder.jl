@@ -4,7 +4,35 @@ toc: true
 toc-depth: 2
 ---
 
-## Version 0.4.0 (2026-06-11)
+## Version 0.5.0 (2026-12-12)
+
+### API and manuals
+
+- Filter the API index by name, group or description. Jump between groups using the table of contents on desktop or a compact picker on mobile. Each binding page includes its signatures and links to source when available.
+- Set `exports_only=true` to restrict the generated API and inventory to documented exports. Set `checkdocs=:exports` with `strict=true` to fail on undocumented exports.
+- Order guides with `pages` and mix native Quarto pages with selected Documenter Markdown files. The importer supports `@docs`, module lists in `@autodocs`, `@ref`, `@index`, `@contents` and unnamed example and setup blocks.
+- Pass `doctest=Documenter.doctest` to check package docstrings before generating the site. This optional hook leaves manual doctests to Documenter.
+
+### Building a site
+
+- Build a project directly from a module with `quarto_build_site(MyPackage; render=true)`. The builder discovers guide directories and the getting-started page. Omit `render=true` to run Quarto separately.
+- Use `HomeConfig` and `HomeLink` to add a headline, a Quarto preview, shortcuts and a custom page body. An existing hand-edited `docs/index.qmd` stays intact.
+- Configure native Quarto options through the `quarto` dictionary in Julia or the `[quarto]` tables in TOML. This includes search, branding, code annotations and layout.
+- The default theme now includes responsive navigation, light and dark palettes, keyboard search, reader mode and styled tabsets.
+
+### Fixes
+
+- The changelog preserves inline code such as `@docs` and existing Markdown links when turning GitHub references into links.
+
+### Upgrading from 0.4
+
+- Existing keyword-based `QuartoConfig` builds remain supported. Code that constructs `QuartoConfig` positionally must account for the new fields. The build now returns the absolute path to the generated project or rendered site.
+- Keep persistent changes to `docs/_quarto.yml` in the build configuration. Back up and move an older `docs/index.qmd` before rebuilding if you want to adopt the new generated homepage.
+- Julia 1.6 remains supported. Rendering HTML requires the Quarto CLI. Review imported executable examples before rendering them.
+
+---
+
+::: {.callout-note collapse="true" title="Version 0.4.0 (2026-06-11)"}
 
 ### Breaking Changes
 
@@ -29,7 +57,7 @@ toc-depth: 2
 - **Submodule documentation**: new `QuartoConfig` field `include_submodules` (default `false`) documents bindings from nested submodules, with collision-safe page names (`Inner.foo.qmd` when `foo` exists in two modules). A warning now tells you when documented submodules are being skipped.
 - New exports: `Inventory`, `InventoryItem`, `load_inventory`, `write_inventory`, `generate_inventory`, `resolve_inventory`, `reference_page_names`.
 
----
+:::
 
 ::: {.callout-note collapse="true" title="Version 0.2.0 (2026-01-25)"}
 

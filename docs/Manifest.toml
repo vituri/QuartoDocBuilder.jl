@@ -143,7 +143,7 @@ version = "1.11.0"
 deps = ["CodecZlib", "Downloads", "Markdown", "OrderedCollections", "REPL", "SHA", "TOML", "YAML"]
 path = ".."
 uuid = "164f4f01-dadb-4e86-a767-9a3bba57cbbb"
-version = "0.4.0"
+version = "0.5.0"
 
 [[deps.REPL]]
 deps = ["InteractiveUtils", "JuliaSyntaxHighlighting", "Markdown", "Sockets", "StyledStrings", "Unicode"]
