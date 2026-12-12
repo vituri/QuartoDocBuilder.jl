@@ -340,6 +340,7 @@ function _build_site(config::QuartoConfig, render::Bool)
 
     catalog = _catalog(config)
     _write_reference(config, catalog)
+    _write_manual(config, catalog)
 
     # Create section directories and index files
     for section in config.sections

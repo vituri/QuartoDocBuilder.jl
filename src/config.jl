@@ -198,6 +198,8 @@ Main configuration struct for QuartoDocBuilder.
 - `news_file::String`: Path to news file (default: "NEWS.md")
 
 ## Navigation
+- `pages`: Manual sidebar, e.g. `["intro.qmd", "Guides" => ["first.md", "second.md"]]`.
+  Quarto pages live under `docs/`. Markdown imports are read from `docs/src/`.
 - `navbar_left::Vector{NavbarItem}`: Custom left navbar items
 - `navbar_right::Vector{NavbarItem}`: Custom right navbar items
 
@@ -272,6 +274,7 @@ Base.@kwdef struct QuartoConfig
     news_file::String = "NEWS.md"
 
     # Navigation
+    pages::Vector{Any} = Any[]
     navbar_left::Vector{NavbarItem} = NavbarItem[]
     navbar_right::Vector{NavbarItem} = NavbarItem[]
 
@@ -660,6 +663,7 @@ function _toml_to_config(data::Dict)
         exports_only = get(project, "exports_only", false),
         reference = reference,
         sections = sections,
+        pages = get(project, "pages", Any[]),
         get_started = get(project, "get_started", ""),
         news = get(news_data, "enabled", true),
         news_file = get(news_data, "file", "NEWS.md"),
@@ -732,6 +736,7 @@ function merge_config(base::QuartoConfig, overrides::QuartoConfig)
         exports_only = overrides.exports_only || base.exports_only,
         reference = !isempty(overrides.reference) ? overrides.reference : base.reference,
         sections = !isempty(overrides.sections) ? overrides.sections : base.sections,
+        pages = isempty(overrides.pages) ? base.pages : overrides.pages,
         get_started = !isempty(overrides.get_started) ? overrides.get_started : base.get_started,
         news = overrides.news != true ? overrides.news : base.news,
         news_file = overrides.news_file != "NEWS.md" ? overrides.news_file : base.news_file,

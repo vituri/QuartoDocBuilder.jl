@@ -380,3 +380,53 @@ end
         @test read("docs/index.qmd", String) == modified
     end
 end
+
+@testset "Ordered manual with Markdown imports" begin
+    with_temp_project() do _
+        mkpath("docs/src/guide")
+        write("docs/first.qmd", "# First\n\nManual")
+        source = """
+        # Examples
+
+        See [next](../more.md#details) and [`beta_func`](@ref).
+
+        ```@docs
+        AutolinkSample.alpha_func
+        ```
+
+        ```@setup
+        x = 3
+        ```
+
+        ```@example
+        x + 1
+        ```
+
+        ````markdown
+        ```@docs
+        missing_function
+        ```
+        ````
+        """
+        write("docs/src/guide/test.md", source)
+        write("docs/src/more.md", "# More\n\n## Details\n\nRead `alpha_func`.")
+        pages = ["first.qmd", "Guide"=>["Code"=>"guide/test.md", "more.md"]]
+        quarto_build_site(AutolinkSample; pages=pages, strict=true)
+        manual = read("docs/manual/guide/test.qmd", String)
+        @test read("docs/src/guide/test.md", String) == source
+        @test occursin("../../reference/beta_func.qmd", manual)
+        @test occursin("Primary entry point", manual)
+        @test occursin("../more.qmd#details", manual)
+        @test occursin("#| include: false", manual)
+        @test occursin("```{julia}\nx + 1", manual)
+        @test occursin("missing_function", manual)
+        website = QuartoDocBuilder.YAML.load_file("docs/_quarto.yml")["website"]
+        side = website["sidebar"][1]["contents"]
+        @test side[2]["contents"][1]["text"] == "Code"
+        @test side[1]["href"] == "first.qmd"
+        @test_throws ArgumentError quarto_build_site(AutolinkSample; pages=["../bad.md"])
+        write("docs/manual/more.qmd", "# Handwritten")
+        @test_throws ErrorException quarto_build_site(AutolinkSample; pages=pages)
+        @test read("docs/manual/more.qmd", String) == "# Handwritten"
+    end
+end

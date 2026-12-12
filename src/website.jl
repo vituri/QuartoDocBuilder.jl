@@ -39,6 +39,11 @@ function _navigation(config, catalog)
         push!(left, _Options("text"=>"Get started", "href"=>config.get_started))
     end
     sidebars = _Options[]
+    if !isempty(config.pages)
+        manual = _manual_navigation(config.pages)
+        push!(sidebars, _Options("title"=>"Manual", "style"=>"docked", "contents"=>manual))
+        push!(left, _Options("text"=>"Manual", "href"=>_first_page(manual)))
+    end
     for section in sort(config.sections; by=s -> s.order)
         pages = _section_pages(section)
         index = _section_index(section)
@@ -151,5 +156,8 @@ function quarto_yaml_from_config(config::QuartoConfig; force::Bool=false, catalo
         "execute"=>_Options("freeze"=>_exec_value(config.freeze), "cache"=>_exec_value(config.cache),
                             "warning"=>_exec_value(config.warning)),
         "website"=>_website(config, catalog), "engine"=>"julia", "format"=>_Options("html"=>_html(config)))
+    if any(page -> endswith(page, ".md"), _page_files(config.pages))
+        defaults["project"]["render"] = ["**/*.qmd", "!src/**"]
+    end
     YAML.write_file(path, _merge_options(defaults, config.quarto))
 end
