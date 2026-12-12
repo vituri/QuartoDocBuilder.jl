@@ -93,6 +93,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../reference/autolink_external.html" rel="next">
 <link href="../reference/parse_news.html" rel="prev">
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -138,6 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../version-selector.css">
+<link rel="stylesheet" href="../assets/site.css">
 <meta property="og:title" content="quarto_news_page – QuartoDocBuilder.jl">
 <meta property="og:site_name" content="QuartoDocBuilder.jl">
 <meta name="twitter:title" content="quarto_news_page – QuartoDocBuilder.jl">
@@ -321,6 +323,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/mark.svg" alt="" class="navbar-logo light-content">
+    <img src="../assets/mark.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">QuartoDocBuilder.jl</span>
     </a>
@@ -334,82 +340,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../tutorials/getting-started.html"> 
 <span class="menu-text">Get started</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../showcase.html"> 
+<span class="menu-text">Showcase</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tutorials</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorials">    
-        <li>
-    <a class="dropdown-item" href="../tutorials.html">
- <span class="dropdown-text">Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/getting-started.html">
- <span class="dropdown-text">Getting started</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/multiple-sections.html">
- <span class="dropdown-text">Multiple Navbar Sections</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-how-to" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">How-to</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-how-to">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
         <li>
     <a class="dropdown-item" href="../how-to.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">How-to guides</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/deploy-github-pages.html">
- <span class="dropdown-text">Deploy to GitHub Pages</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/import-manual.html">
- <span class="dropdown-text">Reuse a Documenter manual</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/customize-theme.html">
- <span class="dropdown-text">Customize Theme</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/organize-reference.html">
- <span class="dropdown-text">Organize Reference Page</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/configure.html">
- <span class="dropdown-text">Configure the Build</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/cross-package-links.html">
- <span class="dropdown-text">Cross-package Links</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explanation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Explanation</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-explanation">    
         <li>
     <a class="dropdown-item" href="../explanation.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">Under the hood</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../explanation/architecture.html">
- <span class="dropdown-text">Architecture Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../explanation/docstring-processing.html">
- <span class="dropdown-text">Docstring Processing</span></a>
+    <a class="dropdown-item" href="../compare.html">
+ <span class="dropdown-text">Compare with Documenter</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link active" href="../reference.html" aria-current="page"> 
-<span class="menu-text">Reference</span></a>
+<span class="menu-text">API</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../news.html"> 
@@ -449,7 +405,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">API index</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -508,6 +464,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../reference/HomeConfig.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">HomeConfig</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/HomeLink.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">HomeLink</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/is_release_tag.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">is_release_tag</span></a>
   </div>
@@ -534,6 +502,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../reference/QuartoConfig.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">QuartoConfig</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/QuartoDocBuilder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">QuartoDocBuilder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1166,20 +1140,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Other</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reference/QuartoDocBuilder.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">QuartoDocBuilder</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -1213,7 +1173,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="sec-doc" class="qdb-doc">
 <p><span class="qdb-kind">Function</span> <span class="qdb-owner"><a href="../reference/QuartoDocBuilder.html"><code>QuartoDocBuilder</code></a></span></p>
-<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/1fe683b8b62abb6a8a7a13d0d43800a6fe80aeb4/src/news.jl#L200" class="qdb-source">View source</a></p>
+<p><a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/56ce4d1a91fbbfa844fc9c466af6a44ab3a51076/src/news.jl#L200" class="qdb-source">View source</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_news_page</span>(config<span class="op">::</span><span class="dt">QuartoConfig</span>; output<span class="op">::</span><span class="dt">String</span>=<span class="st">"docs/news.qmd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Generate a formatted changelog page from NEWS.md.</p>
 <p>Features:</p>

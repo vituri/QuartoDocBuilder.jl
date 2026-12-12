@@ -93,7 +93,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../how-to/configure.html" rel="next">
-<link href="../how-to/customize-theme.html" rel="prev">
+<link href="../how-to/homepage.html" rel="prev">
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -139,6 +140,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../version-selector.css">
+<link rel="stylesheet" href="../assets/site.css">
 <meta property="og:title" content="Organize Reference Page – QuartoDocBuilder.jl">
 <meta property="og:description" content="Group and organize your API reference documentation">
 <meta property="og:site_name" content="QuartoDocBuilder.jl">
@@ -324,6 +326,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/mark.svg" alt="" class="navbar-logo light-content">
+    <img src="../assets/mark.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">QuartoDocBuilder.jl</span>
     </a>
@@ -337,82 +343,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../tutorials/getting-started.html"> 
 <span class="menu-text">Get started</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../showcase.html"> 
+<span class="menu-text">Showcase</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tutorials</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorials">    
-        <li>
-    <a class="dropdown-item" href="../tutorials.html">
- <span class="dropdown-text">Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/getting-started.html">
- <span class="dropdown-text">Getting started</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/multiple-sections.html">
- <span class="dropdown-text">Multiple Navbar Sections</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-how-to" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">How-to</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-how-to">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
         <li>
     <a class="dropdown-item" href="../how-to.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">How-to guides</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/deploy-github-pages.html">
- <span class="dropdown-text">Deploy to GitHub Pages</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/import-manual.html">
- <span class="dropdown-text">Reuse a Documenter manual</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/customize-theme.html">
- <span class="dropdown-text">Customize Theme</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/organize-reference.html">
- <span class="dropdown-text">Organize Reference Page</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/configure.html">
- <span class="dropdown-text">Configure the Build</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/cross-package-links.html">
- <span class="dropdown-text">Cross-package Links</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explanation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Explanation</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-explanation">    
         <li>
     <a class="dropdown-item" href="../explanation.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">Under the hood</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../explanation/architecture.html">
- <span class="dropdown-text">Architecture Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../explanation/docstring-processing.html">
- <span class="dropdown-text">Docstring Processing</span></a>
+    <a class="dropdown-item" href="../compare.html">
+ <span class="dropdown-text">Compare with Documenter</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link" href="../reference.html"> 
-<span class="menu-text">Reference</span></a>
+<span class="menu-text">API</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../news.html"> 
@@ -471,6 +427,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../how-to/customize-theme.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Customize Theme</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/homepage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Build an interactive homepage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -1288,8 +1250,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../how-to/customize-theme.html" class="pagination-link" aria-label="Customize Theme">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Customize Theme</span>
+      <a href="../how-to/homepage.html" class="pagination-link" aria-label="Build an interactive homepage">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Build an interactive homepage</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

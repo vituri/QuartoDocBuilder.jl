@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>How-to Guides – QuartoDocBuilder.jl</title>
+<title>How-to guides – QuartoDocBuilder.jl</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -57,6 +57,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./how-to/deploy-github-pages.html" rel="next">
+<link href="./assets/mark.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-listing/list.min.js"></script>
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -102,20 +103,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-how-to-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-listing .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-title','listing-author','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-title","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-how-to-listing'] = new List('listing-how-to-listing', options);
+    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -156,11 +157,12 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="version-selector.css">
-<meta property="og:title" content="How-to Guides – QuartoDocBuilder.jl">
-<meta property="og:description" content="">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="How-to guides – QuartoDocBuilder.jl">
+<meta property="og:description" content="Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.">
 <meta property="og:site_name" content="QuartoDocBuilder.jl">
-<meta name="twitter:title" content="How-to Guides – QuartoDocBuilder.jl">
-<meta name="twitter:description" content="">
+<meta name="twitter:title" content="How-to guides – QuartoDocBuilder.jl">
+<meta name="twitter:description" content="Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -341,6 +343,10 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/mark.svg" alt="" class="navbar-logo light-content">
+    <img src="./assets/mark.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">QuartoDocBuilder.jl</span>
     </a>
@@ -354,82 +360,32 @@ window.Quarto = {
     <a class="nav-link" href="./tutorials/getting-started.html"> 
 <span class="menu-text">Get started</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./showcase.html"> 
+<span class="menu-text">Showcase</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tutorials</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorials">    
-        <li>
-    <a class="dropdown-item" href="./tutorials.html">
- <span class="dropdown-text">Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./tutorials/getting-started.html">
- <span class="dropdown-text">Getting started</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./tutorials/multiple-sections.html">
- <span class="dropdown-text">Multiple Navbar Sections</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-how-to" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">How-to</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-how-to">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
         <li>
     <a class="dropdown-item" href="./how-to.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">How-to guides</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/deploy-github-pages.html">
- <span class="dropdown-text">Deploy to GitHub Pages</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/import-manual.html">
- <span class="dropdown-text">Reuse a Documenter manual</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/customize-theme.html">
- <span class="dropdown-text">Customize Theme</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/organize-reference.html">
- <span class="dropdown-text">Organize Reference Page</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/configure.html">
- <span class="dropdown-text">Configure the Build</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/cross-package-links.html">
- <span class="dropdown-text">Cross-package Links</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explanation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Explanation</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-explanation">    
         <li>
     <a class="dropdown-item" href="./explanation.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">Under the hood</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./explanation/architecture.html">
- <span class="dropdown-text">Architecture Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./explanation/docstring-processing.html">
- <span class="dropdown-text">Docstring Processing</span></a>
+    <a class="dropdown-item" href="./compare.html">
+ <span class="dropdown-text">Compare with Documenter</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link" href="./reference.html"> 
-<span class="menu-text">Reference</span></a>
+<span class="menu-text">API</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./news.html"> 
@@ -492,6 +448,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./how-to/homepage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Build an interactive homepage</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./how-to/organize-reference.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Organize Reference Page</span></a>
   </div>
@@ -522,7 +484,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">How-to Guides</h1>
+<h1 class="title">How-to guides</h1>
 </div>
 
 
@@ -539,137 +501,108 @@ window.Quarto = {
 </header>
 
 
-<p>Task-oriented guides for common documentation tasks.</p>
-<div id="listing-how-to-listing" class="quarto-listing quarto-listing-container-default">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-file-modified-sort="1797093517151" data-listing-reading-time-sort="3" data-listing-word-count-sort="584">
-<div class="thumbnail"><a href="./how-to/deploy-github-pages.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+<p>Find a task by title or description. Try <code>theme</code>, <code>links</code> or <code>GitHub</code>.</p>
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./how-to/deploy-github-pages.html" class="no-external-icon">Deploy to GitHub Pages</a>
-</h3>
-<div class="listing-description">
-<a href="./how-to/deploy-github-pages.html" class="no-external-icon">
-<p>Set up automatic deployment with GitHub Actions</p>
-</a>
-</div>
-</div>
-<div class="metadata">
 
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-listing-file-modified-sort="1797093517151" data-listing-reading-time-sort="2" data-listing-word-count-sort="400">
-<div class="thumbnail"><a href="./how-to/import-manual.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<div class="quarto-listing quarto-listing-container-table" id="listing-listing">
+<div class="listing-actions-group">
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<table class="quarto-listing-table table">
+<thead>
+<tr>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./how-to/import-manual.html" class="no-external-icon">Reuse a Documenter manual</a>
-</h3>
-<div class="listing-description">
-<a href="./how-to/import-manual.html" class="no-external-icon">
-<p>Bring over Markdown, nested navigation, docstrings and runnable examples.</p>
-</a>
-</div>
-</div>
-<div class="metadata">
+<th>
+Title
+</th>
 
-</div>
-</div>
-<div class="quarto-post image-right" data-index="2" data-listing-file-modified-sort="1797093517151" data-listing-reading-time-sort="5" data-listing-word-count-sort="808">
-<div class="thumbnail"><a href="./how-to/customize-theme.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+<th>
+Description
+</th>
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+</tr>
+</thead>
+<tbody class="list">
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./how-to/customize-theme.html" class="no-external-icon">Customize Theme</a>
-</h3>
-<div class="listing-description">
-<a href="./how-to/customize-theme.html" class="no-external-icon">
-<p>Change colors, fonts, and appearance</p>
-</a>
-</div>
-</div>
-<div class="metadata">
+<tr data-index="0" data-listing-file-modified-sort="1797098634178" data-listing-reading-time-sort="3" data-listing-word-count-sort="451" data-listing-title-sort="Deploy to GitHub Pages" data-listing-filename-sort="deploy-github-pages.qmd">
+<td>
+<a href="./how-to/deploy-github-pages.html" class="title listing-title">Deploy to GitHub Pages</a>
+</td>
+<td>
+<span class="listing-description">Choose a workflow, preview the version picker and publish documentation for each release.</span>
+</td>
 
-</div>
-</div>
-<div class="quarto-post image-right" data-index="3" data-listing-file-modified-sort="1797093517151" data-listing-reading-time-sort="5" data-listing-word-count-sort="813">
-<div class="thumbnail"><a href="./how-to/organize-reference.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+</tr>
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<tr data-index="1" data-listing-file-modified-sort="1797098634178" data-listing-reading-time-sort="3" data-listing-word-count-sort="411" data-listing-title-sort="Reuse a Documenter manual" data-listing-filename-sort="import-manual.qmd">
+<td>
+<a href="./how-to/import-manual.html" class="title listing-title">Reuse a Documenter manual</a>
+</td>
+<td>
+<span class="listing-description">Bring over Markdown, nested navigation, docstrings and runnable examples.</span>
+</td>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./how-to/organize-reference.html" class="no-external-icon">Organize Reference Page</a>
-</h3>
-<div class="listing-description">
-<a href="./how-to/organize-reference.html" class="no-external-icon">
-<p>Group and organize your API reference documentation</p>
-</a>
-</div>
-</div>
-<div class="metadata">
+</tr>
 
-</div>
-</div>
-<div class="quarto-post image-right" data-index="4" data-listing-file-modified-sort="1797093517151" data-listing-reading-time-sort="4" data-listing-word-count-sort="715">
-<div class="thumbnail"><a href="./how-to/configure.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+<tr data-index="2" data-listing-file-modified-sort="1797098634178" data-listing-reading-time-sort="5" data-listing-word-count-sort="846" data-listing-title-sort="Customize Theme" data-listing-filename-sort="customize-theme.qmd">
+<td>
+<a href="./how-to/customize-theme.html" class="title listing-title">Customize Theme</a>
+</td>
+<td>
+<span class="listing-description">Change colors, fonts, and appearance</span>
+</td>
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+</tr>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./how-to/configure.html" class="no-external-icon">Configure the Build</a>
-</h3>
-<div class="listing-description">
-<a href="./how-to/configure.html" class="no-external-icon">
-<p>Set build behaviour, comments, and load configuration from TOML</p>
-</a>
-</div>
-</div>
-<div class="metadata">
+<tr data-index="3" data-listing-file-modified-sort="1797098634178" data-listing-reading-time-sort="2" data-listing-word-count-sort="332" data-listing-title-sort="Build an interactive homepage" data-listing-filename-sort="homepage.qmd">
+<td>
+<a href="./how-to/homepage.html" class="title listing-title">Build an interactive homepage</a>
+</td>
+<td>
+<span class="listing-description">Pair a generated docstring with a working example and its Julia source.</span>
+</td>
 
-</div>
-</div>
-<div class="quarto-post image-right" data-index="5" data-listing-file-modified-sort="1797093517151" data-listing-reading-time-sort="2" data-listing-word-count-sort="397">
-<div class="thumbnail"><a href="./how-to/cross-package-links.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+</tr>
 
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+<tr data-index="4" data-listing-file-modified-sort="1797098634178" data-listing-reading-time-sort="5" data-listing-word-count-sort="813" data-listing-title-sort="Organize Reference Page" data-listing-filename-sort="organize-reference.qmd">
+<td>
+<a href="./how-to/organize-reference.html" class="title listing-title">Organize Reference Page</a>
+</td>
+<td>
+<span class="listing-description">Group and organize your API reference documentation</span>
+</td>
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./how-to/cross-package-links.html" class="no-external-icon">Cross-package Links</a>
-</h3>
-<div class="listing-description">
-<a href="./how-to/cross-package-links.html" class="no-external-icon">
-<p>Link to other packages’ docs and let them link back to yours</p>
-</a>
-</div>
-</div>
-<div class="metadata">
+</tr>
 
-</div>
-</div>
-</div>
+<tr data-index="5" data-listing-file-modified-sort="1797098634178" data-listing-reading-time-sort="4" data-listing-word-count-sort="715" data-listing-title-sort="Configure the Build" data-listing-filename-sort="configure.qmd">
+<td>
+<a href="./how-to/configure.html" class="title listing-title">Configure the Build</a>
+</td>
+<td>
+<span class="listing-description">Set build behaviour, comments, and load configuration from TOML</span>
+</td>
+
+</tr>
+
+<tr data-index="6" data-listing-file-modified-sort="1797098634178" data-listing-reading-time-sort="2" data-listing-word-count-sort="397" data-listing-title-sort="Cross-package Links" data-listing-filename-sort="cross-package-links.qmd">
+<td>
+<a href="./how-to/cross-package-links.html" class="title listing-title">Cross-package Links</a>
+</td>
+<td>
+<span class="listing-description">Link to other packages’ docs and let them link back to yours</span>
+</td>
+
+</tr>
+
+</tbody>
+</table>
 <div class="listing-no-matching d-none">No matching items</div>
-</div>
-
-
-
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</div><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Reference – QuartoDocBuilder.jl</title>
+<title>API reference – QuartoDocBuilder.jl</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -57,6 +57,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./reference/default_config.html" rel="next">
+<link href="./assets/mark.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -102,15 +103,16 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="version-selector.css">
-<meta property="og:title" content="Reference – QuartoDocBuilder.jl">
-<meta property="og:description" content="">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="API reference – QuartoDocBuilder.jl">
+<meta property="og:description" content="Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.">
 <meta property="og:site_name" content="QuartoDocBuilder.jl">
-<meta name="twitter:title" content="Reference – QuartoDocBuilder.jl">
-<meta name="twitter:description" content="">
+<meta name="twitter:title" content="API reference – QuartoDocBuilder.jl">
+<meta name="twitter:description" content="Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.">
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -287,6 +289,10 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/mark.svg" alt="" class="navbar-logo light-content">
+    <img src="./assets/mark.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">QuartoDocBuilder.jl</span>
     </a>
@@ -300,82 +306,32 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./tutorials/getting-started.html"> 
 <span class="menu-text">Get started</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./showcase.html"> 
+<span class="menu-text">Showcase</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tutorials</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorials">    
-        <li>
-    <a class="dropdown-item" href="./tutorials.html">
- <span class="dropdown-text">Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./tutorials/getting-started.html">
- <span class="dropdown-text">Getting started</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./tutorials/multiple-sections.html">
- <span class="dropdown-text">Multiple Navbar Sections</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-how-to" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">How-to</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-how-to">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
         <li>
     <a class="dropdown-item" href="./how-to.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">How-to guides</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/deploy-github-pages.html">
- <span class="dropdown-text">Deploy to GitHub Pages</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/import-manual.html">
- <span class="dropdown-text">Reuse a Documenter manual</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/customize-theme.html">
- <span class="dropdown-text">Customize Theme</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/organize-reference.html">
- <span class="dropdown-text">Organize Reference Page</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/configure.html">
- <span class="dropdown-text">Configure the Build</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./how-to/cross-package-links.html">
- <span class="dropdown-text">Cross-package Links</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explanation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Explanation</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-explanation">    
         <li>
     <a class="dropdown-item" href="./explanation.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">Under the hood</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./explanation/architecture.html">
- <span class="dropdown-text">Architecture Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./explanation/docstring-processing.html">
- <span class="dropdown-text">Docstring Processing</span></a>
+    <a class="dropdown-item" href="./compare.html">
+ <span class="dropdown-text">Compare with Documenter</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link active" href="./reference.html" aria-current="page"> 
-<span class="menu-text">Reference</span></a>
+<span class="menu-text">API</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./news.html"> 
@@ -395,765 +351,14 @@ ul.task-list li input[type="checkbox"] {
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./reference.html">Reference</a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-    </div>
-  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Reference</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Configuration</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/default_config.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">default_config</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/detect_repo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">detect_repo</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/detect_version.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">detect_version</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/determine_version_segment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">determine_version_segment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/FooterConfig.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">FooterConfig</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_current_branch.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_current_branch</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_current_tag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_current_tag</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_dark_theme.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_dark_theme</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/is_release_tag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">is_release_tag</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/load_config.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">load_config</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/merge_config.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">merge_config</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/NavbarItem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">NavbarItem</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/QuartoConfig.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">QuartoConfig</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/ReferenceGroup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ReferenceGroup</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/SectionConfig.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SectionConfig</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/ThemeConfig.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ThemeConfig</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/validate_config.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">validate_config</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/VersionConfig.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">VersionConfig</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Content Selectors</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/apply_selector.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">apply_selector</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/auto_group_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">auto_group_objects</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/autodocs_group.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">autodocs_group</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/check_missing_docstrings.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">check_missing_docstrings</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/contains.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">contains</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/documentation_coverage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">documentation_coverage</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/ends_with.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ends_with</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/filter_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">filter_objects</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/group_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">group_objects</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/has_docstring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">has_docstring</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/is_const_symbol.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">is_const_symbol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/is_exported.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">is_exported</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/is_function_symbol.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">is_function_symbol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/is_type_symbol.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">is_type_symbol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/matches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">matches</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/parse_content_selector.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">parse_content_selector</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/reference_page_names.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">reference_page_names</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/starts_with.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">starts_with</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Site Building</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_build_refpage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_build_refpage</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_build_refpage_grouped.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_build_refpage_grouped</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_build_site.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_build_site</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_git_ignore.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_git_ignore</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_index</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_rebuild_all.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_rebuild_all</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_rebuild_reference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_rebuild_reference</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_styles_from_config.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_styles_from_config</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_yaml_from_config.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_yaml_from_config</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Docstring Processing</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_objects_from_module.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_objects_from_module</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_callout_block.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_callout_block</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_doc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_doc</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_doc_page.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_doc_page</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_doc_short.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_doc_short</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_format.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_format</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Articles &amp; News</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/ArticleInfo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ArticleInfo</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/create_article_template.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">create_article_template</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/create_news_template.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">create_news_template</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/detect_get_started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">detect_get_started</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/discover_articles.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">discover_articles</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/discover_articles_recursive.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">discover_articles_recursive</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_article_info.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_article_info</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_article_order.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_article_order</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_article_title.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_article_title</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/has_news.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">has_news</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/linkify_github_refs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">linkify_github_refs</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/news_summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">news_summary</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/NewsVersion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">NewsVersion</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/parse_news.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">parse_news</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_news_page.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_news_page</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Auto-linking</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/autolink_external.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">autolink_external</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/autolink_references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">autolink_references</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/build_reference_index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">build_reference_index</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/clear_external_docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">clear_external_docs</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/create_reference_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">create_reference_report</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/ExternalDocsRegistry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ExternalDocsRegistry</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/ExternalRef.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ExternalRef</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/find_undefined_references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">find_undefined_references</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/get_external_docs_url.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">get_external_docs_url</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/link_julia_docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">link_julia_docs</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/list_external_docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">list_external_docs</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/parse_external_ref.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">parse_external_ref</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/ReferenceIndex.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ReferenceIndex</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/register_common_packages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">register_common_packages</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/register_external_docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">register_external_docs</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/resolve_external_ref.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">resolve_external_ref</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/resolve_reference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">resolve_reference</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Inventories</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/generate_inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">generate_inventory</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/Inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Inventory</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/InventoryItem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">InventoryItem</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/load_inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">load_inventory</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/resolve_inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">resolve_inventory</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/write_inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">write_inventory</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Link Checking &amp; Versioning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/check_internal_links.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">check_internal_links</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/check_link.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">check_link</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/check_links.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">check_links</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/extract_links.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">extract_links</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/extract_links_from_file.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">extract_links_from_file</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/format_linkcheck_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">format_linkcheck_report</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/generate_versions_manifest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">generate_versions_manifest</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/LinkCheckReport.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">LinkCheckReport</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/LinkCheckResult.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">LinkCheckResult</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/read_versions_manifest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">read_versions_manifest</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/write_version_selector_assets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">write_version_selector_assets</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-9-label">GitHub Integration</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_docs_project_toml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_docs_project_toml</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_github_action.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_github_action</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_github_action_simple.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_github_action_simple</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_github_action_versioned.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_github_action_versioned</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_makejl_template.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_makejl_template</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/quarto_setup_instructions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">quarto_setup_instructions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/setup_documentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">setup_documentation</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Other</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/QuartoDocBuilder.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">QuartoDocBuilder</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
-    <h2 id="toc-title">On this page</h2>
+    <h2 id="toc-title">Jump to a group</h2>
    
   <ul class="collapse">
   <li><a href="#sec-configuration" id="toc-sec-configuration" class="nav-link active" data-scroll-target="#sec-configuration">Configuration</a></li>
@@ -1165,7 +370,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#sec-inventories" id="toc-sec-inventories" class="nav-link" data-scroll-target="#sec-inventories">Inventories</a></li>
   <li><a href="#sec-link-checking-versioning" id="toc-sec-link-checking-versioning" class="nav-link" data-scroll-target="#sec-link-checking-versioning">Link Checking &amp; Versioning</a></li>
   <li><a href="#sec-github-integration" id="toc-sec-github-integration" class="nav-link" data-scroll-target="#sec-github-integration">GitHub Integration</a></li>
-  <li><a href="#sec-other" id="toc-sec-other" class="nav-link" data-scroll-target="#sec-other">Other</a></li>
   </ul>
 </nav>
     </div>
@@ -1175,7 +379,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Reference</h1>
+<h1 class="title">API reference</h1>
 </div>
 
 
@@ -1193,7 +397,10 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="qdb-filter" hidden="">
-  <input type="search" class="form-control" placeholder="Filter by name or description" aria-label="Filter reference">
+  <input type="search" class="form-control" placeholder="Filter by name, group or description" aria-label="Filter reference">
+  <select class="form-select" aria-label="Jump to a group" hidden="">
+    <option value="">Jump to a group</option>
+  </select>
   <output aria-live="polite"></output>
 </div>
 <section id="sec-configuration" class="level2 qdb-group">
@@ -1240,6 +447,14 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Get the corresponding dark theme for a light Bootswatch theme.</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="./reference/HomeConfig.html"><code>HomeConfig</code></a></td>
+<td style="text-align: left;">Customize the generated homepage. A plain-text <code>headline</code> replaces the visible site name. Set <code>preview</code> and <code>body</code> to Quarto include files relative to <code>docs/</code> to replace …</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/HomeLink.html"><code>HomeLink</code></a></td>
+<td style="text-align: left;">A shortcut below the homepage introduction. Use a path relative to <code>docs/</code> or an absolute URL. The title and description accept inline Markdown.</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><a href="./reference/is_release_tag.html"><code>is_release_tag</code></a></td>
 <td style="text-align: left;">Check if current git state is a release tag (v<em>.</em>.*)</td>
 </tr>
@@ -1260,22 +475,26 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Main configuration struct for QuartoDocBuilder.</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><a href="./reference/QuartoDocBuilder.html"><code>QuartoDocBuilder</code></a></td>
+<td style="text-align: left;">A Julia package for building documentation websites using Quarto, inspired by R’s pkgdown package and Documenter.jl.</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><a href="./reference/ReferenceGroup.html"><code>ReferenceGroup</code></a></td>
 <td style="text-align: left;">Configuration for a reference section group.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="./reference/SectionConfig.html"><code>SectionConfig</code></a></td>
 <td style="text-align: left;">Configuration for a navbar section (supports multiple dropdowns).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="./reference/ThemeConfig.html"><code>ThemeConfig</code></a></td>
 <td style="text-align: left;">Configuration for theming and appearance.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="./reference/validate_config.html"><code>validate_config</code></a></td>
 <td style="text-align: left;">Validate a configuration struct. Returns true if valid. Prints warnings for any issues found.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="./reference/VersionConfig.html"><code>VersionConfig</code></a></td>
 <td style="text-align: left;">Configuration for multi-version documentation.</td>
 </tr>
@@ -1749,49 +968,57 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-</section>
-<section id="sec-other" class="level2 qdb-group">
-<h2 class="qdb-group anchored" data-anchor-id="sec-other">Other</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Name</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><a href="./reference/QuartoDocBuilder.html"><code>QuartoDocBuilder</code></a></td>
-<td style="text-align: left;">A Julia package for building documentation websites using Quarto, inspired by R’s pkgdown package and Documenter.jl.</td>
-</tr>
-</tbody>
-</table>
 <script>
-// Progressive enhancement. All entries are links even without JavaScript.
+// Keep the index usable as plain linked tables with JavaScript disabled.
 document.addEventListener("DOMContentLoaded", () => {
   const filter = document.querySelector(".qdb-filter");
-  const groups = [...document.querySelectorAll("section.qdb-group")].map(section => ({
-    section,
-    toc: document.querySelector('#TOC a[href="#' + section.id + '"]')?.closest("li"),
-    rows: [...section.querySelectorAll("tbody tr")]
-  }));
-  if (!filter || !groups.length) return;
+  const sections = [...document.querySelectorAll("section.qdb-group")];
+  if (!filter || !sections.length) return;
+
   const input = filter.querySelector("input");
+  const jump = filter.querySelector("select");
+  const toc = document.querySelector("#TOC");
+  const groups = sections.map(section => {
+    const title = section.querySelector("h2").textContent.trim();
+    const option = new Option(title, section.id);
+    jump.add(option);
+    return {
+      section, option,
+      link: toc?.querySelector('a[href$="#' + section.id + '"]')?.closest("li"),
+      rows: [...section.querySelectorAll("tbody tr")].map(row => ({
+        row, text: (title + " " + row.textContent).toLowerCase()
+      }))
+    };
+  });
+
+  // Use a compact group picker only when Quarto hides the table of contents.
+  const layout = () => {
+    jump.hidden = jump.disabled || groups.length < 2 || !!toc?.getClientRects().length;
+  };
+  jump.addEventListener("change", () => {
+    if (jump.value) window.location.hash = jump.value;
+    jump.value = "";
+  });
+  window.addEventListener("resize", layout);
   const update = () => {
     const words = input.value.toLowerCase().trim().split(/\s+/);
     let total = 0;
-    for (const {section, toc, rows} of groups) {
+    for (const {section, link, option, rows} of groups) {
       let count = 0;
-      for (const row of rows) {
-        const text = row.textContent.toLowerCase();
+      for (const {row, text} of rows) {
         row.hidden = !words.every(word => text.includes(word));
         if (!row.hidden) count++;
       }
       section.hidden = !count;
-      if (toc) toc.hidden = !count;
+      option.hidden = !count;
+      option.disabled = !count;
+      if (link) link.hidden = !count;
       total += count;
     }
+    jump.disabled = !total;
+    if (toc) toc.hidden = !total;
     filter.querySelector("output").value = total === 1 ? "1 entry" : total + " entries";
+    layout();
   };
   input.addEventListener("input", update);
   filter.hidden = false;

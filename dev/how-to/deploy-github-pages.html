@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Set up automatic deployment with GitHub Actions">
+<meta name="description" content="Choose a workflow, preview the version picker and publish documentation for each release.">
 
 <title>Deploy to GitHub Pages – QuartoDocBuilder.jl</title>
 <style>
@@ -94,6 +94,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../how-to/import-manual.html" rel="next">
 <link href="../how-to.html" rel="prev">
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -139,11 +140,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../version-selector.css">
+<link rel="stylesheet" href="../assets/site.css">
 <meta property="og:title" content="Deploy to GitHub Pages – QuartoDocBuilder.jl">
-<meta property="og:description" content="Set up automatic deployment with GitHub Actions">
+<meta property="og:description" content="Choose a workflow, preview the version picker and publish documentation for each release.">
 <meta property="og:site_name" content="QuartoDocBuilder.jl">
 <meta name="twitter:title" content="Deploy to GitHub Pages – QuartoDocBuilder.jl">
-<meta name="twitter:description" content="Set up automatic deployment with GitHub Actions">
+<meta name="twitter:description" content="Choose a workflow, preview the version picker and publish documentation for each release.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -324,6 +326,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/mark.svg" alt="" class="navbar-logo light-content">
+    <img src="../assets/mark.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">QuartoDocBuilder.jl</span>
     </a>
@@ -337,82 +343,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../tutorials/getting-started.html"> 
 <span class="menu-text">Get started</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../showcase.html"> 
+<span class="menu-text">Showcase</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tutorials</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorials">    
-        <li>
-    <a class="dropdown-item" href="../tutorials.html">
- <span class="dropdown-text">Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/getting-started.html">
- <span class="dropdown-text">Getting started</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/multiple-sections.html">
- <span class="dropdown-text">Multiple Navbar Sections</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-how-to" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">How-to</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-how-to">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
         <li>
     <a class="dropdown-item" href="../how-to.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">How-to guides</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/deploy-github-pages.html">
- <span class="dropdown-text">Deploy to GitHub Pages</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/import-manual.html">
- <span class="dropdown-text">Reuse a Documenter manual</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/customize-theme.html">
- <span class="dropdown-text">Customize Theme</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/organize-reference.html">
- <span class="dropdown-text">Organize Reference Page</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/configure.html">
- <span class="dropdown-text">Configure the Build</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../how-to/cross-package-links.html">
- <span class="dropdown-text">Cross-package Links</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explanation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Explanation</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-explanation">    
         <li>
     <a class="dropdown-item" href="../explanation.html">
- <span class="dropdown-text">Overview</span></a>
+ <span class="dropdown-text">Under the hood</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../explanation/architecture.html">
- <span class="dropdown-text">Architecture Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../explanation/docstring-processing.html">
- <span class="dropdown-text">Docstring Processing</span></a>
+    <a class="dropdown-item" href="../compare.html">
+ <span class="dropdown-text">Compare with Documenter</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link" href="../reference.html"> 
-<span class="menu-text">Reference</span></a>
+<span class="menu-text">API</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../news.html"> 
@@ -475,6 +431,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../how-to/homepage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Build an interactive homepage</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../how-to/organize-reference.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Organize Reference Page</span></a>
   </div>
@@ -501,16 +463,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#generate-github-actions-workflow" id="toc-generate-github-actions-workflow" class="nav-link active" data-scroll-target="#generate-github-actions-workflow">Generate GitHub Actions Workflow</a></li>
-  <li><a href="#workflow-contents" id="toc-workflow-contents" class="nav-link" data-scroll-target="#workflow-contents">Workflow Contents</a></li>
-  <li><a href="#enable-github-pages" id="toc-enable-github-pages" class="nav-link" data-scroll-target="#enable-github-pages">Enable GitHub Pages</a></li>
-  <li><a href="#custom-domain" id="toc-custom-domain" class="nav-link" data-scroll-target="#custom-domain">Custom Domain</a></li>
-  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a>
-  <ul class="collapse">
-  <li><a href="#build-fails" id="toc-build-fails" class="nav-link" data-scroll-target="#build-fails">Build Fails</a></li>
-  <li><a href="#pages-not-updating" id="toc-pages-not-updating" class="nav-link" data-scroll-target="#pages-not-updating">Pages Not Updating</a></li>
-  <li><a href="#errors" id="toc-errors" class="nav-link" data-scroll-target="#errors">404 Errors</a></li>
-  </ul></li>
+  <li><a href="#choose-a-workflow" id="toc-choose-a-workflow" class="nav-link active" data-scroll-target="#choose-a-workflow">Choose a workflow</a></li>
+  <li><a href="#enable-the-version-picker" id="toc-enable-the-version-picker" class="nav-link" data-scroll-target="#enable-the-version-picker">Enable the version picker</a></li>
+  <li><a href="#preview-version-switching-locally" id="toc-preview-version-switching-locally" class="nav-link" data-scroll-target="#preview-version-switching-locally">Preview version switching locally</a></li>
+  <li><a href="#check-the-published-site" id="toc-check-the-published-site" class="nav-link" data-scroll-target="#check-the-published-site">Check the published site</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vituri/QuartoDocBuilder.jl/edit/main/docs/how-to/deploy-github-pages.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vituri/QuartoDocBuilder.jl/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -525,7 +481,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Set up automatic deployment with GitHub Actions
+    Choose a workflow, preview the version picker and publish documentation for each release.
   </div>
 </div>
 
@@ -542,128 +498,83 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This guide shows how to automatically deploy your documentation to GitHub Pages.</p>
-<section id="generate-github-actions-workflow" class="level2">
-<h2 class="anchored" data-anchor-id="generate-github-actions-workflow">Generate GitHub Actions Workflow</h2>
-<p>QuartoDocBuilder can generate a GitHub Actions workflow for you:</p>
+<p>Start with a working <a href="../tutorials/getting-started.html">local build</a>. The generated workflows run <code>julia --project=docs docs/make.jl</code> and then invoke Quarto separately. Leave <code>render=false</code> in your CI build script to avoid rendering twice.</p>
+<section id="choose-a-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="choose-a-workflow">Choose a workflow</h2>
+<p>Run one of these generators from the repository root. Each writes <code>.github/workflows/docs.yml</code>. If you already have a workflow there, save it first and review the changes before committing.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">One site</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Versioned sites</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">One branch</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">QuartoDocBuilder</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_github_action</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This creates <code>.github/workflows/docs.yml</code>.</p>
-<p>You can override the defaults:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_github_action</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    quarto_version <span class="op">=</span> <span class="st">"pre-release"</span>,       <span class="co"># Quarto version (pre-release has Julia support)</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    julia_version <span class="op">=</span> <span class="st">"1"</span>,                  <span class="co"># Julia version</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    output_dir <span class="op">=</span> <span class="st">"site"</span>,                  <span class="co"># Quarto output directory</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    trigger_branches <span class="op">=</span> [<span class="st">"main"</span>, <span class="st">"master"</span>] <span class="co"># branches that trigger the build</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <strong>GitHub Actions</strong> as the Pages source in your repository settings. The workflow builds pull requests and deploys the site from <code>main</code> or <code>master</code> using the Pages deployment action. See <a href="../reference/quarto_github_action.html">the generator options</a> for Julia and Quarto versions and the output directory.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">QuartoDocBuilder</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_github_action_versioned</span>(dev_branch<span class="op">=</span><span class="st">"main"</span>, keep_versions<span class="op">=</span><span class="fl">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="../reference/quarto_github_action_versioned.html">versioned generator</a> maintains a <code>gh-pages</code> branch. Each release tag such as <code>v1.2.0</code> gets its own directory. The workflow also copies that release into <code>stable/</code> and publishes the development branch under <code>dev/</code>. The root redirects to <code>stable/</code> once a release is available. The <a href="https://github.com/vituri/QuartoDocBuilder.jl/blob/main/.github/workflows/docs.yml">workflow for this site</a> uses this layout.</p>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">QuartoDocBuilder</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_github_action_simple</span>(branch<span class="op">=</span><span class="st">"gh-pages"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="../reference/quarto_github_action_simple.html">simple generator</a> writes a single copy of the site to the chosen branch. Use a dedicated publication branch for generated files.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Publishing from a branch
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For the branch workflows, choose <strong>Deploy from a branch</strong> and the root of the publication branch in Pages settings. Check your repository’s deployment setup. Pushes made with the default <code>GITHUB_TOKEN</code> do not trigger a branch Pages build. Use a separate Pages deployment step or an appropriate publishing credential. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub’s publishing guide</a>.</p>
+</div>
+</div>
 </section>
-<section id="workflow-contents" class="level2">
-<h2 class="anchored" data-anchor-id="workflow-contents">Workflow Contents</h2>
-<p>The generated workflow:</p>
-<ol type="1">
-<li>Triggers on pushes (and PRs) to the configured branches</li>
-<li>Installs Julia and Quarto, caching Julia packages</li>
-<li>Runs <code>julia --project=docs docs/make.jl</code> to build the Quarto project</li>
-<li>Runs <code>quarto render</code></li>
-<li>Uploads <code>docs/site</code> and deploys it to GitHub Pages (on <code>main</code>/<code>master</code>)</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Build and Deploy Documentation</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"main"</span><span class="kw">,</span><span class="at"> </span><span class="st">"master"</span><span class="kw">]</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pull_request</span><span class="kw">:</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"main"</span><span class="kw">,</span><span class="at"> </span><span class="st">"master"</span><span class="kw">]</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pages</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> julia-actions/setup-julia@v2</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'1'</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install Julia dependencies</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> </span><span class="ch">|</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">          julia --project=docs -e '</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="at">            using Pkg</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="at">            Pkg.develop(PackageSpec(path=pwd()))</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="at">            Pkg.instantiate()</span></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="st">'</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="st">      - name: Build documentation (Julia)</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="st">        run: julia --project=docs docs/make.jl</span></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="st">      - uses: quarto-dev/quarto-actions/setup@v2</span></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="st">        with:</span></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="st">          version: pre-release</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="st">      - name: Render Quarto site</span></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="st">        run: cd docs &amp;&amp; quarto render</span></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="st">      - uses: actions/upload-pages-artifact@v3</span></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="st">        with:</span></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="st">          path: docs/site</span></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="st">  deploy:</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="st">    needs: build</span></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="st">    if: github.ref == '</span><span class="at">refs/heads/main' || github.ref == 'refs/heads/master'</span></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">name</span><span class="kw">:</span><span class="at"> github-pages</span></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">url</span><span class="kw">:</span><span class="at"> ${{ steps.deployment.outputs.page_url }}</span></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/deploy-pages@v4</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">id</span><span class="kw">:</span><span class="at"> deployment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="enable-the-version-picker" class="level2">
+<h2 class="anchored" data-anchor-id="enable-the-version-picker">Enable the version picker</h2>
+<p>With a versioned workflow, set the same development branch in <code>docs/make.jl</code>. This also sets the branch used by the edit links.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MyPackage</span>, <span class="bu">QuartoDocBuilder</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">quarto_build_site</span>(MyPackage;</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    root<span class="op">=</span><span class="fu">dirname</span>(<span class="pp">@__DIR__</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    repo<span class="op">=</span><span class="st">"owner/MyPackage.jl"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    version<span class="op">=</span><span class="fu">VersionConfig</span>(enabled<span class="op">=</span><span class="cn">true</span>, dev_branch<span class="op">=</span><span class="st">"main"</span>),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each copy reads <code>versions.json</code> from the shared parent directory. Choosing a release opens the same page if available, or that release’s homepage. The picker stays hidden when you preview a single site without a manifest.</p>
 </section>
-<section id="enable-github-pages" class="level2">
-<h2 class="anchored" data-anchor-id="enable-github-pages">Enable GitHub Pages</h2>
-<ol type="1">
-<li>Go to your repository <strong>Settings</strong></li>
-<li>Click <strong>Pages</strong> in the sidebar</li>
-<li>Under “Build and deployment”, select <strong>GitHub Actions</strong></li>
-<li>Push to <code>main</code> to trigger the first build</li>
-</ol>
+<section id="preview-version-switching-locally" class="level2">
+<h2 class="anchored" data-anchor-id="preview-version-switching-locally">Preview version switching locally</h2>
+<p>After rendering <code>docs/site/</code>, run this Julia snippet in the package root. It places two copies of your current build under a new temporary directory so you can try the picker without publishing a release.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>preview <span class="op">=</span> <span class="fu">mktempdir</span>(cleanup<span class="op">=</span><span class="cn">false</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> version <span class="kw">in</span> [<span class="st">"dev"</span>, <span class="st">"stable"</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cp</span>(<span class="st">"docs/site"</span>, <span class="fu">joinpath</span>(preview, version))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">write</span>(<span class="fu">joinpath</span>(preview, <span class="st">"versions.json"</span>), <span class="st">"""</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="st">{</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="st">  "versions": [</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="st">    {"version": "dev", "url": "/dev/"},</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="st">    {"version": "stable", "url": "/stable/"}</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="st">  ]</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">run</span>(<span class="ss">`python3 -m http.server 8000 --bind 127.0.0.1 --directory $preview`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open <code>http://127.0.0.1:8000/dev/</code>, visit an API page and switch to <strong>stable</strong>. The path after the version should stay the same. Stop the local Python server with Ctrl+C and remove the temporary copies when finished.</p>
 </section>
-<section id="custom-domain" class="level2">
-<h2 class="anchored" data-anchor-id="custom-domain">Custom Domain</h2>
-<p>To use a custom domain:</p>
-<ol type="1">
-<li>Add a <code>CNAME</code> file to <code>docs/</code> with your domain</li>
-<li>Configure DNS records for your domain</li>
-<li>Enable HTTPS in GitHub Pages settings</li>
-</ol>
-</section>
-<section id="troubleshooting" class="level2">
-<h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
-<section id="build-fails" class="level3">
-<h3 class="anchored" data-anchor-id="build-fails">Build Fails</h3>
-<p>Check the Actions log for errors. Common issues:</p>
+<section id="check-the-published-site" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-published-site">Check the published site</h2>
 <ul>
-<li>Missing dependencies in <code>docs/Project.toml</code></li>
-<li>Quarto rendering errors</li>
-<li>Julia compilation errors</li>
-</ul>
-</section>
-<section id="pages-not-updating" class="level3">
-<h3 class="anchored" data-anchor-id="pages-not-updating">Pages Not Updating</h3>
-<ul>
-<li>Ensure the workflow completed successfully</li>
-<li>Check that <code>docs/site/</code> is being uploaded</li>
-<li>Wait a few minutes for GitHub to deploy</li>
-</ul>
-</section>
-<section id="errors" class="level3">
-<h3 class="anchored" data-anchor-id="errors">404 Errors</h3>
-<ul>
-<li>Verify <code>output_dir = "site"</code> in your config</li>
-<li>Check that <code>_quarto.yml</code> is generated correctly</li>
+<li>If a build fails, inspect the Julia and Quarto steps separately. Confirm the package and its dependencies are available in <code>docs/Project.toml</code>.</li>
+<li>If pages are missing, check that the workflow’s <code>output_dir</code> matches the generated <code>project.output-dir</code> in <code>docs/_quarto.yml</code>.</li>
+<li>If a version is missing, inspect <code>versions.json</code> at the root and verify that the corresponding directory contains an <code>index.html</code>.</li>
 </ul>
 
 
-</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
