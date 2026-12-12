@@ -48,8 +48,8 @@ end
 
 function _home_links(links)
     isempty(links) && return ""
-    items = ["::: .qdb-path\n\n[$(l.title)]($(l.href))\n\n$(l.description)\n\n:::" for l in links]
-    ":::: .qdb-paths\n\n" * join(items, "\n\n") * "\n\n::::\n\n"
+    items = ["::: {.qdb-path}\n\n[$(l.title)]($(l.href))\n\n$(l.description)\n\n:::" for l in links]
+    ":::: {.qdb-paths}\n\n" * join(items, "\n\n") * "\n\n::::\n\n"
 end
 
 function _homepage(config, catalog)

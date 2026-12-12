@@ -4,7 +4,9 @@
         write("README.md", "# AutolinkSample\n\nBuild a site for `alpha_func`.\n")
         mkpath("docs/src")
         write("docs/src/intro.md", "# Introduction\n\nSee [`beta_func`](@ref).\n\n```@docs\nalpha_func\n```\n")
+        write("docs/_plot.qmd", "**Included example**")
         site = quarto_build_site(AutolinkSample;
+            home=HomeConfig(preview="_plot.qmd", links=[HomeLink("Explore", "reference.qmd", "Search")]),
             pages=["intro.md"], strict=true, render=true, repo="user/example",
             version=VersionConfig(enabled=true), theme=ThemeConfig(primary="#215899"))
         @test site == abspath("docs/site")
@@ -13,6 +15,9 @@
         @test occursin("alpha_func", read(joinpath(site, "search.json"), String))
         home = read(joinpath(site, "index.html"), String)
         @test occursin("qdb-lead", home)
+        @test occursin("Included example", home)
+        @test occursin("class=\"qdb-paths\"", home)
+        @test occursin("class=\"qdb-path\"", home)
         @test occursin("reference/alpha_func.html", home)
         index = read(joinpath(site, "reference.html"), String)
         @test occursin("qdb-filter", index)
