@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
     jump.add(option);
     return {
       section, option,
-      link: toc?.querySelector('a[href="#' + section.id + '"]')?.closest("li"),
+      link: toc?.querySelector('a[href$="#' + section.id + '"]')?.closest("li"),
       rows: [...section.querySelectorAll("tbody tr")].map(row => ({
         row, text: (title + " " + row.textContent).toLowerCase()
       }))
