@@ -98,7 +98,7 @@ function _documented_bindings_impl(
                 mods = join([string(b.mod, ".", b.var) for b in bs], ", ")
                 push!(parts, "$v ($mods)")
             end
-            @warn "Name collision(s) in recursive documentation — page files may be overwritten: " *
+            @warn "Name collision(s) in recursive documentation — using qualified page names: " *
                   join(parts, "; ")
         end
     end
@@ -384,7 +384,7 @@ sym  # :my_function
 function parse_content_selector(s::String)
     if occursin(":", s)
         parts = split(s, ":", limit=2)
-        selector_type, arg = parts[1], parts[2]
+        selector_type, arg = parts[1], String(parts[2])
 
         if selector_type == "starts_with"
             return starts_with(arg)

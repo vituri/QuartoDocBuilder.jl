@@ -46,52 +46,6 @@ end
 
 
 """
-    quarto_build_refpage(module_name; output = "docs/reference.qmd", recursive = false)
-
-Build the docs/reference.qmd file with a short description of
-each object.
-
-# Arguments
-
-- `module_name`: the module name.
-
-- `output`: the output file. By default, it is "docs/reference.qmd".
-
-- `recursive`: when `true`, include documented bindings from submodules
-  (default: `false`).
-"""
-function quarto_build_refpage(module_name; output = "docs/reference.qmd", recursive::Bool = false)
-  mkpath(dirname(output))
-  fs = get_objects_from_module(module_name; recursive=recursive)
-
-  # Collision-safe page names so the index links match the generated files.
-  page_names = (module_name isa Module && all(b -> b isa Base.Docs.Binding, fs)) ?
-               reference_page_names(collect(fs), module_name) :
-               Dict{Base.Docs.Binding, String}()
-
-  short_docs = map(fs) do f
-      pn = get(page_names, f, nothing)
-      x = quarto_doc_short(f; page_name = pn)
-      if x isa Vector
-          return string(x...)
-      else
-          return x
-      end
-  end
-
-  s = """---
-engine: markdown
----
-
-# Reference
-
-$(string(short_docs...))
-"""
-
-  write(output, s)
-end
-
-"""
     _mask_regions(text::String, pattern::Regex) -> (masked::String, store::Vector{String})
 
 Replace all non-overlapping matches of `pattern` in `text` with unique placeholder
@@ -136,21 +90,11 @@ function _autolink_file_content(text::String, index::ReferenceIndex; self_name::
     end
     local_index = ReferenceIndex(local_entries, index.module_name)
 
-    # Mask fenced code blocks first (``` ... ``` — may span multiple lines)
-    fence_pattern = r"```[\s\S]*?```"
-    text_masked_fences, fence_store = _mask_regions(text, fence_pattern)
-
-    # Mask existing markdown links whose display text is a backtick expression,
-    # e.g. [`foo`](reference/foo.qmd) — avoids nested links.
-    link_pattern = r"\[`[^`]*`\]\([^)]*\)"
-    text_masked_links, link_store = _mask_regions(text_masked_fences, link_pattern)
-
-    # Run autolinker on the clean text
-    linked = autolink_references(text_masked_links, local_index)
-
-    # Restore in reverse mask order
-    restored_links = _unmask_regions(linked, link_store)
-    _unmask_regions(restored_links, fence_store)
+    # Use one pass: separate stores would reuse the same placeholder number
+    # for both a fenced example and a link and silently corrupt the example.
+    protected = r"(?ms)\A---\r?\n.*?^---[ \t]*$|^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$|!?\[[^\]\n]*\]\([^\n)]*\)|``[^`]*``"
+    masked, regions = _mask_regions(text, protected)
+    _unmask_regions(autolink_references(masked, local_index), regions)
 end
 
 """
@@ -272,17 +216,8 @@ function _build_site(config::QuartoConfig, render::Bool)
     # Create .gitignore
     quarto_git_ignore(_output_dir(config))
 
-    # Create reference directory and pages
-    if !isdir("docs/reference")
-        mkdir("docs/reference")
-    end
-
-    # Generate reference page (grouped if config has groups)
-    if !isempty(config.reference)
-        quarto_build_refpage_grouped(module_name, config; recursive=config.include_submodules)
-    else
-        quarto_build_refpage(module_name; recursive=config.include_submodules)
-    end
+    catalog = _catalog(config)
+    _write_reference(config, catalog)
 
     # Create section directories and index files
     for section in config.sections
@@ -321,27 +256,10 @@ $desc
         quarto_news_page(config)
     end
 
-    quarto_yaml_from_config(config; force=true)
+    quarto_yaml_from_config(config; force=true, catalog=catalog)
 
     # Copy README as index with module name as title
     quarto_index(title=_sitename(config))
-
-    # Generate individual function documentation pages, using collision-safe
-    # page names so submodule bindings sharing a `.var` get distinct files.
-    fs = get_objects_from_module(module_name; recursive=config.include_submodules)
-    page_names = reference_page_names(collect(fs), module_name)
-    for f in fs
-        quarto_doc_page(f; name = get(page_names, f, nothing))
-    end
-
-    # Write the Sphinx inventory (objects.inv) so other packages can link back
-    # to this site. URIs are relative; consumers resolve them against the URL
-    # they fetched objects.inv from, so base_url stays empty.
-    write_inventory(
-        generate_inventory(module_name; version=detect_version(), recursive=config.include_submodules),
-        "docs/objects.inv"
-    )
-    @info "Wrote inventory to docs/objects.inv"
 
     # Generate styles
     quarto_styles_from_config(config)
@@ -352,36 +270,6 @@ $desc
         # Determine current version for info
         version_segment = determine_version_segment(config.version)
         @info "Version selector enabled. Building for version: $version_segment"
-    end
-
-    # Post-process: autolink cross-references in generated .qmd files
-    if config.autolink
-        # Index for docs/reference.qmd (top-level): URLs like "reference/name.qmd"
-        top_index = build_reference_index(module_name; base_path="reference", recursive=config.include_submodules)
-        # Index for docs/reference/*.qmd (sibling-relative): URLs like "name.qmd"
-        sibling_index = build_reference_index(module_name; base_path=".", recursive=config.include_submodules)
-
-        # Process the top-level reference index page
-        ref_page = "docs/reference.qmd"
-        if isfile(ref_page)
-            content = read(ref_page, String)
-            content = _autolink_file_content(content, top_index)
-            write(ref_page, content)
-        end
-
-        # Process each individual reference page
-        ref_dir = "docs/reference"
-        if isdir(ref_dir)
-            for fname in readdir(ref_dir)
-                endswith(fname, ".qmd") || continue
-                fpath = joinpath(ref_dir, fname)
-                # Derive self-name from filename (strip .qmd)
-                self_name = fname[1:end-4]
-                content = read(fpath, String)
-                content = _autolink_file_content(content, sibling_index; self_name=self_name)
-                write(fpath, content)
-            end
-        end
     end
 
     # Validate internal links
@@ -396,171 +284,6 @@ $desc
         return abspath("docs", _output_dir(config))
     end
     return abspath("docs")
-end
-
-"""
-    quarto_build_refpage_grouped(module_name::Module, config::QuartoConfig; output::String="docs/reference.qmd", recursive::Bool=false)
-
-Build a grouped reference page with sections, titles, and descriptions.
-Similar to pkgdown's reference page organization.
-
-# Arguments
-- `module_name::Module`: Module to document
-- `config::QuartoConfig`: Configuration with reference groups
-- `output::String`: Output file path
-- `recursive::Bool`: when `true`, include documented bindings from submodules
-  (default: `false`).
-
-# Example
-```julia
-config = QuartoConfig(
-    module_name = MyModule,
-    reference = [
-        ReferenceGroup(title="Core Functions", desc="Main functionality", contents=[:func1, :func2]),
-        ReferenceGroup(title="Utilities", contents=[starts_with("util_")])
-    ]
-)
-quarto_build_refpage_grouped(MyModule, config)
-```
-"""
-function quarto_build_refpage_grouped(module_name::Module, config::QuartoConfig; output::String="docs/reference.qmd", recursive::Bool=false)
-    mkpath(dirname(output))
-    groups = config.reference
-
-    # If no groups specified, use auto-grouping
-    if isempty(groups)
-        grouped = auto_group_objects(module_name; recursive=recursive)
-    else
-        grouped = group_objects(module_name, groups; recursive=recursive)
-    end
-
-    # Build a symbol -> binding map and collision-safe page names so links point
-    # to the actual generated files (important when submodules introduce name
-    # collisions). For colliding symbols, the first binding encountered wins;
-    # `group_objects` already dedupes by symbol.
-    bindings = _documented_bindings(module_name; recursive=recursive)
-    page_names = reference_page_names(bindings, module_name)
-    sym_to_binding = Dict{Symbol, Base.Docs.Binding}()
-    for b in bindings
-        get!(sym_to_binding, b.var, b)
-    end
-
-    s = """---
-title: "Reference"
-toc: true
-toc-depth: 2
----
-
-"""
-
-    for (group, symbols) in grouped
-        if isempty(symbols)
-            continue
-        end
-
-        # Section anchor
-        anchor = lowercase(replace(group.title, " " => "-", "_" => "-"))
-        s *= "## $(group.title) {#sec-$anchor}\n\n"
-
-        # Description if provided
-        if !isempty(group.desc)
-            s *= "$(group.desc)\n\n"
-        end
-
-        # Table of functions
-        s *= "| Function | Description |\n"
-        s *= "|----------|-------------|\n"
-
-        for sym in symbols
-            binding = get(sym_to_binding, sym, nothing)
-            page = binding !== nothing ? get(page_names, binding, string(sym)) : string(sym)
-            short_desc = _get_short_description(module_name, sym; binding=binding)
-            # Escape pipe characters in description
-            short_desc = replace(short_desc, "|" => "\\|")
-            s *= "| [`$sym`](reference/$page.qmd) | $short_desc |\n"
-        end
-
-        s *= "\n"
-    end
-
-    write(output, s)
-    @info "Grouped reference page created at $output"
-end
-
-"""
-Internal: Get short description for a symbol.
-
-When `binding` is supplied (a `Base.Docs.Binding`), the docstring is looked up
-through it so symbols owned by submodules resolve correctly. Otherwise the
-symbol is resolved against `module_name`.
-"""
-function _get_short_description(module_name::Module, sym::Symbol; binding=nothing)
-    try
-        lookup = binding !== nothing ? binding : Base.Docs.Binding(module_name, sym)
-        doc = Base.Docs.doc(lookup)
-        doc === nothing && return ""
-        doc_str = string(doc)
-
-        # Get first paragraph/sentence
-        lines = split(doc_str, "\n")
-        for line in lines
-            line = strip(line)
-            if !isempty(line) && !startswith(line, "#") && !startswith(line, "```")
-                # Truncate if too long
-                if length(line) > 100
-                    return line[1:97] * "..."
-                end
-                return line
-            end
-        end
-        return ""
-    catch
-        return ""
-    end
-end
-
-"""
-    quarto_rebuild_reference(module_name::Module)
-    quarto_rebuild_reference(config::QuartoConfig)
-
-Rebuild only the reference pages (individual function docs and index).
-Useful for updating docs without regenerating the entire site.
-"""
-function quarto_rebuild_reference(module_name::Module)
-    # Regenerate individual pages
-    fs = get_objects_from_module(module_name)
-    for f in fs
-        quarto_doc_page(f)
-    end
-
-    # Regenerate index
-    quarto_build_refpage(module_name)
-
-    @info "Reference pages rebuilt"
-end
-
-function quarto_rebuild_reference(config::QuartoConfig)
-    if config.module_name === nothing
-        error("QuartoConfig.module_name must be set")
-    end
-
-    module_name = config.module_name
-
-    # Regenerate individual pages with collision-safe page names.
-    fs = get_objects_from_module(module_name; recursive=config.include_submodules)
-    page_names = reference_page_names(collect(fs), module_name)
-    for f in fs
-        quarto_doc_page(f; name = get(page_names, f, nothing))
-    end
-
-    # Regenerate index (grouped or simple)
-    if !isempty(config.reference)
-        quarto_build_refpage_grouped(module_name, config; recursive=config.include_submodules)
-    else
-        quarto_build_refpage(module_name; recursive=config.include_submodules)
-    end
-
-    @info "Reference pages rebuilt"
 end
 
 """

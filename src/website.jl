@@ -30,7 +30,7 @@ function _nav_item(item)
     result
 end
 
-function _navigation(config)
+function _navigation(config, catalog)
     nav = _Options()
     isempty(config.logo) || (nav["logo"] = config.logo)
     left = _Options[]
@@ -54,8 +54,15 @@ function _navigation(config)
             "style"=>"docked", "contents"=>[overview; entries]))
     end
     push!(left, _Options("text"=>"Reference", "href"=>"reference.qmd"))
+    contents = Any[_Options("text"=>"Reference", "href"=>"reference.qmd")]
+    if catalog !== nothing
+        for (group, members) in catalog.groups
+            links = [_Options("text"=>catalog.pages[b], "href"=>_reference_href(catalog.pages[b])) for b in members]
+            push!(contents, _Options("section"=>group.title, "contents"=>links))
+        end
+    end
     push!(sidebars, _Options("title"=>"Reference", "style"=>"docked",
-        "contents"=>Any["reference.qmd", _Options("auto"=>"reference/*")]))
+                             "collapse-level"=>1, "contents"=>contents))
     if config.news && isfile(config.news_file) && isfile("docs/news.qmd")
         push!(left, _Options("text"=>"News", "href"=>"news.qmd"))
     end
@@ -69,8 +76,8 @@ function _navigation(config)
     nav, sidebars
 end
 
-function _website(config)
-    nav, sidebars = _navigation(config)
+function _website(config, catalog)
+    nav, sidebars = _navigation(config, catalog)
     website = _Options(
         "title"=>_sitename(config), "page-navigation"=>true, "bread-crumbs"=>true,
         "back-to-top-navigation"=>true, "reader-mode"=>true,
@@ -127,7 +134,7 @@ _exec_value(s) = s == "false" ? false : s == "true" ? true : s
 Write `docs/_quarto.yml`. Use `config.quarto` to override any nested Quarto option,
 including search, code folding, branding, language or extra resources.
 """
-function quarto_yaml_from_config(config::QuartoConfig; force::Bool=false)
+function quarto_yaml_from_config(config::QuartoConfig; force::Bool=false, catalog=_catalog(config))
     _ensure_docs_dir()
     path = "docs/_quarto.yml"
     if isfile(path) && !force
@@ -139,6 +146,6 @@ function quarto_yaml_from_config(config::QuartoConfig; force::Bool=false)
                             "resources"=>["objects.inv"]),
         "execute"=>_Options("freeze"=>_exec_value(config.freeze), "cache"=>_exec_value(config.cache),
                             "warning"=>_exec_value(config.warning)),
-        "website"=>_website(config), "engine"=>"julia", "format"=>_Options("html"=>_html(config)))
+        "website"=>_website(config, catalog), "engine"=>"julia", "format"=>_Options("html"=>_html(config)))
     YAML.write_file(path, _merge_options(defaults, config.quarto))
 end

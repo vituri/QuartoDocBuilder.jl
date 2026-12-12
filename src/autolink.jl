@@ -45,31 +45,17 @@ index.entries["my_function"]  # "reference/my_function.qmd"
 ```
 """
 function build_reference_index(module_name::Module; base_path::String="reference", recursive::Bool=false)
+    bindings = _documented_bindings(module_name; recursive=recursive)
+    _reference_index(module_name, reference_page_names(bindings, module_name), base_path)
+end
+
+function _reference_index(module_name, pages, base_path)
     entries = Dict{String, String}()
-
-    if recursive
-        bindings = _documented_bindings(module_name; recursive=true)
-        page_names = reference_page_names(bindings, module_name)
-        for b in bindings
-            page = page_names[b]
-            url = "$base_path/$page.qmd"
-            # Key by the (possibly qualified) page name, e.g. "Inner.foo".
-            entries[page] = url
-            # Also key by the bare name when it is unambiguous (the page name
-            # equals the bare name only for non-colliding bindings).
-            bare = string(b.var)
-            if page == bare
-                entries[bare] = url
-            end
-        end
-    else
-        for (sym, _) in Base.Docs.meta(module_name)
-            name = _reference_name(sym)
-            url = "$base_path/$name.qmd"
-            entries[name] = url
-        end
+    for (binding, name) in pages
+        url = "$base_path/$(_page_stem(name)).qmd"
+        entries[name] = url
+        entries[_qualified_relative_name(binding, module_name)] = url
     end
-
     ReferenceIndex(entries, module_name)
 end
 

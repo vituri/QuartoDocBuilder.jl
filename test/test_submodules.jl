@@ -338,3 +338,31 @@ end # module CollisionPkg
     end
 
 end
+
+@testset "Reference groups, navigation and inventory agree" begin
+    with_temp_project() do _
+        quarto_build_site(CollisionPkg; include_submodules=true,
+            reference=[ReferenceGroup(title="Core", contents=["starts_with:foo"])])
+        index = read("docs/reference.qmd", String)
+        @test occursin("reference/Inner.foo.qmd", index)
+        @test occursin("reference/foo.qmd", index)
+        @test occursin("## Other", index)
+        @test occursin("<script>", index)
+        @test occursin("class=\"qdb-filter\"", index)
+        @test occursin("Outer foo", index)
+        @test occursin("Inner foo", index)
+        yaml = QuartoDocBuilder.YAML.load_file("docs/_quarto.yml")
+        core = yaml["website"]["sidebar"][end]["contents"][2]
+        @test core["section"] == "Core"
+        @test Set(item["href"] for item in core["contents"]) ==
+            Set(["reference/foo.qmd", "reference/Inner.foo.qmd"])
+    end
+    with_temp_project() do _
+        quarto_build_site(OuterMod; exports_only=true, include_submodules=true)
+        @test !isfile("docs/reference/OuterType.qmd")
+        @test length(load_inventory("docs/objects.inv").items) == 3
+        @test occursin("## Functions", read("docs/reference.qmd", String))
+    end
+    @test !startswith(QuartoDocBuilder._page_stem("_hidden"), "_")
+    @test !occursin("/", QuartoDocBuilder._page_stem("/"))
+end

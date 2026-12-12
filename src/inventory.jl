@@ -323,36 +323,18 @@ generated pages (see [`reference_page_names`](@ref)).
 function generate_inventory(mod::Module; project::AbstractString=string(nameof(mod)),
                             version::AbstractString="", base_url::AbstractString="",
                             recursive::Bool=false)
+    bindings = _documented_bindings(mod; recursive=recursive)
+    _inventory(mod, bindings, reference_page_names(bindings, mod), project, version, base_url)
+end
+
+function _inventory(mod, bindings, pages, project, version, base_url)
     items = InventoryItem[]
-
-    if recursive
-        bindings = _documented_bindings(mod; recursive=true)
-        page_names = reference_page_names(bindings, mod)
-        for b in bindings
-            page = page_names[b]
-            value = isdefined(b.mod, b.var) ? getfield(b.mod, b.var) : nothing
-            role = _inventory_role(value)
-            # Fully qualified object name: project prefix + qualified relative
-            # name (the page name already carries the submodule path on
-            # collision; for unique names it is the bare name). Use the module
-            # path to qualify the object name regardless of collision.
-            relname = _qualified_relative_name(b, mod)
-            fqname = string(project, ".", relname)
-            uri = "reference/$(page).html#sec-doc"
-            push!(items, InventoryItem(fqname, "jl", role, 1, uri))
-        end
-    else
-        for (binding, _) in Base.Docs.meta(mod)
-            short = _binding_name(binding)
-            value = (binding isa Base.Docs.Binding && isdefined(binding.mod, binding.var)) ?
-                    getfield(binding.mod, binding.var) : nothing
-            role = _inventory_role(value)
-            fqname = string(project, ".", short)
-            uri = "reference/$(short).html#sec-doc"
-            push!(items, InventoryItem(fqname, "jl", role, 1, uri))
-        end
+    for b in bindings
+        role = _inventory_role(_doc_target(b))
+        fqname = string(project, ".", _qualified_relative_name(b, mod))
+        uri = "reference/$(_page_stem(pages[b])).html#sec-doc"
+        push!(items, InventoryItem(fqname, "jl", role, 1, uri))
     end
-
     return Inventory(project, version, items; root_url = base_url)
 end
 
@@ -369,15 +351,4 @@ function _qualified_relative_name(b::Base.Docs.Binding, root::Module)
     end
     prefix = join(string.(path), ".")
     return isempty(prefix) ? bare : prefix * "." * bare
-end
-
-# Local helper mirroring autolink.jl's _reference_name (kept private here so
-# inventory.jl is self-contained regardless of include order).
-function _binding_name(item)
-    if item isa Base.Docs.Binding
-        return string(item.var)
-    elseif item isa Symbol
-        return string(item)
-    end
-    return string(item)
 end

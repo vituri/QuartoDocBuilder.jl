@@ -186,6 +186,7 @@ Main configuration struct for QuartoDocBuilder.
 - `warning::String`: Show warnings (default: "false")
 
 ## Reference
+- `exports_only::Bool`: Limit pages, navigation and inventory to exported names (default `false`)
 - `reference::Vector{ReferenceGroup}`: Reference page organization
 
 ## Sections (Multiple Navbar Dropdowns)
@@ -256,6 +257,7 @@ Base.@kwdef struct QuartoConfig
     warning::String = "false"
 
     # Reference
+    exports_only::Bool = false
     reference::Vector{ReferenceGroup} = ReferenceGroup[]
 
     # Sections (multiple navbar dropdowns)
@@ -650,6 +652,7 @@ function _toml_to_config(data::Dict)
         freeze = string(get(execution, "freeze", "auto")),
         cache = string(get(execution, "cache", "true")),
         warning = string(get(execution, "warning", "false")),
+        exports_only = get(project, "exports_only", false),
         reference = reference,
         sections = sections,
         get_started = get(project, "get_started", ""),
@@ -720,6 +723,7 @@ function merge_config(base::QuartoConfig, overrides::QuartoConfig)
         freeze = overrides.freeze != "auto" ? overrides.freeze : base.freeze,
         cache = overrides.cache != "true" ? overrides.cache : base.cache,
         warning = overrides.warning != "false" ? overrides.warning : base.warning,
+        exports_only = overrides.exports_only || base.exports_only,
         reference = !isempty(overrides.reference) ? overrides.reference : base.reference,
         sections = !isempty(overrides.sections) ? overrides.sections : base.sections,
         get_started = !isempty(overrides.get_started) ? overrides.get_started : base.get_started,

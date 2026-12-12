@@ -326,7 +326,7 @@ function quarto_doc_page(s; dir = "docs/reference", name::Union{Nothing,String}=
 
       $(str_concat(blocks, sep = "\n --- \n "))
       """
-    path = "$(dir)/$(st).qmd"
+    path = joinpath(dir, _page_stem(st) * ".qmd")
     @info "Writing docs to file $path"
     write(path, qmd)
 end
@@ -431,7 +431,7 @@ function quarto_doc_short(b; page_name::Union{Nothing,String}=nothing)
 
 """
 
-[$(link_label)](reference/$(page_name).qmd)
+[$(link_label)](reference/$(_page_stem(page_name)).qmd)
 
 > $(description)
 

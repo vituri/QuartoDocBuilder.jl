@@ -195,6 +195,7 @@ export check_links, check_internal_links, format_linkcheck_report
 # ============================================================================
 # Site Building (depends on all above)
 # ============================================================================
+include("reference.jl")
 include("website.jl")
 include("build.jl")
 
