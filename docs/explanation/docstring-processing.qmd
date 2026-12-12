@@ -4,8 +4,6 @@ description: "How Julia docstrings are converted to Quarto documentation"
 order: 2
 ---
 
-# Docstring Processing
-
 QuartoDocBuilder automatically extracts and formats Julia docstrings for Quarto.
 
 ## How It Works
@@ -141,13 +139,10 @@ reference = [
 
 ### Short Descriptions
 
-The reference index links each object and follows it with a short description.
-For a docstring that starts with a signature code block, the rendered signature
-is the link text; otherwise the object name is used. The description is a
-blockquote of the docstring's first paragraph, truncated to roughly 200
-characters. Because the index is also passed through the structure-agnostic
-renderer, a paragraph-first docstring produces a valid entry rather than
-crashing the build.
+The index links each binding by name. The summary comes from the first
+paragraph of prose, skipping the signature. Longer descriptions are shortened
+to about 170 characters. The full page keeps each documented method, with a
+source link when the original file belongs to the repository.
 
 ## Best Practices
 

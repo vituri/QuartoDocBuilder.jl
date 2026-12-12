@@ -1,75 +1,60 @@
 # QuartoDocBuilder.jl
 
-QuartoDocBuilder.jl generates a documentation website for a Julia package by
-building a [Quarto](https://quarto.org/) project from your docstrings,
-`README.md`, `NEWS.md` and a set of hand-written `.qmd` pages. It is inspired by
-R's [pkgdown](https://pkgdown.r-lib.org/) and serves the same role as
-Documenter.jl, while letting you reuse everything Quarto already provides:
-GitHub Pages deployment, themes, dark mode, search and reader comments.
+Turn Julia docstrings, a README and tutorials into a searchable Quarto website. Start with one function call and customize the result in Julia or TOML.
 
-This site is built with QuartoDocBuilder itself — see
-[`docs/make.jl`](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl)
-for the configuration that produced it.
+## Build your first site
 
-## Features
-
-- Reference pages generated from Julia docstrings, organized into named groups.
-- Multiple navbar sections with dropdowns (tutorials, how-to guides, explanation, ...).
-- Changelog page generated from `NEWS.md`, with GitHub issue/PR linking.
-- Light/dark mode with automatic Bootswatch theme pairing.
-- Automatic cross-reference autolinking: backticked `function` mentions become links.
-- Strict mode that validates internal links and fails the build on broken ones.
-- Inventory-based cross-package links via Sphinx `objects.inv` (the format Documenter publishes).
-- Every built site ships its own `objects.inv` so other packages can link back to yours.
-- Submodule documentation with collision-safe page names.
-- Multi-version documentation with a version selector dropdown.
-- GitHub Actions workflow generation for automated deployment.
-- Giscus comments and custom theming (colors, fonts, CSS/SCSS).
-
-## Installation
+Install the [Quarto CLI](https://quarto.org/docs/get-started/). From your Julia
+package directory, create a documentation environment.
 
 ```julia
 using Pkg
-Pkg.activate("docs")     # a dedicated docs environment
-Pkg.add("QuartoDocBuilder")
+Pkg.activate("docs")
+Pkg.develop(path=".")
+Pkg.add(url="https://github.com/vituri/QuartoDocBuilder.jl")
 ```
 
-You will also need the [Quarto CLI](https://quarto.org/docs/get-started/)
-installed to render the generated project.
-
-## Quick start
-
-Create `docs/make.jl`:
+Save these two lines in `docs/make.jl`, replacing `MyPackage` with your module.
 
 ```julia
-using MyPackage
-using QuartoDocBuilder
+using MyPackage, QuartoDocBuilder
+quarto_build_site(MyPackage; root=dirname(@__DIR__), render=true)
+```
 
-config = QuartoConfig(
-    module_name = MyPackage,
-    repo = "user/MyPackage.jl",
-    reference = [
-        ReferenceGroup(title = "Core", contents = [:main_func, :helper_func]),
-        ReferenceGroup(title = "Utilities", contents = [starts_with("util_")]),
-    ],
-    sections = [
-        SectionConfig(title = "Tutorials", dir = "tutorials", order = 1),
-        SectionConfig(title = "How-to Guides", dir = "how-to", order = 2),
-    ],
-    strict = true,   # fail the build on broken internal links
+Run `julia --project=docs docs/make.jl` to produce `docs/site/index.html`.
+Use `quarto preview docs` to browse locally. Omit `render=true` when a separate
+CI step runs `quarto render docs`.
+
+## What readers get
+
+- An editable homepage, light and dark themes, keyboard search with `/` and a reading mode.
+- An API index with live filtering, grouped navigation and links to Julia source.
+- Tutorials and guides with breadcrumbs, copyable code, previous and next links.
+- Release notes from `NEWS.md` and optional version switching on GitHub Pages.
+
+## Make it yours
+
+Put Quarto pages under `docs/tutorials/` or `docs/guides/` for automatic
+navigation. Use `pages` to choose an explicit reading order. For example, with
+`docs/intro.qmd` and `docs/examples.qmd` in place, try the following.
+
+```julia
+quarto_build_site(MyPackage;
+    pages=["Introduction" => "intro.qmd", "Examples" => "examples.qmd"],
+    exports_only=true,
+    checkdocs=:exports,
+    strict=true,
+    quarto=Dict("format" => Dict("html" => Dict("code-fold" => true))),
+    render=true,
 )
-
-quarto_build_site(config)
 ```
 
-Then build and preview:
-
-```bash
-julia --project=docs docs/make.jl   # writes the Quarto project under docs/
-cd docs && quarto preview           # or: quarto render
-```
+A `QuartoConfig` accepts the same site options. You can also reuse selected
+Documenter Markdown pages, run Documenter doctests and link packages through
+`objects.inv`. Check the generated `docs/_quarto.yml` into version control if
+useful. Put lasting changes in the build configuration.
 
 ## Documentation
 
-Full documentation, tutorials and how-to guides are at
-[https://vituri.github.io/QuartoDocBuilder.jl/](https://vituri.github.io/QuartoDocBuilder.jl/).
+See the [guides and API reference](https://vituri.github.io/QuartoDocBuilder.jl/)
+or browse [the build script for this site](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl).

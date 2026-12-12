@@ -4,8 +4,6 @@ description: "How QuartoDocBuilder is structured internally"
 order: 1
 ---
 
-# Architecture Overview
-
 QuartoDocBuilder is designed to be modular and extensible. This document explains the internal architecture.
 
 ## Core Components
@@ -132,7 +130,8 @@ theme = ThemeConfig(
 
 QuartoDocBuilder keeps its dependency footprint small:
 
-- `Markdown`, `REPL`, `TOML` (Julia standard library) - docstring parsing and configuration
+- `Markdown`, `REPL`, `TOML`, `SHA` (Julia standard library) - docstring parsing and configuration
+- `YAML` and `OrderedCollections` for the Quarto project file
 - `Downloads` (standard library) - fetching remote `objects.inv` inventories
 - [`CodecZlib`](https://github.com/JuliaIO/CodecZlib.jl) - zlib (de)compression for the `objects.inv` format
 

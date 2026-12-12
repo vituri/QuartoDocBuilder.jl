@@ -1,118 +1,382 @@
 project:
-  type: website
-  output-dir: site
+  type: "website"
+  output-dir: "site"
   resources:
-    - objects.inv
-
+    - "objects.inv"
 execute:
-  freeze: auto
+  freeze: "auto"
   cache: true
   warning: false
-
 website:
+  title: "QuartoDocBuilder.jl"
   page-navigation: true
   bread-crumbs: true
-
+  back-to-top-navigation: true
+  reader-mode: true
   search:
-    show-item-context: true
-    type: overlay
-  repo-url: https://github.com/vituri/QuartoDocBuilder.jl
-  repo-actions: [edit, issue]
-  repo-branch: main
-
+    type: "overlay"
+    show-item-context: "tree"
+    keyboard-shortcut:
+      - "/"
+    copy-button: true
+    collapse-after: 3
+    limit: 12
   navbar:
-    background: primary
-
+    background: "light"
     left:
-      - text: "QuartoDocBuilder.jl"
-        href: index.qmd
-      - text: "Get Started"
-        href: tutorials/getting-started.qmd
-      - text: "Reference"
-        href: reference.qmd
+      - text: "Get started"
+        href: "tutorials/getting-started.qmd"
       - text: "Tutorials"
         menu:
-          - text: "Getting Started"
-            href: tutorials/getting-started.qmd
+          - text: "Overview"
+            href: "tutorials.qmd"
+          - text: "Getting started"
+            href: "tutorials/getting-started.qmd"
           - text: "Multiple Navbar Sections"
-            href: tutorials/multiple-sections.qmd
+            href: "tutorials/multiple-sections.qmd"
+      - text: "How-to"
+        menu:
+          - text: "Overview"
+            href: "how-to.qmd"
+          - text: "Deploy to GitHub Pages"
+            href: "how-to/deploy-github-pages.qmd"
+          - text: "Reuse a Documenter manual"
+            href: "how-to/import-manual.qmd"
+          - text: "Customize Theme"
+            href: "how-to/customize-theme.qmd"
+          - text: "Organize Reference Page"
+            href: "how-to/organize-reference.qmd"
+          - text: "Configure the Build"
+            href: "how-to/configure.qmd"
+          - text: "Cross-package Links"
+            href: "how-to/cross-package-links.qmd"
       - text: "Explanation"
         menu:
+          - text: "Overview"
+            href: "explanation.qmd"
           - text: "Architecture Overview"
-            href: explanation/architecture.qmd
+            href: "explanation/architecture.qmd"
           - text: "Docstring Processing"
-            href: explanation/docstring-processing.qmd
-      - text: "How-to Guides"
-        menu:
-          - text: "Configure the Build"
-            href: how-to/configure.qmd
-          - text: "Cross-package Links"
-            href: how-to/cross-package-links.qmd
-          - text: "Customize Theme"
-            href: how-to/customize-theme.qmd
-          - text: "Deploy to GitHub Pages"
-            href: how-to/deploy-github-pages.qmd
-          - text: "Organize Reference Page"
-            href: how-to/organize-reference.qmd
+            href: "explanation/docstring-processing.qmd"
+      - text: "Reference"
+        href: "reference.qmd"
       - text: "News"
-        href: news.qmd
-
+        href: "news.qmd"
     tools:
-      - icon: github
-        href: https://github.com/vituri/QuartoDocBuilder.jl
+      - icon: "github"
+        href: "https://github.com/vituri/QuartoDocBuilder.jl"
         text: "Source"
   sidebar:
-    - title: "Reference"
-      style: "docked"
-      background: light
-      contents:
-        - reference.qmd
-        - auto: "reference/*"
     - title: "Tutorials"
       style: "docked"
-      background: light
       contents:
-        - tutorials.qmd
-        - auto: "tutorials/*"
+        - text: "Tutorials"
+          href: "tutorials.qmd"
+        - text: "Getting started"
+          href: "tutorials/getting-started.qmd"
+        - text: "Multiple Navbar Sections"
+          href: "tutorials/multiple-sections.qmd"
+    - title: "How-to"
+      style: "docked"
+      contents:
+        - text: "How-to"
+          href: "how-to.qmd"
+        - text: "Deploy to GitHub Pages"
+          href: "how-to/deploy-github-pages.qmd"
+        - text: "Reuse a Documenter manual"
+          href: "how-to/import-manual.qmd"
+        - text: "Customize Theme"
+          href: "how-to/customize-theme.qmd"
+        - text: "Organize Reference Page"
+          href: "how-to/organize-reference.qmd"
+        - text: "Configure the Build"
+          href: "how-to/configure.qmd"
+        - text: "Cross-package Links"
+          href: "how-to/cross-package-links.qmd"
     - title: "Explanation"
       style: "docked"
-      background: light
       contents:
-        - explanation.qmd
-        - auto: "explanation/*"
-    - title: "How-to Guides"
+        - text: "Explanation"
+          href: "explanation.qmd"
+        - text: "Architecture Overview"
+          href: "explanation/architecture.qmd"
+        - text: "Docstring Processing"
+          href: "explanation/docstring-processing.qmd"
+    - title: "Reference"
       style: "docked"
-      background: light
+      collapse-level: 1
       contents:
-        - how-to.qmd
-        - auto: "how-to/*"
-
-  comments:
-    giscus:
-      repo: vituri/QuartoDocBuilder.jl
-      reactions-enabled: true
-      loading: lazy
-      mapping: pathname
-
+        - text: "Reference"
+          href: "reference.qmd"
+        - section: "Configuration"
+          contents:
+            - text: "default_config"
+              href: "reference/default_config.qmd"
+            - text: "detect_repo"
+              href: "reference/detect_repo.qmd"
+            - text: "detect_version"
+              href: "reference/detect_version.qmd"
+            - text: "determine_version_segment"
+              href: "reference/determine_version_segment.qmd"
+            - text: "FooterConfig"
+              href: "reference/FooterConfig.qmd"
+            - text: "get_current_branch"
+              href: "reference/get_current_branch.qmd"
+            - text: "get_current_tag"
+              href: "reference/get_current_tag.qmd"
+            - text: "get_dark_theme"
+              href: "reference/get_dark_theme.qmd"
+            - text: "is_release_tag"
+              href: "reference/is_release_tag.qmd"
+            - text: "load_config"
+              href: "reference/load_config.qmd"
+            - text: "merge_config"
+              href: "reference/merge_config.qmd"
+            - text: "NavbarItem"
+              href: "reference/NavbarItem.qmd"
+            - text: "QuartoConfig"
+              href: "reference/QuartoConfig.qmd"
+            - text: "ReferenceGroup"
+              href: "reference/ReferenceGroup.qmd"
+            - text: "SectionConfig"
+              href: "reference/SectionConfig.qmd"
+            - text: "ThemeConfig"
+              href: "reference/ThemeConfig.qmd"
+            - text: "validate_config"
+              href: "reference/validate_config.qmd"
+            - text: "VersionConfig"
+              href: "reference/VersionConfig.qmd"
+        - section: "Content Selectors"
+          contents:
+            - text: "apply_selector"
+              href: "reference/apply_selector.qmd"
+            - text: "auto_group_objects"
+              href: "reference/auto_group_objects.qmd"
+            - text: "autodocs_group"
+              href: "reference/autodocs_group.qmd"
+            - text: "check_missing_docstrings"
+              href: "reference/check_missing_docstrings.qmd"
+            - text: "contains"
+              href: "reference/contains.qmd"
+            - text: "documentation_coverage"
+              href: "reference/documentation_coverage.qmd"
+            - text: "ends_with"
+              href: "reference/ends_with.qmd"
+            - text: "filter_objects"
+              href: "reference/filter_objects.qmd"
+            - text: "group_objects"
+              href: "reference/group_objects.qmd"
+            - text: "has_docstring"
+              href: "reference/has_docstring.qmd"
+            - text: "is_const_symbol"
+              href: "reference/is_const_symbol.qmd"
+            - text: "is_exported"
+              href: "reference/is_exported.qmd"
+            - text: "is_function_symbol"
+              href: "reference/is_function_symbol.qmd"
+            - text: "is_type_symbol"
+              href: "reference/is_type_symbol.qmd"
+            - text: "matches"
+              href: "reference/matches.qmd"
+            - text: "parse_content_selector"
+              href: "reference/parse_content_selector.qmd"
+            - text: "reference_page_names"
+              href: "reference/reference_page_names.qmd"
+            - text: "starts_with"
+              href: "reference/starts_with.qmd"
+        - section: "Site Building"
+          contents:
+            - text: "quarto_build_refpage"
+              href: "reference/quarto_build_refpage.qmd"
+            - text: "quarto_build_refpage_grouped"
+              href: "reference/quarto_build_refpage_grouped.qmd"
+            - text: "quarto_build_site"
+              href: "reference/quarto_build_site.qmd"
+            - text: "quarto_git_ignore"
+              href: "reference/quarto_git_ignore.qmd"
+            - text: "quarto_index"
+              href: "reference/quarto_index.qmd"
+            - text: "quarto_rebuild_all"
+              href: "reference/quarto_rebuild_all.qmd"
+            - text: "quarto_rebuild_reference"
+              href: "reference/quarto_rebuild_reference.qmd"
+            - text: "quarto_styles_from_config"
+              href: "reference/quarto_styles_from_config.qmd"
+            - text: "quarto_yaml_from_config"
+              href: "reference/quarto_yaml_from_config.qmd"
+        - section: "Docstring Processing"
+          contents:
+            - text: "get_objects_from_module"
+              href: "reference/get_objects_from_module.qmd"
+            - text: "quarto_callout_block"
+              href: "reference/quarto_callout_block.qmd"
+            - text: "quarto_doc"
+              href: "reference/quarto_doc.qmd"
+            - text: "quarto_doc_page"
+              href: "reference/quarto_doc_page.qmd"
+            - text: "quarto_doc_short"
+              href: "reference/quarto_doc_short.qmd"
+            - text: "quarto_format"
+              href: "reference/quarto_format.qmd"
+        - section: "Articles & News"
+          contents:
+            - text: "ArticleInfo"
+              href: "reference/ArticleInfo.qmd"
+            - text: "create_article_template"
+              href: "reference/create_article_template.qmd"
+            - text: "create_news_template"
+              href: "reference/create_news_template.qmd"
+            - text: "detect_get_started"
+              href: "reference/detect_get_started.qmd"
+            - text: "discover_articles"
+              href: "reference/discover_articles.qmd"
+            - text: "discover_articles_recursive"
+              href: "reference/discover_articles_recursive.qmd"
+            - text: "get_article_info"
+              href: "reference/get_article_info.qmd"
+            - text: "get_article_order"
+              href: "reference/get_article_order.qmd"
+            - text: "get_article_title"
+              href: "reference/get_article_title.qmd"
+            - text: "has_news"
+              href: "reference/has_news.qmd"
+            - text: "linkify_github_refs"
+              href: "reference/linkify_github_refs.qmd"
+            - text: "news_summary"
+              href: "reference/news_summary.qmd"
+            - text: "NewsVersion"
+              href: "reference/NewsVersion.qmd"
+            - text: "parse_news"
+              href: "reference/parse_news.qmd"
+            - text: "quarto_news_page"
+              href: "reference/quarto_news_page.qmd"
+        - section: "Auto-linking"
+          contents:
+            - text: "autolink_external"
+              href: "reference/autolink_external.qmd"
+            - text: "autolink_references"
+              href: "reference/autolink_references.qmd"
+            - text: "build_reference_index"
+              href: "reference/build_reference_index.qmd"
+            - text: "clear_external_docs"
+              href: "reference/clear_external_docs.qmd"
+            - text: "create_reference_report"
+              href: "reference/create_reference_report.qmd"
+            - text: "ExternalDocsRegistry"
+              href: "reference/ExternalDocsRegistry.qmd"
+            - text: "ExternalRef"
+              href: "reference/ExternalRef.qmd"
+            - text: "find_undefined_references"
+              href: "reference/find_undefined_references.qmd"
+            - text: "get_external_docs_url"
+              href: "reference/get_external_docs_url.qmd"
+            - text: "link_julia_docs"
+              href: "reference/link_julia_docs.qmd"
+            - text: "list_external_docs"
+              href: "reference/list_external_docs.qmd"
+            - text: "parse_external_ref"
+              href: "reference/parse_external_ref.qmd"
+            - text: "ReferenceIndex"
+              href: "reference/ReferenceIndex.qmd"
+            - text: "register_common_packages"
+              href: "reference/register_common_packages.qmd"
+            - text: "register_external_docs"
+              href: "reference/register_external_docs.qmd"
+            - text: "resolve_external_ref"
+              href: "reference/resolve_external_ref.qmd"
+            - text: "resolve_reference"
+              href: "reference/resolve_reference.qmd"
+        - section: "Inventories"
+          contents:
+            - text: "generate_inventory"
+              href: "reference/generate_inventory.qmd"
+            - text: "Inventory"
+              href: "reference/Inventory.qmd"
+            - text: "InventoryItem"
+              href: "reference/InventoryItem.qmd"
+            - text: "load_inventory"
+              href: "reference/load_inventory.qmd"
+            - text: "resolve_inventory"
+              href: "reference/resolve_inventory.qmd"
+            - text: "write_inventory"
+              href: "reference/write_inventory.qmd"
+        - section: "Link Checking & Versioning"
+          contents:
+            - text: "check_internal_links"
+              href: "reference/check_internal_links.qmd"
+            - text: "check_link"
+              href: "reference/check_link.qmd"
+            - text: "check_links"
+              href: "reference/check_links.qmd"
+            - text: "extract_links"
+              href: "reference/extract_links.qmd"
+            - text: "extract_links_from_file"
+              href: "reference/extract_links_from_file.qmd"
+            - text: "format_linkcheck_report"
+              href: "reference/format_linkcheck_report.qmd"
+            - text: "generate_versions_manifest"
+              href: "reference/generate_versions_manifest.qmd"
+            - text: "LinkCheckReport"
+              href: "reference/LinkCheckReport.qmd"
+            - text: "LinkCheckResult"
+              href: "reference/LinkCheckResult.qmd"
+            - text: "read_versions_manifest"
+              href: "reference/read_versions_manifest.qmd"
+            - text: "write_version_selector_assets"
+              href: "reference/write_version_selector_assets.qmd"
+        - section: "GitHub Integration"
+          contents:
+            - text: "quarto_docs_project_toml"
+              href: "reference/quarto_docs_project_toml.qmd"
+            - text: "quarto_github_action"
+              href: "reference/quarto_github_action.qmd"
+            - text: "quarto_github_action_simple"
+              href: "reference/quarto_github_action_simple.qmd"
+            - text: "quarto_github_action_versioned"
+              href: "reference/quarto_github_action_versioned.qmd"
+            - text: "quarto_makejl_template"
+              href: "reference/quarto_makejl_template.qmd"
+            - text: "quarto_setup_instructions"
+              href: "reference/quarto_setup_instructions.qmd"
+            - text: "setup_documentation"
+              href: "reference/setup_documentation.qmd"
+        - section: "Other"
+          contents:
+            - text: "QuartoDocBuilder"
+              href: "reference/QuartoDocBuilder.qmd"
+  site-url: "https://vituri.github.io/QuartoDocBuilder.jl/dev/"
+  open-graph: true
+  twitter-card: true
+  repo-url: "https://github.com/vituri/QuartoDocBuilder.jl"
+  repo-actions:
+    - "edit"
+    - "issue"
+  repo-branch: "main"
+  repo-subdir: "docs"
   page-footer:
     left: "Developed by [G. Vituri](https://github.com/vituri)"
     right: "Built with [QuartoDocBuilder.jl](https://github.com/vituri/QuartoDocBuilder.jl)"
-
-engine: julia
-
+engine: "julia"
 format:
   html:
-    css: ["styles.css", "version-selector.css"]
+    theme:
+      light: "default"
+      dark: "darkly"
+    css:
+      - "styles.css"
+      - "version-selector.css"
     code-copy: true
-    code-overflow: wrap
+    code-overflow: "wrap"
+    anchor-sections: true
     preview-links: true
     toc: true
     toc-depth: 3
     toc-expand: true
+    highlight-style:
+      light: "github"
+      dark: "github-dark"
     include-after-body:
-      - text: |
-          <script src="version-selector.js"></script>
-    theme:
-      light: flatly
-      dark: darkly
-    highlight-style: github
+      - text: |-
+          <script src="/version-selector.js"></script>
+    code-annotations: "hover"
+    smooth-scroll: true

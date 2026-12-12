@@ -4,8 +4,6 @@ description: "Set build behaviour, comments, and load configuration from TOML"
 order: 4
 ---
 
-# Configure the Build
-
 Everything about a site is described by a single [`QuartoConfig`](../reference/QuartoConfig.qmd)
 value passed to [`quarto_build_site`](../reference/quarto_build_site.qmd). This
 guide covers the fields that are not specific to themes or the reference page;
@@ -32,7 +30,7 @@ config = QuartoConfig(
 
 ## Build behaviour
 
-Three fields control how `quarto_build_site` post-processes the generated
+These fields control how `quarto_build_site` post-processes the generated
 `.qmd` files.
 
 | Field | Default | Effect |
@@ -40,6 +38,14 @@ Three fields control how `quarto_build_site` post-processes the generated
 | `autolink` | `true` | Turn backticked names into links to reference pages |
 | `strict` | `false` | Treat broken internal links as build errors |
 | `include_submodules` | `false` | Document bindings from nested submodules |
+| `exports_only` | `false` | Include only exported names in the API |
+| `checkdocs` | `:none` | Set `:exports` to report undocumented exports |
+| `doctest` | `nothing` | Pass `Documenter.doctest` to test docstrings |
+
+The short form `quarto_build_site(MyPackage)` detects the repository and common
+article directories, and leaves comments off. With `QuartoConfig`, set
+`sections` explicitly and use `comments=false` unless Giscus is configured.
+For ordered pages see [Reuse a Documenter manual](import-manual.qmd).
 
 ### Autolinking
 

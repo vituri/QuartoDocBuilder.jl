@@ -4,8 +4,6 @@ description: "Set up automatic deployment with GitHub Actions"
 order: 1
 ---
 
-# Deploy to GitHub Pages
-
 This guide shows how to automatically deploy your documentation to GitHub Pages.
 
 ## Generate GitHub Actions Workflow

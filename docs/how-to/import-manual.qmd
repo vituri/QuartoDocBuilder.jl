@@ -1,0 +1,91 @@
+---
+title: "Reuse a Documenter manual"
+description: "Bring over Markdown, nested navigation, docstrings and runnable examples."
+order: 1
+---
+
+Keep the original Markdown in `docs/src/`. Add the files to `pages` in reading
+order. Native Quarto pages can sit alongside them, with paths relative to `docs/`.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+quarto_build_site(MyPackage;
+    pages=[
+        "Welcome" => "index.md",
+        "Guides" => ["basic.md", "Advanced" => "topics/advanced.md"],
+        "gallery.qmd",
+    ],
+    strict=true,
+    render=true,
+)
+```
+
+The Manual tab opens the first page. The sidebar and next/previous links follow
+your tree. QuartoDocBuilder writes converted copies under `docs/manual/`.
+Edit the original Markdown. Handwritten `.qmd` pages remain in place.
+
+## Supported syntax
+
+| Input in `docs/src/*.md` | Quarto result |
+|:--|:--|
+| `@docs` fence | Inlined documentation with a link to the full API page. Use one binding per line, optionally qualified. |
+| `@ref` link | Link to a binding in the API or a registered external inventory. |
+| Unnamed `@example` | Executable Julia cell with output. |
+| Unnamed `@setup` | Hidden Julia cell. All cells on a page share state. |
+| Relative link to another `.md` page | Link to the corresponding `.qmd`, preserving fragments. |
+
+For example, a package exporting `twice` could have this `docs/src/basic.md`.
+
+````markdown
+# Doubling a number
+
+See [`twice`](@ref) or [the advanced guide](topics/advanced.md).
+
+```@docs
+twice
+```
+
+```@setup
+using MyPackage
+```
+
+```@example
+twice(21)
+```
+````
+
+::: {.callout-important}
+Rendering runs imported example and setup code. Review the source first.
+Quarto uses its Julia engine for these cells. See the
+[Quarto Julia guide](https://quarto.org/docs/computations/julia.html)
+for environment setup.
+:::
+
+This importer supports a subset of [Documenter syntax](https://documenter.juliadocs.org/stable/man/syntax/).
+Replace named sandboxes, `@meta`, `@repl` and other unsupported directives
+before importing. Use `ReferenceGroup` for automatic API sections, native
+Quarto heading links for section references, and package-level names instead
+of method signatures in `@docs`. Move local media into the corresponding manual
+directory or use paths relative to the Quarto project root. Vue components
+and VitePress theme files need their own Quarto equivalents.
+
+## Check examples in docstrings
+
+Install Documenter in the docs environment and pass its doctest function.
+Failures stop the build before it writes new pages.
+
+```julia
+using MyPackage, QuartoDocBuilder, Documenter
+
+quarto_build_site(MyPackage;
+    checkdocs=:exports, strict=true,
+    doctest=Documenter.doctest,
+)
+```
+
+This runs [Documenter doctests](https://documenter.juliadocs.org/stable/man/doctests/)
+with `manual=false` on package docstrings. Keep any existing `DocMeta` setup
+before this call. Use Documenter directly if you also need to test Markdown files.
+For scripts maintained as Julia source, [Literate.jl](https://fredrikekre.github.io/Literate.jl/v2/)
+can produce Markdown before the import step.

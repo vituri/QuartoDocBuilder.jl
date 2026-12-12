@@ -1,175 +1,224 @@
 ---
 title: "Reference"
-toc: true
+engine: markdown
 toc-depth: 2
+repo-actions: false
 ---
 
-## Configuration {#sec-configuration}
+```{=html}
+<div class="qdb-filter" hidden>
+  <input type="search" class="form-control" placeholder="Filter by name or description" aria-label="Filter reference">
+  <output aria-live="polite"></output>
+</div>
+```
+
+## Configuration {#sec-configuration .qdb-group}
 
 Types and functions for configuring documentation generation.
 
-| Function | Description |
-|----------|-------------|
+| Name | Description |
+|:-----|:------------|
+| [`default_config`](reference/default_config.qmd) | Generate a configuration with sensible defaults for a module. Attempts to auto-detect repository from git remote. |
+| [`detect_repo`](reference/detect_repo.qmd) | Try to detect the GitHub repository from git remote. Returns empty string if not found. |
+| [`detect_version`](reference/detect_version.qmd) | Detect the current package version from Project.toml. Searches in current directory and parent directory. Returns empty string if not found. |
+| [`determine_version_segment`](reference/determine_version_segment.qmd) | Determine the version segment for the URL path based on git state. Returns "dev", "vX.Y.Z", or "stable" depending on context. |
 | [`FooterConfig`](reference/FooterConfig.qmd) | Configuration for page footer. |
+| [`get_current_branch`](reference/get_current_branch.qmd) | Get the current git branch name. Returns empty string if not in a git repository. |
+| [`get_current_tag`](reference/get_current_tag.qmd) | Get the current git tag if on a tagged commit. Returns empty string if not on a tag. |
+| [`get_dark_theme`](reference/get_dark_theme.qmd) | Get the corresponding dark theme for a light Bootswatch theme. |
+| [`is_release_tag`](reference/is_release_tag.qmd) | Check if current git state is a release tag (v*.*.*) |
+| [`load_config`](reference/load_config.qmd) | Load configuration from a TOML file. Returns `nothing` if the file doesn't exist. |
+| [`merge_config`](reference/merge_config.qmd) | Merge two configurations, with `overrides` taking precedence for any field that differs from its default constructor value. Useful for combining file-based config with pr... |
 | [`NavbarItem`](reference/NavbarItem.qmd) | Configuration for navbar items. |
 | [`QuartoConfig`](reference/QuartoConfig.qmd) | Main configuration struct for QuartoDocBuilder. |
 | [`ReferenceGroup`](reference/ReferenceGroup.qmd) | Configuration for a reference section group. |
 | [`SectionConfig`](reference/SectionConfig.qmd) | Configuration for a navbar section (supports multiple dropdowns). |
 | [`ThemeConfig`](reference/ThemeConfig.qmd) | Configuration for theming and appearance. |
+| [`validate_config`](reference/validate_config.qmd) | Validate a configuration struct. Returns true if valid. Prints warnings for any issues found. |
 | [`VersionConfig`](reference/VersionConfig.qmd) | Configuration for multi-version documentation. |
-| [`default_config`](reference/default_config.qmd) | default_config(module_name::Module) -> QuartoConfig |
-| [`detect_repo`](reference/detect_repo.qmd) | detect_repo() -> String |
-| [`detect_version`](reference/detect_version.qmd) | detect_version() -> String |
-| [`determine_version_segment`](reference/determine_version_segment.qmd) | determine_version_segment(config::VersionConfig) -> String |
-| [`get_current_branch`](reference/get_current_branch.qmd) | get_current_branch() -> String |
-| [`get_current_tag`](reference/get_current_tag.qmd) | get_current_tag() -> String |
-| [`get_dark_theme`](reference/get_dark_theme.qmd) | get_dark_theme(light_theme::String) -> String |
-| [`is_release_tag`](reference/is_release_tag.qmd) | is_release_tag() -> Bool |
-| [`load_config`](reference/load_config.qmd) | load_config(path::String="_quartodoc.toml") -> Union{QuartoConfig, Nothing} |
-| [`merge_config`](reference/merge_config.qmd) | merge_config(base::QuartoConfig, overrides::QuartoConfig) -> QuartoConfig |
-| [`validate_config`](reference/validate_config.qmd) | validate_config(config::QuartoConfig) -> Bool |
 
-## Content Selectors {#sec-content-selectors}
+## Content Selectors {#sec-content-selectors .qdb-group}
 
 pkgdown-style helpers for organizing reference pages by matching function names.
 
-| Function | Description |
-|----------|-------------|
-| [`apply_selector`](reference/apply_selector.qmd) | apply_selector(selector, symbols::Vector{Symbol}) -> Vector{Symbol} |
-| [`auto_group_objects`](reference/auto_group_objects.qmd) | auto_group_objects(module_name::Module; recursive::Bool=false) -> Vector{Tuple{ReferenceGroup, Ve... |
-| [`autodocs_group`](reference/autodocs_group.qmd) | autodocs_group(module_name::Module; title::String="API Reference", desc::String="", filter=nothin... |
-| [`check_missing_docstrings`](reference/check_missing_docstrings.qmd) | check_missing_docstrings(module_name::Module; exported_only::Bool=true, warn::Bool=true) -> Vecto... |
-| [`contains`](reference/contains.qmd) | contains(substring::String) -> Function |
-| [`documentation_coverage`](reference/documentation_coverage.qmd) | documentation_coverage(module_name::Module; exported_only::Bool=true) -> NamedTuple |
-| [`ends_with`](reference/ends_with.qmd) | ends_with(suffix::String) -> Function |
-| [`filter_objects`](reference/filter_objects.qmd) | filter_objects(module_name::Module, selectors::Vector; recursive::Bool=false) -> Vector{Symbol} |
-| [`group_objects`](reference/group_objects.qmd) | group_objects(module_name::Module, groups::Vector{ReferenceGroup}; recursive::Bool=false) -> Vect... |
-| [`has_docstring`](reference/has_docstring.qmd) | has_docstring(module_name::Module; recursive::Bool=false) -> Function |
-| [`is_const_symbol`](reference/is_const_symbol.qmd) | is_const_symbol(module_name::Module) -> Function |
-| [`is_exported`](reference/is_exported.qmd) | is_exported(module_name::Module) -> Function |
-| [`is_function_symbol`](reference/is_function_symbol.qmd) | is_function_symbol(module_name::Module) -> Function |
-| [`is_type_symbol`](reference/is_type_symbol.qmd) | is_type_symbol(module_name::Module) -> Function |
-| [`matches`](reference/matches.qmd) | matches(pattern::Union{String, Regex}) -> Function |
-| [`parse_content_selector`](reference/parse_content_selector.qmd) | parse_content_selector(s::String) -> Union{Symbol, Function} |
-| [`reference_page_names`](reference/reference_page_names.qmd) | reference_page_names(bindings::Vector{Base.Docs.Binding}, root::Module) -> Dict{Base.Docs.Binding... |
-| [`starts_with`](reference/starts_with.qmd) | starts_with(prefix::String) -> Function |
+| Name | Description |
+|:-----|:------------|
+| [`apply_selector`](reference/apply_selector.qmd) | Apply a selector to filter a vector of symbols. |
+| [`auto_group_objects`](reference/auto_group_objects.qmd) | Automatically group objects by type (functions, types, constants). Used as fallback when no custom grouping is specified. |
+| [`autodocs_group`](reference/autodocs_group.qmd) | Create a ReferenceGroup that automatically includes all documented symbols from a module. Similar to Documenter.jl's @autodocs macro. |
+| [`check_missing_docstrings`](reference/check_missing_docstrings.qmd) | Check for exported symbols that are missing documentation. Returns a list of undocumented symbols. |
+| [`contains`](reference/contains.qmd) | Create a selector that matches symbols containing `substring`. |
+| [`documentation_coverage`](reference/documentation_coverage.qmd) | Calculate documentation coverage statistics for a module. |
+| [`ends_with`](reference/ends_with.qmd) | Create a selector that matches symbols ending with `suffix`. |
+| [`filter_objects`](reference/filter_objects.qmd) | Filter module objects using a list of selectors. Applies selectors in order and returns unique matches. |
+| [`group_objects`](reference/group_objects.qmd) | Group module objects according to ReferenceGroup specifications. Returns a vector of (group, symbols) pairs. |
+| [`has_docstring`](reference/has_docstring.qmd) | Create a selector that matches symbols with documentation. |
+| [`is_const_symbol`](reference/is_const_symbol.qmd) | Create a selector that matches constant symbols. |
+| [`is_exported`](reference/is_exported.qmd) | Create a selector that matches exported symbols. |
+| [`is_function_symbol`](reference/is_function_symbol.qmd) | Create a selector that matches function symbols. |
+| [`is_type_symbol`](reference/is_type_symbol.qmd) | Create a selector that matches type/struct symbols. |
+| [`matches`](reference/matches.qmd) | Create a selector that matches symbols against a regex pattern. |
+| [`parse_content_selector`](reference/parse_content_selector.qmd) | Parse a content selector string into a selector function or symbol. |
+| [`reference_page_names`](reference/reference_page_names.qmd) | Compute a collision-safe per-page file name for each documented binding. |
+| [`starts_with`](reference/starts_with.qmd) | Create a selector that matches symbols starting with `prefix`. |
 
-## Site Building {#sec-site-building}
+## Site Building {#sec-site-building .qdb-group}
 
 Core functions for generating documentation sites.
 
-| Function | Description |
-|----------|-------------|
-| [`quarto_build_refpage`](reference/quarto_build_refpage.qmd) | quarto_build_refpage(module_name; output = "docs/reference.qmd", recursive = false) |
-| [`quarto_build_refpage_grouped`](reference/quarto_build_refpage_grouped.qmd) | quarto_build_refpage_grouped(module_name::Module, config::QuartoConfig; output::String="docs/refe... |
-| [`quarto_build_site`](reference/quarto_build_site.qmd) | quarto_build_site(config::QuartoConfig) |
-| [`quarto_rebuild_all`](reference/quarto_rebuild_all.qmd) | quarto_rebuild_all(config::QuartoConfig) |
-| [`quarto_rebuild_reference`](reference/quarto_rebuild_reference.qmd) | quarto_rebuild_reference(module_name::Module) |
-| [`quarto_styles_from_config`](reference/quarto_styles_from_config.qmd) | quarto_styles_from_config(config::QuartoConfig) |
-| [`quarto_yaml_from_config`](reference/quarto_yaml_from_config.qmd) | quarto_yaml_from_config(config::QuartoConfig; force::Bool=false) |
+| Name | Description |
+|:-----|:------------|
+| [`quarto_build_refpage`](reference/quarto_build_refpage.qmd) | Write a searchable API index grouped by binding kind. |
+| [`quarto_build_refpage_grouped`](reference/quarto_build_refpage_grouped.qmd) | Write the API index using [`ReferenceGroup`](reference/ReferenceGroup.qmd) selectors. Remaining entries appear under Other. |
+| [`quarto_build_site`](reference/quarto_build_site.qmd) | Generate a Quarto project in `root/docs`. Set `render=true` to run the Quarto CLI and produce HTML in the same call. Returns the absolute project or output path. |
+| [`quarto_git_ignore`](reference/quarto_git_ignore.qmd) | Add missing Quarto build artifacts to `docs/.gitignore`, retaining user rules. |
+| [`quarto_index`](reference/quarto_index.qmd) | Generate the index.qmd file from README.md with proper YAML front matter. |
+| [`quarto_rebuild_all`](reference/quarto_rebuild_all.qmd) | Rebuild the entire documentation site, overwriting existing files. |
+| [`quarto_rebuild_reference`](reference/quarto_rebuild_reference.qmd) | Refresh the API index, pages, cross-references, inventory and matching sidebar. |
+| [`quarto_styles_from_config`](reference/quarto_styles_from_config.qmd) | Generate CSS/SCSS files based on configuration. |
+| [`quarto_yaml_from_config`](reference/quarto_yaml_from_config.qmd) | Write `docs/_quarto.yml`. Use `config.quarto` to override any nested Quarto option, including search, code folding, branding, language or extra resources. |
 
-## Docstring Processing {#sec-docstring-processing}
+## Docstring Processing {#sec-docstring-processing .qdb-group}
 
 Functions for extracting and formatting Julia docstrings to Quarto format.
 
-| Function | Description |
-|----------|-------------|
-| [`get_objects_from_module`](reference/get_objects_from_module.qmd) | get_objects_from_module(m::Module; recursive::Bool=false) -> Vector{Docs.Binding} |
-| [`quarto_callout_block`](reference/quarto_callout_block.qmd) | quarto_callout_block(s) |
-| [`quarto_doc`](reference/quarto_doc.qmd) | quarto_doc(b) |
-| [`quarto_doc_page`](reference/quarto_doc_page.qmd) | quarto_doc_page(s; dir = "docs/reference", name = nothing) |
-| [`quarto_doc_short`](reference/quarto_doc_short.qmd) | quarto_doc_short(b; page_name = nothing) |
-| [`quarto_format`](reference/quarto_format.qmd) | quarto_format(m::Markdown.Code, eval = false) |
+| Name | Description |
+|:-----|:------------|
+| [`get_objects_from_module`](reference/get_objects_from_module.qmd) | Get all documented objects from a module using Base.Docs.meta(). Returns a vector of Docs.Binding objects (preserving module context). |
+| [`quarto_callout_block`](reference/quarto_callout_block.qmd) | Create a callout block with the string `s`. |
+| [`quarto_doc`](reference/quarto_doc.qmd) | Build the documentation for a binding or value `b`. |
+| [`quarto_doc_page`](reference/quarto_doc_page.qmd) | Given a symbol or binding `s`, write its .qmd doc into the folder `dir`. |
+| [`quarto_doc_short`](reference/quarto_doc_short.qmd) | Create a short reference-index entry for a binding or value `b`. Used by [`quarto_build_refpage`](reference/quarto_build_refpage.qmd) to build the reference index. |
+| [`quarto_format`](reference/quarto_format.qmd) | Format a block of markdown code to Quarto. |
 
-## Articles & News {#sec-articles-&-news}
+## Articles & News {#sec-articles-news .qdb-group}
 
 Article discovery and changelog generation.
 
-| Function | Description |
-|----------|-------------|
-| [`ArticleInfo`](reference/ArticleInfo.qmd) | ArticleInfo |
-| [`NewsVersion`](reference/NewsVersion.qmd) | NewsVersion |
-| [`create_article_template`](reference/create_article_template.qmd) | create_article_template(filepath::String; title::String="", order::Int=999) |
-| [`create_news_template`](reference/create_news_template.qmd) | create_news_template(path::String="NEWS.md"; package_name::String="Package") |
-| [`detect_get_started`](reference/detect_get_started.qmd) | detect_get_started(module_name::Module; dir::String="docs/articles") -> Union{String, Nothing} |
-| [`discover_articles`](reference/discover_articles.qmd) | discover_articles(dir::String="docs/articles") -> Vector{String} |
-| [`discover_articles_recursive`](reference/discover_articles_recursive.qmd) | discover_articles_recursive(dir::String="docs/articles") -> Vector{String} |
-| [`get_article_info`](reference/get_article_info.qmd) | get_article_info(filepath::String) -> ArticleInfo |
-| [`get_article_order`](reference/get_article_order.qmd) | get_article_order(filepath::String) -> Int |
-| [`get_article_title`](reference/get_article_title.qmd) | get_article_title(filepath::String) -> String |
-| [`has_news`](reference/has_news.qmd) | has_news(config::QuartoConfig) -> Bool |
-| [`linkify_github_refs`](reference/linkify_github_refs.qmd) | linkify_github_refs(text::String, repo::String) -> String |
-| [`news_summary`](reference/news_summary.qmd) | news_summary(config::QuartoConfig) -> String |
-| [`parse_news`](reference/parse_news.qmd) | parse_news(path::String="NEWS.md") -> Vector{NewsVersion} |
-| [`quarto_news_page`](reference/quarto_news_page.qmd) | quarto_news_page(config::QuartoConfig; output::String="docs/news.qmd") |
+| Name | Description |
+|:-----|:------------|
+| [`ArticleInfo`](reference/ArticleInfo.qmd) | Information about a discovered article. |
+| [`create_article_template`](reference/create_article_template.qmd) | Create a template article file. |
+| [`create_news_template`](reference/create_news_template.qmd) | Create a template NEWS.md file. |
+| [`detect_get_started`](reference/detect_get_started.qmd) | Find a "Get Started" article by looking for files matching common naming patterns. |
+| [`discover_articles`](reference/discover_articles.qmd) | Auto-discover .qmd article files in the specified directory. Returns paths relative to the docs directory. |
+| [`discover_articles_recursive`](reference/discover_articles_recursive.qmd) | Recursively discover .qmd article files in the specified directory and subdirectories. |
+| [`get_article_info`](reference/get_article_info.qmd) | Extract metadata from an article file. |
+| [`get_article_order`](reference/get_article_order.qmd) | Extract the order from an article's YAML frontmatter. Returns 999 as default if not specified. |
+| [`get_article_title`](reference/get_article_title.qmd) | Extract the title from an article's YAML frontmatter or first header. |
+| [`has_news`](reference/has_news.qmd) | Check if a NEWS.md file exists. |
+| [`linkify_github_refs`](reference/linkify_github_refs.qmd) | Convert GitHub references in text to clickable links. |
+| [`news_summary`](reference/news_summary.qmd) | Get a brief summary of the latest version from NEWS.md. Useful for including in the README or homepage. |
+| [`NewsVersion`](reference/NewsVersion.qmd) | Represents a version entry in NEWS.md. |
+| [`parse_news`](reference/parse_news.qmd) | Parse NEWS.md into structured version entries. |
+| [`quarto_news_page`](reference/quarto_news_page.qmd) | Generate a formatted changelog page from NEWS.md. |
 
-## Auto-linking {#sec-auto-linking}
+## Auto-linking {#sec-auto-linking .qdb-group}
 
 Automatic cross-reference linking in documentation.
 
-| Function | Description |
-|----------|-------------|
-| [`ExternalDocsRegistry`](reference/ExternalDocsRegistry.qmd) | ExternalDocsRegistry |
-| [`ExternalRef`](reference/ExternalRef.qmd) | ExternalRef(package::String, symbol::String) |
-| [`ReferenceIndex`](reference/ReferenceIndex.qmd) | ReferenceIndex |
-| [`autolink_cross_package`](reference/autolink_cross_package.qmd) | autolink_cross_package(text::String, packages::Dict{String, ReferenceIndex}) -> String |
-| [`autolink_external`](reference/autolink_external.qmd) | autolink_external(text::String; registry=EXTERNAL_DOCS[]) -> String |
-| [`autolink_references`](reference/autolink_references.qmd) | autolink_references(text::String, index::ReferenceIndex) -> String |
-| [`build_reference_index`](reference/build_reference_index.qmd) | build_reference_index(module_name::Module; base_path::String="reference", recursive::Bool=false) ... |
-| [`clear_external_docs`](reference/clear_external_docs.qmd) | clear_external_docs(; registry=EXTERNAL_DOCS[]) |
-| [`create_reference_report`](reference/create_reference_report.qmd) | create_reference_report(module_name::Module) -> String |
-| [`find_undefined_references`](reference/find_undefined_references.qmd) | find_undefined_references(text::String, index::ReferenceIndex) -> Vector{String} |
-| [`get_external_docs_url`](reference/get_external_docs_url.qmd) | get_external_docs_url(package::String; registry=EXTERNAL_DOCS[]) -> Union{String, Nothing} |
-| [`link_julia_docs`](reference/link_julia_docs.qmd) | link_julia_docs(text::String) -> String |
-| [`list_external_docs`](reference/list_external_docs.qmd) | list_external_docs(; registry=EXTERNAL_DOCS[]) -> Dict{String, String} |
-| [`parse_external_ref`](reference/parse_external_ref.qmd) | parse_external_ref(ref::String) -> Union{ExternalRef, Nothing} |
-| [`register_common_packages`](reference/register_common_packages.qmd) | register_common_packages(; load_inventories::Bool=false, registry=EXTERNAL_DOCS[]) |
-| [`register_external_docs`](reference/register_external_docs.qmd) | register_external_docs(package::String, base_url::String; |
-| [`resolve_external_ref`](reference/resolve_external_ref.qmd) | resolve_external_ref(ref::ExternalRef; registry=EXTERNAL_DOCS[]) -> Union{String, Nothing} |
-| [`resolve_reference`](reference/resolve_reference.qmd) | resolve_reference(name::String, index::ReferenceIndex) -> Union{String, Nothing} |
+| Name | Description |
+|:-----|:------------|
+| [`autolink_external`](reference/autolink_external.qmd) | Add links to external package documentation, resolving every reference through the package's Sphinx [`Inventory`](reference/Inventory.qmd). |
+| [`autolink_references`](reference/autolink_references.qmd) | Convert function references in backticks to hyperlinks. |
+| [`build_reference_index`](reference/build_reference_index.qmd) | Build a lookup table mapping function names to their reference page URLs. |
+| [`clear_external_docs`](reference/clear_external_docs.qmd) | Clear all registered external documentation URLs and inventories. |
+| [`create_reference_report`](reference/create_reference_report.qmd) | Generate a report of all documented functions and their reference URLs. |
+| [`ExternalDocsRegistry`](reference/ExternalDocsRegistry.qmd) | Registry of external package documentation. |
+| [`ExternalRef`](reference/ExternalRef.qmd) | Represents a reference to an external package's documentation. |
+| [`find_undefined_references`](reference/find_undefined_references.qmd) | Find all backtick-quoted identifiers that don't have documentation. Useful for identifying missing documentation. |
+| [`get_external_docs_url`](reference/get_external_docs_url.qmd) | Get the base documentation URL for an external package. |
+| [`link_julia_docs`](reference/link_julia_docs.qmd) | Add links to Julia Base documentation for common types and functions. |
+| [`list_external_docs`](reference/list_external_docs.qmd) | List all registered external documentation URLs. |
+| [`parse_external_ref`](reference/parse_external_ref.qmd) | Parse an external reference string like "DataFrames.DataFrame". |
+| [`ReferenceIndex`](reference/ReferenceIndex.qmd) | Index of function names to their documentation URLs. |
+| [`register_common_packages`](reference/register_common_packages.qmd) | Register common Julia packages with their documentation URLs. Includes DataFrames, Plots, Makie, Flux, JuMP, and more. |
+| [`register_external_docs`](reference/register_external_docs.qmd) | Register an external package's documentation for cross-referencing. |
+| [`resolve_external_ref`](reference/resolve_external_ref.qmd) | Resolve an external reference to its documentation URL using the package's Sphinx [`Inventory`](reference/Inventory.qmd). |
+| [`resolve_reference`](reference/resolve_reference.qmd) | Resolve a function name to its documentation URL. |
 
-## Inventories {#sec-inventories}
+## Inventories {#sec-inventories .qdb-group}
 
 Sphinx objects.inv read/write for cross-package linking.
 
-| Function | Description |
-|----------|-------------|
-| [`Inventory`](reference/Inventory.qmd) | Inventory |
-| [`InventoryItem`](reference/InventoryItem.qmd) | InventoryItem |
-| [`generate_inventory`](reference/generate_inventory.qmd) | generate_inventory(mod::Module; project=string(mod), version="", base_url="", recursive=false) ->... |
-| [`load_inventory`](reference/load_inventory.qmd) | load_inventory(source::AbstractString; root_url=nothing) -> Inventory |
-| [`resolve_inventory`](reference/resolve_inventory.qmd) | resolve_inventory(inv::Inventory, name::AbstractString) -> Union{String, Nothing} |
-| [`write_inventory`](reference/write_inventory.qmd) | write_inventory(inv::Inventory, path::AbstractString) -> String |
+| Name | Description |
+|:-----|:------------|
+| [`generate_inventory`](reference/generate_inventory.qmd) | Build an [`Inventory`](reference/Inventory.qmd) describing every documented binding in `mod`, matching the page layout produced by QuartoDocBuilder: each documented name `<name>` maps to th... |
+| [`Inventory`](reference/Inventory.qmd) | An in-memory representation of a Sphinx `objects.inv` inventory. |
+| [`InventoryItem`](reference/InventoryItem.qmd) | A single entry in a Sphinx `objects.inv` inventory. |
+| [`load_inventory`](reference/load_inventory.qmd) | Load a Sphinx `objects.inv` inventory from `source`. |
+| [`resolve_inventory`](reference/resolve_inventory.qmd) | Resolve an object `name` against `inv`, returning a full URL (the inventory's `root_url` joined with the item URI) or `nothing` if not found. |
+| [`write_inventory`](reference/write_inventory.qmd) | Write `inv` to `path` in the Sphinx `objects.inv` version-2 format: a four-line plain-text header followed by a zlib-compressed body. Returns `path`. |
 
-## Link Checking & Versioning {#sec-link-checking-&-versioning}
+## Link Checking & Versioning {#sec-link-checking-versioning .qdb-group}
 
 Utilities for validating docs links and managing multi-version documentation.
 
-| Function | Description |
-|----------|-------------|
-| [`LinkCheckReport`](reference/LinkCheckReport.qmd) | LinkCheckReport |
-| [`LinkCheckResult`](reference/LinkCheckResult.qmd) | LinkCheckResult |
-| [`check_internal_links`](reference/check_internal_links.qmd) | check_internal_links(docs_dir::String; verbose::Bool=true) -> LinkCheckReport |
-| [`check_link`](reference/check_link.qmd) | check_link(url::String; timeout::Int=10) -> Tuple{Symbol, String} |
-| [`check_links`](reference/check_links.qmd) | check_links(docs_dir::String; timeout::Int=10, ignore_patterns::Vector{String}=String[], verbose:... |
-| [`extract_links`](reference/extract_links.qmd) | extract_links(text::String) -> Vector{String} |
-| [`extract_links_from_file`](reference/extract_links_from_file.qmd) | extract_links_from_file(filepath::String) -> Vector{Tuple{String, Int}} |
-| [`format_linkcheck_report`](reference/format_linkcheck_report.qmd) | format_linkcheck_report(report::LinkCheckReport; include_ok::Bool=false) -> String |
-| [`generate_versions_manifest`](reference/generate_versions_manifest.qmd) | generate_versions_manifest(output_dir::String, current_version::String; |
-| [`read_versions_manifest`](reference/read_versions_manifest.qmd) | read_versions_manifest(path::String) -> Vector{String} |
-| [`write_version_selector_assets`](reference/write_version_selector_assets.qmd) | write_version_selector_assets(docs_dir::String) |
+| Name | Description |
+|:-----|:------------|
+| [`check_internal_links`](reference/check_internal_links.qmd) | Check internal/relative links in documentation files. Verifies that referenced files exist. |
+| [`check_link`](reference/check_link.qmd) | Check if a URL is accessible. |
+| [`check_links`](reference/check_links.qmd) | Check all links in documentation files. |
+| [`extract_links`](reference/extract_links.qmd) | Extract all URLs from markdown text. |
+| [`extract_links_from_file`](reference/extract_links_from_file.qmd) | Extract all URLs from a file with line numbers. |
+| [`format_linkcheck_report`](reference/format_linkcheck_report.qmd) | Format a link check report as markdown. |
+| [`generate_versions_manifest`](reference/generate_versions_manifest.qmd) | Generate or update the versions.json manifest file. |
+| [`LinkCheckReport`](reference/LinkCheckReport.qmd) | Summary report of link checking results. |
+| [`LinkCheckResult`](reference/LinkCheckResult.qmd) | Result of checking a single link. |
+| [`read_versions_manifest`](reference/read_versions_manifest.qmd) | Read existing versions from a versions.json manifest file. |
+| [`write_version_selector_assets`](reference/write_version_selector_assets.qmd) | Write the version selector JavaScript and CSS files to the docs directory. |
 
-## GitHub Integration {#sec-github-integration}
+## GitHub Integration {#sec-github-integration .qdb-group}
 
 CI/CD workflow generation and deployment helpers.
 
-| Function | Description |
-|----------|-------------|
-| [`quarto_docs_project_toml`](reference/quarto_docs_project_toml.qmd) | quarto_docs_project_toml(module_name::Module) |
-| [`quarto_github_action`](reference/quarto_github_action.qmd) | quarto_github_action(; kwargs...) |
-| [`quarto_github_action_simple`](reference/quarto_github_action_simple.qmd) | quarto_github_action_simple(; kwargs...) |
-| [`quarto_github_action_versioned`](reference/quarto_github_action_versioned.qmd) | quarto_github_action_versioned(; kwargs...) |
-| [`quarto_makejl_template`](reference/quarto_makejl_template.qmd) | quarto_makejl_template(module_name::Module; config_file::String="", repo::String="") |
-| [`quarto_setup_instructions`](reference/quarto_setup_instructions.qmd) | quarto_setup_instructions() -> String |
-| [`setup_documentation`](reference/setup_documentation.qmd) | setup_documentation(module_name::Module; repo::String="", kwargs...) |
+| Name | Description |
+|:-----|:------------|
+| [`quarto_docs_project_toml`](reference/quarto_docs_project_toml.qmd) | Generate a docs/Project.toml for the documentation environment. |
+| [`quarto_github_action`](reference/quarto_github_action.qmd) | Generate a GitHub Actions workflow for building and deploying documentation. |
+| [`quarto_github_action_simple`](reference/quarto_github_action_simple.qmd) | Generate a simpler GitHub Actions workflow using gh-pages branch deployment. This is the traditional approach that doesn't require GitHub Pages configuration. |
+| [`quarto_github_action_versioned`](reference/quarto_github_action_versioned.qmd) | Generate a GitHub Actions workflow for building and deploying versioned documentation. |
+| [`quarto_makejl_template`](reference/quarto_makejl_template.qmd) | Generate a docs/make.jl template file. |
+| [`quarto_setup_instructions`](reference/quarto_setup_instructions.qmd) | Return setup instructions for GitHub Pages deployment. |
+| [`setup_documentation`](reference/setup_documentation.qmd) | One-stop setup for documentation infrastructure. |
 
+## Other {#sec-other .qdb-group}
+
+| Name | Description |
+|:-----|:------------|
+| [`QuartoDocBuilder`](reference/QuartoDocBuilder.qmd) | A Julia package for building documentation websites using Quarto, inspired by R's pkgdown package and Documenter.jl. |
+
+```{=html}
+<script>
+// Progressive enhancement. All entries are links even without JavaScript.
+document.addEventListener("DOMContentLoaded", () => {
+  const filter = document.querySelector(".qdb-filter");
+  const groups = [...document.querySelectorAll("section.qdb-group")].map(section => ({
+    section,
+    toc: document.querySelector('#TOC a[href="#' + section.id + '"]')?.closest("li"),
+    rows: [...section.querySelectorAll("tbody tr")]
+  }));
+  if (!filter || !groups.length) return;
+  const input = filter.querySelector("input");
+  const update = () => {
+    const words = input.value.toLowerCase().trim().split(/\s+/);
+    let total = 0;
+    for (const {section, toc, rows} of groups) {
+      let count = 0;
+      for (const row of rows) {
+        const text = row.textContent.toLowerCase();
+        row.hidden = !words.every(word => text.includes(word));
+        if (!row.hidden) count++;
+      }
+      section.hidden = !count;
+      if (toc) toc.hidden = !count;
+      total += count;
+    }
+    filter.querySelector("output").value = total === 1 ? "1 entry" : total + " entries";
+  };
+  input.addEventListener("input", update);
+  filter.hidden = false;
+  update();
+});
+</script>
+```

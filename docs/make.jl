@@ -1,33 +1,26 @@
-# Documentation build script for QuartoDocBuilder.jl
-# This script uses QuartoDocBuilder to document itself, and is meant to be a
-# working example of the package's capabilities. It demonstrates:
-#
-#   - Grouped reference pages (the `reference` field below).
-#   - Multiple navbar sections with dropdowns (the `sections` field).
-#   - A changelog page generated from NEWS.md (`news = true`).
-#   - Automatic cross-reference autolinking (on by default; `autolink = true`).
-#   - Strict link checking: `strict = true` makes the build FAIL on any broken
-#     internal link, the way Documenter.jl does. This site must pass it.
-#   - An emitted `docs/objects.inv` (written on every build) so other packages
-#     can cross-link back to this documentation.
-#
-# Submodule documentation (`include_submodules = true`) is left off here because
-# QuartoDocBuilder has no documented submodules; see the "Configure the Build"
-# how-to for that feature.
-
-using Pkg
-Pkg.activate(@__DIR__)
-Pkg.develop(path=dirname(@__DIR__))
-Pkg.instantiate()
-
+# Run with julia --project=docs docs/make.jl from the repository root.
 using QuartoDocBuilder
 
-# Full configuration demonstrating all features including MULTIPLE SECTIONS
 config = QuartoConfig(
     module_name = QuartoDocBuilder,
     repo = "vituri/QuartoDocBuilder.jl",
 
-    # Grouped reference page - organized by functionality
+    site_url = "https://vituri.github.io/QuartoDocBuilder.jl/" * get(ENV, "DOC_VERSION", "dev") * "/",
+    exports_only = true,
+    checkdocs = :exports,
+    strict = true,
+    comments = false,
+    version = VersionConfig(enabled=true),
+    quarto = Dict(
+        "website" => Dict("search" => Dict("limit"=>12, "collapse-after"=>3)),
+        "format" => Dict("html" => Dict("code-annotations"=>"hover", "smooth-scroll"=>true))
+    ),
+    get_started = "tutorials/getting-started.qmd",
+    sections = [
+        SectionConfig(title="Tutorials", dir="tutorials"),
+        SectionConfig(title="How-to", dir="how-to"),
+        SectionConfig(title="Explanation", dir="explanation")
+    ],
     reference = [
         ReferenceGroup(
             title = "Configuration",
@@ -76,7 +69,7 @@ config = QuartoConfig(
             title = "Auto-linking",
             desc = "Automatic cross-reference linking in documentation.",
             contents = [:ReferenceIndex, :build_reference_index, :autolink_references,
-                       :autolink_cross_package, :resolve_reference,
+                       :resolve_reference,
                        :find_undefined_references, :create_reference_report,
                        :link_julia_docs, :ExternalDocsRegistry,
                        :register_external_docs, :get_external_docs_url,
@@ -109,74 +102,10 @@ config = QuartoConfig(
         )
     ],
 
-    # MULTIPLE SECTIONS
-    # Each section gets its own dropdown in the navbar
-    sections = [
-        SectionConfig(
-            title = "Tutorials",
-            dir = "tutorials",
-            desc = "Step-by-step guides to get you started with QuartoDocBuilder.",
-            order = 1
-        ),
-        SectionConfig(
-            title = "Explanation",
-            dir = "explanation",
-            desc = "Understand how QuartoDocBuilder works under the hood.",
-            order = 2
-        ),
-        SectionConfig(
-            title = "How-to Guides",
-            dir = "how-to",
-            desc = "Task-oriented guides for common documentation tasks.",
-            order = 3
-        )
-    ],
-
-    # "Get Started" link in navbar
-    get_started = "tutorials/getting-started.qmd",
-
-    # News/changelog enabled
-    news = true,
-    news_file = "NEWS.md",
-
-    # Build behaviour showcase: autolink is on by default; strict turns broken
-    # internal links into a hard build error so this site stays link-clean.
-    autolink = true,
-    strict = true,
-
-    # # Theme configuration
-    # theme = ThemeConfig(
-    #     bootswatch = "flatly",
-    #     dark_mode = true,
-    #     code_highlight = "github"
-    # ),
-
-    # Giscus comments
-    comments = true,
-    giscus_repo = "vituri/QuartoDocBuilder.jl",
-
-    # Custom footer
     footer = FooterConfig(
-        left = "Developed by [G. Vituri](https://github.com/vituri)",
-        right = "Built with [QuartoDocBuilder.jl](https://github.com/vituri/QuartoDocBuilder.jl)"
-    ),
-
-    # Multi-version documentation (like Documenter.jl / pkgdown). main builds
-    # deploy to /dev/, release tags to /vX.Y.Z/, and /stable/ tracks the latest
-    # release. Pair this with the workflow from quarto_github_action_versioned().
-    version = VersionConfig(
-        enabled = true,
-        dev_branch = "main",
-        keep_versions = 5
+        left="Developed by [G. Vituri](https://github.com/vituri)",
+        right="Built with [QuartoDocBuilder.jl](https://github.com/vituri/QuartoDocBuilder.jl)"
     )
 )
 
-# Build the documentation site
-println("Building QuartoDocBuilder.jl documentation...")
-println("Using multiple sections: Tutorials, Explanation, How-to Guides")
-quarto_build_site(config)
-
-println()
-println("Documentation build complete!")
-println("To preview locally, run: cd docs && quarto preview")
-println("To render HTML, run: cd docs && quarto render")
+quarto_build_site(config; root=dirname(@__DIR__), render="--render" in ARGS)

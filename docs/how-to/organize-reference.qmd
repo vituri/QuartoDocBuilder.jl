@@ -4,9 +4,9 @@ description: "Group and organize your API reference documentation"
 order: 3
 ---
 
-# Organize Reference Page
-
-By default, QuartoDocBuilder lists all documented functions alphabetically. You can organize them into logical groups using `ReferenceGroup`.
+By default the API index and sidebar group documented names by kind. Set
+`exports_only=true` for a public API. Use `ReferenceGroup` to group names by task.
+Unmatched names appear in **Other**. Readers can filter by name or description.
 
 ## Basic Grouping
 

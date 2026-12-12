@@ -1,95 +1,120 @@
 ---
-title: "Getting Started"
-description: "Quick start guide for creating documentation with QuartoDocBuilder.jl"
+title: "Getting started"
+description: "Build a Julia package website, add a tutorial and check the rendered site."
 order: 1
 ---
 
-# Getting Started with QuartoDocBuilder.jl
+Start in the directory containing your package's `Project.toml`. You'll need Julia
+1.6 or later and the [Quarto CLI](https://quarto.org/docs/get-started/).
 
-QuartoDocBuilder.jl is a Julia package that generates beautiful documentation websites for your Julia packages using [Quarto](https://quarto.org/). It's inspired by R's [pkgdown](https://pkgdown.r-lib.org/) and provides similar features.
+## Prepare the environment
 
-## Prerequisites
-
-Before you begin, make sure you have:
-
-1. **Julia 1.6+** installed
-2. **Quarto** installed ([download here](https://quarto.org/docs/get-started/))
-3. A Julia package with documented functions (docstrings)
-
-## Installation
-
-Add QuartoDocBuilder to your package's documentation environment:
+Run this once from Julia. Developing the local package makes edits to its
+docstrings visible the next time you run the build script.
 
 ```julia
-# In your package directory
-julia> using Pkg
-julia> Pkg.activate("docs")
-julia> Pkg.add("QuartoDocBuilder")
+using Pkg
+Pkg.activate("docs")
+Pkg.develop(path=".")
+Pkg.add(url="https://github.com/vituri/QuartoDocBuilder.jl")
 ```
 
-## Quick Start
+## Create a build script
 
-### Step 1: Create a build script
+Save one of the following examples as `docs/make.jl`. Replace `MyPackage` with
+your module.
 
-Create a file `docs/make.jl` with:
+::: {.panel-tabset}
+
+### Minimal
 
 ```julia
-using MyPackage
-using QuartoDocBuilder
+using MyPackage, QuartoDocBuilder
 
-config = QuartoConfig(
-    module_name = MyPackage,
-    repo = "username/MyPackage.jl"
+quarto_build_site(MyPackage; root=dirname(@__DIR__), render=true)
+```
+
+### With checks
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+quarto_build_site(MyPackage;
+    root=dirname(@__DIR__),  # <1>
+    exports_only=true,       # <2>
+    checkdocs=:exports,      # <3>
+    strict=true,
+    render=true
 )
-
-quarto_build_site(config)
 ```
 
-### Step 2: Run the build script
+1. Resolve paths from the package root even if you run Julia elsewhere.
+2. Publish the documented exports in the index, search and inventory.
+3. Fail when an exported symbol is missing documentation.
+
+### TOML
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+settings = load_config(joinpath(@__DIR__, "_quartodoc.toml"))
+config = merge_config(default_config(MyPackage), settings)
+quarto_build_site(config; root=dirname(@__DIR__), render=true)
+```
+
+Create `docs/_quartodoc.toml` alongside the script.
+
+```toml
+[project]
+comments = false
+strict = true
+exports_only = true
+
+[quarto.format.html]
+code-fold = true
+```
+
+:::
+
+Run the script, then open the preview.
 
 ```bash
 julia --project=docs docs/make.jl
+quarto preview docs
 ```
 
-### Step 3: Preview locally
+Your HTML site is in `docs/site/`. For a faster edit cycle, omit `render=true`
+while preview is running. Re-run Julia whenever docstrings or site settings change.
 
-```bash
-cd docs
-quarto preview
+## Add your first tutorial
+
+Save the following as `docs/tutorials/quickstart.qmd` and rebuild. The module
+form of [`quarto_build_site`](../reference/quarto_build_site.qmd) picks up the
+new directory, adds a menu and links the homepage to the tutorial.
+
+````markdown
+---
+title: "First steps"
+description: "Run a small example."
+order: 1
+---
+
+Load the package in your Julia session.
+
+```julia
+using MyPackage
 ```
-
-This starts a local server at `http://localhost:4200` where you can see your documentation.
-
-### Step 4: Build the final site
-
-```bash
-cd docs
-quarto render
-```
-
-The rendered HTML site will be in `docs/site/` by default.
-
-## What Gets Generated
-
-QuartoDocBuilder automatically creates:
-
-| Component | Source | Description |
-|-----------|--------|-------------|
-| **Home page** | `README.md` | Your package's README becomes the landing page |
-| **Reference pages** | Docstrings | Every documented function gets its own page |
-| **Reference index** | Auto-generated | Lists all functions with descriptions |
-| **Sections** | Your `.qmd` files | Organized by directories you define |
-| **Styles** | Auto-generated | Professional CSS styling |
-| **Navigation** | Auto-generated | Navbar with dropdowns for each section |
-
-## Next Steps
-
-- **[Multiple Sections](multiple-sections.qmd)**: Organize your docs with multiple navbar dropdowns
-- **[Configure the Build](../how-to/configure.qmd)**: Autolinking, strict link checking, submodules, and TOML config
-- **[Cross-package Links](../how-to/cross-package-links.qmd)**: Link to (and from) other packages' docs
-- **[Reference](../reference.qmd)**: Full API documentation
 
 ::: {.callout-tip}
-## Pro Tip
-Run `quarto_rebuild_reference(config)` after adding new functions to update the reference pages without rebuilding the entire site.
+Keep the reference open while trying the examples.
 :::
+````
+
+## Explore the result
+
+- Press `/` to search. In [Reference](../reference.qmd), try filtering for `theme`.
+- Toggle the color scheme or use reader mode to hide the sidebars.
+- Edit `docs/index.qmd` to take ownership of the homepage. Until then it follows
+  your README. Delete the edited file to regenerate it from scratch.
+- Continue with [multiple sections](multiple-sections.qmd) or
+  [import an existing manual](../how-to/import-manual.qmd).

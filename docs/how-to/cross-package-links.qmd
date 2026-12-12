@@ -4,8 +4,6 @@ description: "Link to other packages' docs and let them link back to yours"
 order: 5
 ---
 
-# Cross-package Links
-
 QuartoDocBuilder resolves references to *other* packages through Sphinx
 `objects.inv` inventories — the same format Documenter.jl (≥ 1.0) publishes.
 Instead of guessing a URL (which often 404s), a reference is only linked when it

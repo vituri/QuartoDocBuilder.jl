@@ -4,8 +4,6 @@ description: "Change colors, fonts, and appearance"
 order: 2
 ---
 
-# Customize Theme
-
 QuartoDocBuilder supports extensive theme customization through `ThemeConfig`.
 
 ## Basic Theme Selection
@@ -162,3 +160,71 @@ cd docs && quarto preview
 ```
 
 The preview server will hot-reload CSS changes.
+
+## Native Quarto options
+
+Use `quarto` for settings from the [website](https://quarto.org/docs/reference/projects/websites.html)
+and [HTML](https://quarto.org/docs/reference/formats/html.html) references.
+The builder merges nested dictionaries. Scalars and lists replace existing
+values, so include `objects.inv` if you override `project.resources`.
+
+::: {.panel-tabset}
+
+### Julia
+
+```julia
+quarto_build_site(MyPackage;
+    sitename="MyPackage.jl",
+    description="Interpolate irregular time series in Julia.",
+    site_url="https://example.org/MyPackage.jl/",
+    logo="images/logo.svg",
+    quarto=Dict(
+        "lang" => "pt-BR",
+        "website" => Dict(
+            "favicon" => "images/icon.svg",
+            "search" => Dict("limit"=>12),
+            "announcement" => Dict("content"=>"Version 2 is available.", "type"=>"info")
+        ),
+        "format" => Dict("html"=>Dict(
+            "code-fold"=>true, "code-annotations"=>"hover", "toc-depth"=>4
+        ))
+    )
+)
+```
+
+### TOML
+
+```toml
+[project]
+sitename = "MyPackage.jl"
+description = "Interpolate irregular time series in Julia."
+site_url = "https://example.org/MyPackage.jl/"
+logo = "images/logo.svg"
+
+[quarto]
+lang = "pt-BR"
+
+[quarto.website]
+favicon = "images/icon.svg"
+
+[quarto.website.search]
+limit = 12
+
+[quarto.website.announcement]
+content = "Version 2 is available."
+type = "info"
+
+[quarto.format.html]
+code-fold = true
+code-annotations = "hover"
+toc-depth = 4
+```
+
+:::
+
+The public URL enables social metadata. Place the images in `docs/images/`.
+Use `lang` for Quarto's translated controls. The builder's own labels stay in English.
+To retain the bundled style and layer a small stylesheet on top, set
+`format.html.css` to `["styles.css", "overrides.css"]` (also include
+`"version-selector.css"` when using versions). For larger branding changes
+you can supply a [Quarto brand file](https://quarto.org/docs/authoring/brand.html).
