@@ -430,3 +430,18 @@ end
         @test read("docs/manual/more.qmd", String) == "# Handwritten"
     end
 end
+
+@testset "Theme settings reach the bundled palette" begin
+    with_temp_project() do _
+        mkpath("docs")
+        write("docs/custom.scss", "// Author file")
+        quarto_styles_from_config(QuartoConfig())
+        @test read("docs/custom.scss", String) == "// Author file"
+        rm("docs/custom.scss")
+        quarto_styles_from_config(QuartoConfig(theme=ThemeConfig(primary="#223366", bg="#fffefa")))
+        css = read("docs/styles.css", String)
+        @test occursin("--qdb-link: #223366;", css)
+        @test occursin("--qdb-paper: #fffefa;", css)
+        @test startswith(read("docs/custom.scss", String), "/*-- scss:defaults --*/")
+    end
+end

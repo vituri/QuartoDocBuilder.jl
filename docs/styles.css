@@ -63,6 +63,9 @@ nav#quarto-sidebar { background: var(--qdb-paper); border-color: var(--qdb-line)
   color: var(--qdb-link); border-color: var(--qdb-link);
 }
 nav[role="doc-toc"] { line-height: 1.4; }
+.quarto-page-breadcrumbs .breadcrumb { padding: 0; background: transparent; }
+.quarto-page-breadcrumbs .breadcrumb-item:last-child a { color: var(--qdb-muted); }
+.sidebar .sidebar-section .sidebar-section .sidebar-item-text { font-size: .86rem; }
 main :is(h1,h2,h3,h4,h5) { color: var(--qdb-ink); font-weight: 680; letter-spacing: -.024em; }
 main h1 { font-size: clamp(1.85rem, 3.5vw, 2.55rem); overflow-wrap: anywhere; }
 main h2 { border-bottom-color: var(--qdb-line); padding-bottom: .45rem; margin-top: 2.2rem; font-size: 1.6rem; }
@@ -100,7 +103,7 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
   margin-bottom: 2rem;
 }
 .grid.qdb-intro > div { grid-column: auto; }
-.qdb-lead h1 { font-size: clamp(2.25rem, 5vw, 4.15rem); letter-spacing: -.055em; line-height: 1.08; margin: 0 0 1rem; }
+.qdb-lead h1 { font-size: clamp(2.25rem, 4.85vw, 4rem); letter-spacing: -.035em; line-height: 1.08; margin: 0 0 1rem; }
 .qdb-lead p { font-size: clamp(1.1rem, 1.8vw, 1.36rem); line-height: 1.47; color: var(--qdb-muted); max-width: 45ch; }
 .qdb-lead p:last-child { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 0; }
 .qdb-lead .btn { font-weight: 610; padding: .66rem 1.23rem; border-radius: .5rem; font-size: 1rem; }
@@ -111,7 +114,7 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
 .qdb-home > :not(.qdb-intro) { max-width: 48rem; margin-inline: auto; }
 
 /* API filter, signatures, methods and descriptions */
-.qdb-filter:not([hidden]) { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--qdb-line); padding-block: .6rem; }
+.qdb-filter:not([hidden]) { margin-bottom: 1.75rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--qdb-line); padding-block: .6rem; }
 .qdb-filter input, .qdb-filter input:focus { border: 1px solid var(--qdb-line); border-radius: .5rem; background: var(--qdb-tint); color: var(--qdb-ink); padding: .7rem 1rem; }
 .qdb-filter input::placeholder, .qdb-filter output { color: var(--qdb-muted); }
 .qdb-filter output { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .93rem; }
@@ -134,7 +137,7 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
   .grid.qdb-intro { display: flex; align-items: flex-start; flex-direction: column-reverse; gap: 1rem; }
   .qdb-intro > :last-child { max-width: 7rem; margin: 0; }
   .qdb-lead { min-width: 0; width: 100%; }
-  .qdb-lead h1 { font-size: min(9vw, 3rem); }
+  .qdb-lead h1 { font-size: min(8.5vw, 3rem); }
   .qdb-lead .btn { padding: .55rem .85rem; font-size: .95rem; }
   .qdb-group .table :is(tbody,tr,td) { display: block; }
   .qdb-group .table thead { position: absolute; clip-path: inset(50%); }

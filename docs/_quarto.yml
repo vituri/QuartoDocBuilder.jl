@@ -372,6 +372,10 @@ format:
     toc: true
     toc-depth: 3
     toc-expand: true
+    grid:
+      sidebar-width: "285px"
+      body-width: "800px"
+      margin-width: "220px"
     highlight-style:
       light: "github"
       dark: "github-dark"

@@ -123,6 +123,9 @@ function _html(config)
         "css"=>["styles.css"], "code-copy"=>true, "code-overflow"=>"wrap",
         "anchor-sections"=>true, "preview-links"=>true, "toc"=>true,
         "toc-depth"=>3, "toc-expand"=>true)
+    if _should_apply_default_styles(theme)
+        html["grid"] = _Options("sidebar-width"=>"285px", "body-width"=>"800px", "margin-width"=>"220px")
+    end
     if !isempty(theme.code_highlight)
         html["highlight-style"] = theme.dark_mode && theme.code_highlight == "github" ?
             _Options("light"=>"github", "dark"=>"github-dark") : theme.code_highlight
