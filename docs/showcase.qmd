@@ -1,8 +1,108 @@
 ---
 title: "Feature showcase"
-description: "See how this site uses Julia and Quarto, then try the same features in your package."
+description: "Experiment with a signal, read a proof and inspect the Quarto source behind this page."
+engine: markdown
 html-math-method: mathml
+bibliography: signals.bib
+code-tools:
+  source: true
+  toggle: false
 ---
+
+## One set of samples, two waves {#sampling}
+
+A sensor takes 12 samples per second. Move the frequency slider and watch
+the two curves pass through the same dots. Can the sensor tell them apart?
+
+::: {.sample-lab}
+
+```{ojs}
+//| echo: false
+viewof frequency = html`<input aria-label="Signal frequency in Hz"
+  type="range" min="7" max="11" value="8" step="1">`
+
+alias = 12 - frequency
+samples = Array.from({length: 13}, (_, k) => k / 12)
+height = width < 460 ? 150 : 192
+x = t => 23 + (width - 46) * t
+y = (hz, t) => height * (0.5 - 0.4 * Math.cos(2 * Math.PI * hz * t))
+curve = hz => Array.from({length: 601}, (_, i) =>
+  [x(i / 600), y(hz, i / 600)].join(",")).join(" ")
+```
+
+```{ojs}
+//| echo: false
+html`<div class="signal-key" aria-live="polite">
+  <span>Signal <b>${frequency} Hz</b></span>
+  <span>Alias <b>${alias} Hz</b></span>
+</div>`
+
+svg`<svg viewBox="0 0 ${width} ${height + 28}" role="img"
+  aria-label="${frequency} and ${alias} Hz cosines with identical values at all 13 sample times">
+  <g stroke="var(--qdb-line)">
+    ${samples.map(t=>svg`<line x1="${x(t)}" x2="${x(t)}" y2="${height}"/>`)}
+    <line x1="23" x2="${width-23}" y1="${height/2}" y2="${height/2}"/>
+  </g>
+  <g fill="none" stroke-width="2.6" stroke-linejoin="round">
+    <polyline stroke="var(--qdb-link)" points="${curve(frequency)}"/>
+    <polyline stroke="var(--plot-target)" stroke-dasharray="6 4" points="${curve(alias)}"/>
+  </g>
+  <g fill="currentColor" stroke="var(--panel)" stroke-width="1.5">
+    ${samples.map(t=>svg`<circle cx="${x(t)}" cy="${y(frequency,t)}" r="4.5"/>`)}
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="13">
+    ${[0, .25, .5, .75, 1].map(t=>svg`<text x="${x(t)}" y="${height+19}">${t} s</text>`)}
+  </g>
+</svg>`
+```
+
+:::
+
+This ambiguity is called **aliasing**. The sampling theorem explains why
+we need a bound on signal frequencies to recover a waveform [@shannon1949].
+
+::: {#prp-alias}
+
+## A pair of indistinguishable signals
+
+For an integer sample index $k$, the cosine waves with frequencies $f$
+and $12-f$ agree at time $t=k/12$.
+
+:::
+
+:::: {.callout-tip collapse="true"}
+## Show the proof
+
+::: {.proof}
+At a sample time, the angle for the second wave is $2\pi k - 2\pi fk/12$.
+Cosine is periodic and even, so
+
+$$
+\cos(2\pi k - 2\pi fk/12) = \cos(2\pi fk/12).
+$$
+
+This gives @prp-alias for every dot in the plot.
+:::
+::::
+
+### How it works
+
+The slider is an [Observable JS](https://quarto.org/docs/interactive/ojs/)
+input. Quarto reruns the dependent cells in the browser as you drag it.
+Try this small version in a `.qmd` page, or use **Code** at the top for the
+full source. The plot uses only the runtime that ships with Quarto.
+
+````markdown
+```{ojs}
+viewof hz = html`<input type="range" min="7" max="11" value="8">`
+html`<p>${hz} Hz produces the same samples as ${12 - hz} Hz.</p>`
+```
+````
+
+Quarto also numbers [mathematical statements](https://quarto.org/docs/authoring/cross-references.html#theorems-and-proofs)
+and turns [BibTeX citations](https://quarto.org/docs/authoring/citations.html)
+into a bibliography. For this page, see
+[`signals.bib`](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/signals.bib).
 
 ## From Julia to an interactive page
 
@@ -135,3 +235,8 @@ julia --project=docs -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate()'
 julia --project=docs docs/make.jl
 quarto preview docs
 ```
+
+## References
+
+::: {#refs}
+:::

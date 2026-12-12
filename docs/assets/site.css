@@ -150,3 +150,30 @@ body.quarto-dark { --plot-target: #5acebe; --panel: #221f30; }
 @media (max-width: 575px) {
   .api-chart p { grid-template-columns: 1.3fr 1fr 1.3rem; gap: .5rem; }
 }
+
+/* The sampling experiment runs inside Quarto's local OJS runtime. */
+.sample-lab {
+  margin: 1.5rem 0;
+  padding: 1.2rem clamp(.6rem, 2vw, 1.6rem) .85rem;
+  background: var(--panel);
+  border: 1px solid var(--qdb-line);
+  border-radius: .85rem;
+}
+.sample-lab input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--qdb-link); }
+.sample-lab svg { display: block; width: 100%; }
+.sample-lab :is(.cell, .cell-output-display, .observablehq) { margin: 0; }
+.signal-key { display: flex; gap: 1.5rem; justify-content: center; font-size: .94rem; margin: .35rem 0 1rem; }
+.signal-key span::before {
+  display: inline-block;
+  content: "";
+  vertical-align: middle;
+  border-top: 3px solid var(--qdb-link);
+  margin-right: .42rem;
+  width: 1.6rem;
+}
+.signal-key span:last-child::before { border-color: var(--plot-target); border-top-style: dashed; }
+.signal-key b { font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) {
+  .signal-key { font-size: .86rem; gap: .75rem; }
+  .signal-key span::before { width: 1rem; }
+}

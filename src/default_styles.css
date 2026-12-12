@@ -82,6 +82,9 @@ main a:not(.btn,.anchorjs-link), .page-navigation a, footer a {
   text-decoration-thickness: 1px;
 }
 main a:hover { text-decoration-thickness: 2px; }
+main .csl-entry a { overflow-wrap: anywhere; }
+/* An OJS cell with echo disabled can still have a sibling copy button. */
+main .code-copy-outer-scaffold:has(> .cell-code.hidden) > .code-copy-button { display: none; }
 main code:not(.sourceCode) { color: var(--qdb-link); background: var(--qdb-tint); overflow-wrap: anywhere; }
 main div.sourceCode {
   border: 1px solid var(--qdb-line);
