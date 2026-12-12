@@ -227,13 +227,13 @@ function quarto_makejl_template(module_name::Module; config_file::String="", rep
 using $module_str
 using QuartoDocBuilder
 
+cd(dirname(@__DIR__))
+
 # Build the documentation site
 config = QuartoConfig(
     module_name = $module_str,
     repo = "$repo_value",
-    theme = ThemeConfig(
-        bootswatch = "flatly"
-    )
+    comments = false
 )
 
 quarto_build_site(config)
@@ -246,6 +246,8 @@ println("Run 'quarto render' in the docs/ directory to generate HTML.")
 
 using $module_str
 using QuartoDocBuilder
+
+cd(dirname(@__DIR__))
 
 # Load configuration from file
 config = load_config("$config_file")

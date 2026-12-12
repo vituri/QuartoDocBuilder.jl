@@ -35,7 +35,7 @@ A single entry in a Sphinx `objects.inv` inventory.
 - `role::String`: Role within the domain (e.g. `"function"`, `"type"`).
 - `priority::Int`: Search priority (Documenter uses `1`).
 - `uri::String`: URI relative to the inventory root. A trailing `\$`
-  is shorthand for the object `name` (expanded by [`item_uri`](@ref)).
+  is shorthand for the object `name` (expanded by `item_uri`).
 - `dispname::String`: Display name. The sentinel `"-"` means it equals `name`.
 """
 struct InventoryItem
