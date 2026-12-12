@@ -1,0 +1,55 @@
+---
+title: "QuartoDocBuilder and Documenter"
+description: "Compare the workflows for a Julia API, a package manual and an interactive website."
+sidebar: false
+toc-title: "Compare by task"
+---
+
+QuartoDocBuilder generates a Quarto website from Julia code and guides.
+Documenter builds a manual in Julia and lets the author place API entries
+within it. Both can publish searchable, versioned documentation.
+
+**Quarto** marks features included with the CLI. Where a task calls for
+an extra Julia package, the table links to that package.
+
+## Julia code and checks {.comparison}
+
+| Task | QuartoDocBuilder.jl | Documenter.jl |
+|:---|:---|:---|
+| Organize an API | Generates an [index](reference.qmd) and a page per binding. Group entries with [selectors](how-to/organize-reference.qmd). | Place docstrings with [`@docs` or `@autodocs`](https://documenter.juliadocs.org/stable/man/syntax/). Use `@index` to list entries. |
+| Document methods | Collects method docstrings on the binding's page. [Imported `@docs`](how-to/import-manual.qmd) accepts binding names. | [`@docs`](https://documenter.juliadocs.org/stable/man/syntax/) can select a specific method by its signature. |
+| Run examples | **Quarto** executes [Julia cells](https://quarto.org/docs/computations/julia.html) at render time. Cells on a page can share state. | [`@example`, `@setup` and `@repl`](https://documenter.juliadocs.org/stable/man/syntax/) run during the build. Named blocks can share a sandbox. |
+| Test printed output | Pass [`Documenter.doctest`](how-to/import-manual.qmd#check-examples-in-docstrings) to test package docstrings. The hook passes `manual=false`. | Built-in [`jldoctest`](https://documenter.juliadocs.org/stable/man/doctests/) checks examples in docstrings and manual pages. |
+| Check coverage | [`checkdocs=:exports`](reference/QuartoConfig.qmd) finds exported names missing docstrings. Add `strict=true` to fail the build. | With `modules` set, [`checkdocs`](https://documenter.juliadocs.org/stable/lib/public/) checks whether existing docstrings are included in the manual. |
+| Check links | Strict builds check local page links and explicit references in processed content. [`check_links`](reference/check_links.qmd) checks external URLs separately. | [`makedocs`](https://documenter.juliadocs.org/stable/lib/public/) resolves internal links and offers `linkcheck=true` for external URLs. |
+
+## Writing for readers {.comparison}
+
+| Task | QuartoDocBuilder.jl | Documenter.jl |
+|:---|:---|:---|
+| Structure a guide | Discover articles by directory, specify [page order](how-to/import-manual.qmd) or use a **Quarto** [listing](how-to.qmd). | Define a [page tree](https://documenter.juliadocs.org/stable/man/guide/) with `pages` or let Documenter discover Markdown files. |
+| Find a page | **Quarto** provides [site search](https://quarto.org/docs/websites/website-search.html). The [API index](reference.qmd) also filters by name, group and description. | The [HTML manual](https://documenter.juliadocs.org/stable/) includes a search dialog for pages and documented objects. |
+| Refer to content | Links Julia bindings automatically in generated content. **Quarto** numbers [figures, equations and results](https://quarto.org/docs/authoring/cross-references.html). | [`@ref`](https://documenter.juliadocs.org/stable/man/syntax/) links to docstrings, headings, named anchors and issues. |
+| Explain code | **Quarto** offers [line annotations](https://quarto.org/docs/output-formats/html-code.html), folding and [synchronized tabs](recipes.qmd#choose-a-configuration-format). | [Example blocks](https://documenter.juliadocs.org/stable/man/syntax/) can hide individual lines and present a Julia REPL transcript. |
+| Add interactivity | **Quarto** runs [Observable JS](showcase.qmd#sampling) in the browser. The homepage also uses [Julia-generated SVG](how-to/homepage.qmd). | Use [`@raw html`](https://documenter.juliadocs.org/stable/man/syntax/) and [JavaScript assets](https://documenter.juliadocs.org/stable/lib/public/) to embed custom widgets. |
+| Draw diagrams | **Quarto** renders [Mermaid and Graphviz](https://quarto.org/docs/authoring/diagrams.html) from text. See the [build diagram](recipes.qmd#fig-build). | Include exported figures or display graphics from Julia [examples](https://documenter.juliadocs.org/stable/man/examples/). |
+| Cite publications | **Quarto** formats [citations and a bibliography](https://quarto.org/docs/authoring/citations.html) from a bibliography file. | [DocumenterCitations.jl](https://juliadocs.org/DocumenterCitations.jl/stable/) adds BibTeX citations and bibliography blocks. |
+
+## Building and publishing {.comparison}
+
+| Task | QuartoDocBuilder.jl | Documenter.jl |
+|:---|:---|:---|
+| Build locally | [`quarto_build_site`](reference/quarto_build_site.qmd) writes the project. Rendering HTML needs the Quarto CLI. | [`makedocs`](https://documenter.juliadocs.org/stable/man/guide/) generates HTML from Julia. |
+| Customize the website | [`HomeConfig`](how-to/homepage.qmd) controls the landing page. **Quarto** provides [themes, navigation and search](how-to/customize-theme.qmd). | [`Documenter.HTML`](https://documenter.juliadocs.org/stable/lib/public/) configures the HTML site, including branding, navigation and custom assets. |
+| Link packages | Publishes `objects.inv` and reads inventories using [built-in helpers](how-to/cross-package-links.qmd). | Publishes an inventory. [DocumenterInterLinks.jl](https://juliadocs.org/DocumenterInterLinks.jl/stable/) resolves links into other projects. |
+| Host releases | Generate a [GitHub Actions workflow](how-to/deploy-github-pages.qmd) and enable the picker with `VersionConfig`. | [`deploydocs`](https://documenter.juliadocs.org/stable/man/hosting/) manages development and release paths and the version selector. |
+| Produce a PDF | The builder targets HTML websites. **Quarto** can render [PDF documents](https://quarto.org/docs/output-formats/pdf-basics.html) separately. Interactive elements need static alternatives. | The [LaTeX backend](https://documenter.juliadocs.org/stable/man/other-formats/) builds a PDF manual with a TeX toolchain. |
+
+## Try both on one page
+
+If your package already uses Documenter, keep the original Markdown and try
+the [imported manual](manual/selectors.qmd) on one guide first. The
+[syntax guide](how-to/import-manual.qmd#supported-syntax) lists the supported
+directives. Named sandboxes, `@repl` and method-specific `@docs` entries need
+adaptation. You can keep running Documenter on the original manual to verify
+its doctests.

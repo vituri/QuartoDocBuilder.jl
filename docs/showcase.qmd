@@ -226,6 +226,9 @@ to publish release and development sites. You can also
 [enable Giscus discussions](how-to/configure.qmd#giscus-comments) for your
 repository. This site keeps comments off.
 
+[Compare the two workflows](compare.qmd) for Julia examples, documentation
+checks and publishing.
+
 ## Reproduce this site
 
 Read [the build script](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl)

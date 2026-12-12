@@ -38,6 +38,8 @@ website:
             text: "How-to guides"
           - href: "explanation.qmd"
             text: "Under the hood"
+          - href: "compare.qmd"
+            text: "Compare with Documenter"
       - href: "reference.qmd"
         text: "API"
       - href: "news.qmd"

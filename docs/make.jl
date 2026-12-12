@@ -42,6 +42,7 @@ config = QuartoConfig(
                 Dict("text"=>"Guides", "menu"=>[
                     Dict("text"=>"How-to guides", "href"=>"how-to.qmd"),
                     Dict("text"=>"Under the hood", "href"=>"explanation.qmd"),
+                    Dict("text"=>"Compare with Documenter", "href"=>"compare.qmd"),
                 ]),
                 Dict("text"=>"API", "href"=>"reference.qmd"),
                 Dict("text"=>"News", "href"=>"news.qmd"),

@@ -71,6 +71,9 @@ quarto preview docs
 
 ## Explore this site
 
+[Compare QuartoDocBuilder and Documenter](compare.qmd) to see how each tool
+handles docstrings, runnable examples, cross-references and deployment.
+
 The [API index](reference.qmd) comes from the package's exported names and
 docstrings. Try filtering for `home` and follow the source link on
 [HomeConfig](reference/HomeConfig.qmd) to find its definition.

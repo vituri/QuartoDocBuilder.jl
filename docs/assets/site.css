@@ -192,3 +192,21 @@ body.quarto-dark { --plot-target: #5acebe; --panel: #221f30; }
 #fig-build figcaption { text-align: center; }
 #fig-build .flowchart-link { stroke: var(--qdb-muted) !important; stroke-width: 1.4px !important; }
 #fig-build marker path { fill: var(--qdb-muted) !important; stroke: var(--qdb-muted) !important; }
+
+/* Each task keeps both explanations together on narrow displays. */
+.comparison table { table-layout: fixed; line-height: 1.48; font-size: .95rem; }
+.comparison :is(th,td) { overflow-wrap: anywhere; vertical-align: top; }
+.comparison :is(th,td):first-child { width: 21%; font-weight: 650; }
+.comparison table thead th { background: var(--qdb-tint); color: var(--qdb-ink); }
+.comparison tr:hover td { background: var(--qdb-tint); }
+@media (max-width: 767px) {
+  .comparison :is(table,tbody,tr,td) { display: block; width: 100%; }
+  .comparison thead { position: absolute; clip-path: inset(50%); }
+  .comparison table.table td { border: 0; padding-inline: 0; }
+  .comparison td:first-child { width: 100%; background: var(--qdb-tint); }
+  .comparison table.table td:first-child { padding: .6rem; }
+  .comparison td + td::before { display: block; font-size: .84rem; font-weight: 650; color: var(--qdb-muted); }
+  .comparison td:nth-child(2)::before { content: "QuartoDocBuilder.jl"; }
+  .comparison td:nth-child(3)::before { content: "Documenter.jl"; }
+  .comparison td:last-child { margin-bottom: .65rem; }
+}

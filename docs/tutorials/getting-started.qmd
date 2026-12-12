@@ -9,6 +9,9 @@ aliases:
 Start in the directory containing your package's `Project.toml`. You'll need Julia
 1.6 or later and the [Quarto CLI](https://quarto.org/docs/get-started/).
 
+Already using Documenter? [Compare the workflows](../compare.qmd) or
+[try importing one page](../how-to/import-manual.qmd).
+
 ## Prepare the environment
 
 Run this once from Julia. Developing the local package makes edits to its
