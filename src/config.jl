@@ -215,6 +215,9 @@ Main configuration struct for QuartoDocBuilder.
 - `version::VersionConfig`: Multi-version documentation configuration
 
 ## Build behaviour
+- `checkdocs`: Set `:exports` to check exported symbols for missing docstrings.
+  Warns by default and fails under `strict=true`. Use `:none` to skip (default).
+- `doctest`: Optional `Documenter.doctest` function, run on package docstrings before generation.
 - `autolink::Bool`: Automatically convert backtick references to hyperlinks in generated .qmd files (default: true)
 - `strict::Bool`: Treat broken internal links as build errors instead of warnings (default: false)
 - `include_submodules::Bool`: Recurse into submodules when collecting documented objects, generating
@@ -286,6 +289,8 @@ Base.@kwdef struct QuartoConfig
     version::VersionConfig = VersionConfig()
 
     # Build behaviour
+    checkdocs::Symbol = :none
+    doctest::Union{Function,Nothing} = nothing
     autolink::Bool = true
     strict::Bool = false
     include_submodules::Bool = false
@@ -663,6 +668,7 @@ function _toml_to_config(data::Dict)
         theme = theme,
         footer = footer,
         version = version,
+        checkdocs = Symbol(get(project, "checkdocs", "none")),
         autolink = get(project, "autolink", true),
         strict = get(project, "strict", false),
         include_submodules = get(project, "include_submodules", false)
@@ -736,6 +742,8 @@ function merge_config(base::QuartoConfig, overrides::QuartoConfig)
         theme = _merge_theme_config(base.theme, overrides.theme),
         footer = _merge_footer_config(base.footer, overrides.footer),
         version = _merge_version_config(base.version, overrides.version),
+        checkdocs = overrides.checkdocs == :none ? base.checkdocs : overrides.checkdocs,
+        doctest = overrides.doctest === nothing ? base.doctest : overrides.doctest,
         autolink = overrides.autolink != true ? overrides.autolink : base.autolink,
         strict = overrides.strict != false ? overrides.strict : base.strict,
         include_submodules = overrides.include_submodules != false ? overrides.include_submodules : base.include_submodules

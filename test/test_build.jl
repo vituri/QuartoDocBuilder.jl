@@ -348,3 +348,16 @@ end
         @test isfile("docs/reference/mine.qmd")
     end
 end
+
+@testset "Opt-in documentation checks run before writing files" begin
+    with_temp_project() do _
+        @test_throws ArgumentError quarto_build_site(SampleDocsPackage; checkdocs=:unknown)
+        @test_throws ErrorException quarto_build_site(SampleDocsPackage; checkdocs=:exports, strict=true)
+        @test_throws ErrorException quarto_build_site(AutolinkSample; doctest=(m; manual) -> false)
+        @test !isdir("docs")
+        calls = []
+        quarto_build_site(AutolinkSample; checkdocs=:exports, strict=true,
+                          doctest=(m; manual) -> push!(calls, (m, manual)))
+        @test calls == [(AutolinkSample, false)]
+    end
+end

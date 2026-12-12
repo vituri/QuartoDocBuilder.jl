@@ -216,6 +216,13 @@ end
 
 Create a selector that matches symbols starting with `prefix`.
 
+```jldoctest
+julia> using QuartoDocBuilder
+
+julia> starts_with("process_")(:process_data)
+true
+```
+
 # Example
 ```julia
 # Match functions like `process_data`, `process_file`

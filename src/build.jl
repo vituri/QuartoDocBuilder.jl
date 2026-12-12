@@ -221,13 +221,44 @@ function quarto_build_site(config::QuartoConfig; root::AbstractString=pwd(), ren
     end
 end
 
+function _check_documentation(config)
+    mod = config.module_name
+    config.checkdocs in (:none, :exports) || throw(ArgumentError("checkdocs must be :none or :exports"))
+    if config.checkdocs == :exports
+        modules = Module[mod]
+        seen = Set{Module}()
+        missing = String[]
+        while !isempty(modules)
+            current = pop!(modules)
+            current in seen && continue
+            push!(seen, current)
+            for name in check_missing_docstrings(current; warn=false)
+                push!(missing, "$(current).$name")
+            end
+            config.include_submodules || continue
+            for name in names(current; all=true)
+                isdefined(current, name) || continue
+                child = getfield(current, name)
+                child isa Module && parentmodule(child) === current && push!(modules, child)
+            end
+        end
+        if !isempty(missing)
+            msg = "Missing docstrings for exported symbols: " * join(sort(missing), ", ")
+            config.strict && error(msg)
+            @warn msg
+        end
+    end
+    if config.doctest !== nothing
+        config.doctest(mod; manual=false) === false && error("Doctest failed for $mod")
+    end
+end
+
 function _build_site(config::QuartoConfig, render::Bool)
     if config.module_name === nothing
         error("QuartoConfig.module_name must be set")
     end
 
-    module_name = config.module_name
-
+    _check_documentation(config)
     _ensure_docs_dir()
 
     # Create .gitignore
