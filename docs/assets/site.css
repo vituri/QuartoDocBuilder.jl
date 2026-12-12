@@ -177,3 +177,18 @@ body.quarto-dark { --plot-target: #5acebe; --panel: #221f30; }
   .signal-key { font-size: .86rem; gap: .75rem; }
   .signal-key span::before { width: 1rem; }
 }
+
+/* Give the two build steps and their output distinct roles in the figure. */
+#fig-build .node rect {
+  rx: 7px;
+  fill: var(--qdb-tint) !important;
+  stroke: var(--qdb-line) !important;
+}
+#fig-build .node .nodeLabel { color: var(--qdb-ink) !important; }
+#fig-build .program rect { fill: var(--qdb-link) !important; stroke: var(--qdb-link) !important; }
+#fig-build .program .nodeLabel { color: var(--qdb-paper) !important; font-weight: 600; }
+#fig-build .output rect { stroke: var(--plot-target) !important; stroke-width: 2px; }
+#fig-build .output .nodeLabel { color: var(--qdb-tag) !important; font-weight: 600; }
+#fig-build figcaption { text-align: center; }
+#fig-build .flowchart-link { stroke: var(--qdb-muted) !important; stroke-width: 1.4px !important; }
+#fig-build marker path { fill: var(--qdb-muted) !important; stroke: var(--qdb-muted) !important; }

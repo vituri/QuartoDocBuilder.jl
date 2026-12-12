@@ -185,6 +185,8 @@ a large API, including [submodules](how-to/organize-reference.qmd#documenting-su
 Press `/` to search, or switch to reader mode on a guide to hide the sidebars.
 Previous and next links follow the sidebar order.
 
+- [Illustrate a workflow](recipes.qmd) with a Mermaid diagram, synchronized
+  Julia and TOML tabs and a searchable directory of guides.
 - [Get started](tutorials/getting-started.qmd) opens the first lesson directly.
   [How-to guides](how-to.qmd) use a Quarto listing to help you pick a task.
 - [The imported manual](manual/selectors.qmd) uses an explicit reading order.

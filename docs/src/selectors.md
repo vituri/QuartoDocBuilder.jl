@@ -44,11 +44,12 @@ starts_with
 ## Add this page to your build
 
 Save the Markdown under `docs/src/selectors.md` and the first example under
-`docs/showcase.qmd`. In this project the two pages share one sidebar.
+`docs/showcase.qmd`. Keep `docs/recipes.qmd` alongside it to share a sidebar with the imported manual.
 
 ```julia
 pages = [
     "Feature showcase" => "showcase.qmd",
+    "Illustrate a workflow" => "recipes.qmd",
     "Imported manual" => "selectors.md",
 ]
 ```

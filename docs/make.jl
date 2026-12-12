@@ -29,6 +29,7 @@ config = QuartoConfig(
     version = VersionConfig(enabled=true),
     pages = [
         "Feature showcase" => "showcase.qmd",
+        "Illustrate a workflow" => "recipes.qmd",
         "Imported manual" => "selectors.md",
     ],
     quarto = Dict(

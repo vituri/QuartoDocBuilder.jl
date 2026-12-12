@@ -52,6 +52,8 @@ website:
       contents:
         - text: "Feature showcase"
           href: "showcase.qmd"
+        - text: "Illustrate a workflow"
+          href: "recipes.qmd"
         - text: "Imported manual"
           href: "manual/selectors.qmd"
     - title: "Get started"

@@ -1,12 +1,12 @@
 ---
-title: "How-to Guides"
+title: "How-to guides"
 listing:
-  - id: how-to-listing
-    contents: "how-to/*.qmd"
-    type: default
+  contents: "how-to/*.qmd"
+  type: table
+  fields: [title, description]
+  sort: order
+  filter-ui: [title, description]
+  sort-ui: false
 ---
 
-Task-oriented guides for common documentation tasks.
-
-::: {#how-to-listing}
-:::
+Find a task by title or description. Try `theme`, `links` or `GitHub`.

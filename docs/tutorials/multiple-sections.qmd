@@ -141,12 +141,11 @@ SectionConfig(
 )
 ```
 
-## Example: This Documentation
+## Navigation on this site
 
-This very documentation uses multiple sections:
-
-- **Tutorials** - Getting started guides
-- **Explanation** - How QuartoDocBuilder works
-- **How-to Guides** - Task-oriented guides
-
-Check out the [make.jl](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl) for the complete configuration.
+**Get started** opens the first lesson. **Showcase** uses an ordered manual
+with both Quarto and Markdown pages. **Guides** links to a
+[searchable overview](../how-to.qmd) and the
+[architecture notes](../explanation.qmd). See
+[the build script](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl)
+to customize the navbar independently of the sidebars.

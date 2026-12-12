@@ -1,0 +1,152 @@
+---
+title: "Illustrate a workflow"
+description: "Draw a build diagram and let readers choose Julia or TOML once for every example."
+engine: markdown
+code-tools:
+  source: true
+  toggle: false
+---
+
+## Diagram the build
+
+Which steps run in Julia? Follow the paths in @fig-build. The builder
+combines information from your package and your guide. Quarto then renders
+the project, including its interactive figures and search index.
+
+```{mermaid}
+%%| label: fig-build
+%%| fig-cap: "How a Julia package becomes a searchable website."
+flowchart TD
+    A["Julia docstrings"] --> B["QuartoDocBuilder"]
+    C["Guide pages"] --> B
+    B --> D["Quarto project"]
+    B --> E["objects.inv"]
+    D --> F["Quarto render"]
+    E --> G["Published site"]
+    F --> G
+    class B,F program
+    class G output
+```
+
+Open **Code** above to copy the [Mermaid diagram](https://quarto.org/docs/authoring/diagrams.html).
+Quarto numbers it and links to it from the text. Change a node and rebuild
+to update the figure.
+
+## Choose a configuration format
+
+Select **TOML** here and scroll to the next example. Both sets of tabs
+remember the same choice.
+
+### Declare the guide
+
+Put a page at `docs/guide.qmd`. Choose a format for the settings.
+
+::: {.panel-tabset group="settings"}
+
+#### Julia
+
+In `docs/make.jl`, start with a named tuple of options.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+options = (
+    pages=["guide.qmd"],
+    get_started="guide.qmd",
+)
+```
+
+#### TOML
+
+Create `docs/_quartodoc.toml` with the project settings.
+
+```toml
+[project]
+pages = ["guide.qmd"]
+get_started = "guide.qmd"
+```
+
+:::
+
+### Check the public API
+
+Add a check for undocumented exports and build the project.
+
+::: {.panel-tabset group="settings"}
+
+#### Julia
+
+Continue in `docs/make.jl`.
+
+```julia
+quarto_build_site(MyPackage;
+    options...,
+    checkdocs=:exports,
+    strict=true,
+    root=dirname(@__DIR__),
+    render=true,
+)
+```
+
+#### TOML
+
+Append these settings to the same `[project]` table.
+
+```toml
+checkdocs = "exports"
+strict = true
+```
+
+Load the file in `docs/make.jl`.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+settings = load_config(joinpath(@__DIR__, "_quartodoc.toml"))
+config = merge_config(settings, QuartoConfig(module_name=MyPackage))
+quarto_build_site(config; root=dirname(@__DIR__), render=true)
+```
+
+:::
+
+### Synchronize your own examples
+
+Give every related [tabset](https://quarto.org/docs/output-formats/html-basics.html#tabset-groups)
+the same `group` and matching tab titles. Repeat this block wherever the reader
+can choose between Julia and TOML.
+
+```markdown
+::: {.panel-tabset group="settings"}
+
+#### Julia
+
+Write the Julia example here.
+
+#### TOML
+
+Write the equivalent configuration here.
+
+:::
+```
+
+## Make a guide directory searchable
+
+Try the filter on [How-to guides](how-to.qmd). Search for `theme` or `links`.
+The list comes from page titles and descriptions and updates on every render.
+The filter only searches that collection. The navbar search covers the site.
+
+To build the same [Quarto listing](https://quarto.org/docs/websites/website-listings.html)
+in your project, put this front matter in `docs/how-to.qmd`.
+
+```yaml
+---
+title: "How-to guides"
+listing:
+  contents: "how-to/*.qmd"
+  type: table
+  fields: [title, description]
+  sort: order
+  filter-ui: [title, description]
+  sort-ui: false
+---
+```
