@@ -1,5 +1,5 @@
 function _yaml_escape(value::AbstractString)
-    replace(String(value), "\\" => "\\\\", "\"" => "\\\"")
+    replace(replace(String(value), "\\" => "\\\\"), "\"" => "\\\"")
 end
 
 function _ensure_docs_dir()

@@ -130,7 +130,7 @@ The article title, or the filename (without extension) as fallback.
 function get_article_title(filepath::String)
     if !isfile(filepath)
         # Return filename without extension as fallback
-        return titlecase(replace(basename(filepath), ".qmd" => "", "-" => " ", "_" => " "))
+        return titlecase(replace(splitext(basename(filepath))[1], r"[-_]" => " "))
     end
 
     content = read(filepath, String)
@@ -162,7 +162,7 @@ function get_article_title(filepath::String)
     end
 
     # Fallback to filename
-    titlecase(replace(basename(filepath), ".qmd" => "", "-" => " ", "_" => " "))
+    titlecase(replace(splitext(basename(filepath))[1], r"[-_]" => " "))
 end
 
 """
@@ -242,7 +242,7 @@ function create_article_template(filepath::String; title::String="", order::Int=
 
     # Generate title from filename if not provided
     if isempty(title)
-        title = titlecase(replace(basename(filepath), ".qmd" => "", "-" => " ", "_" => " "))
+        title = titlecase(replace(splitext(basename(filepath))[1], r"[-_]" => " "))
     end
 
     content = """---
