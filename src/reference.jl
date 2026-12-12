@@ -56,15 +56,20 @@ end
 function _reference_list(catalog)
     io = IOBuffer()
     println(io, """---
-title: "Reference"
+title: "API reference"
 engine: markdown
+sidebar: false
+toc-title: "Jump to a group"
 toc-depth: 2
 repo-actions: false
 ---
 
 ```{=html}
 <div class="qdb-filter" hidden>
-  <input type="search" class="form-control" placeholder="Filter by name or description" aria-label="Filter reference">
+  <input type="search" class="form-control" placeholder="Filter by name, group or description" aria-label="Filter reference">
+  <select class="form-select" aria-label="Jump to a group" hidden>
+    <option value="">Jump to a group</option>
+  </select>
   <output aria-live="polite"></output>
 </div>
 ```

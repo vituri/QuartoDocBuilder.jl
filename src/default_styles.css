@@ -181,7 +181,8 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
 
 /* API filter, signatures, methods and descriptions */
 .qdb-filter:not([hidden]) { margin-bottom: 1.75rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--qdb-line); padding-block: .6rem; }
-.qdb-filter input, .qdb-filter input:focus { border: 1px solid var(--qdb-line); border-radius: .5rem; background: var(--qdb-tint); color: var(--qdb-ink); padding: .7rem 1rem; }
+.qdb-filter :is(input,select), .qdb-filter :is(input,select):focus { border: 1px solid var(--qdb-line); border-radius: .5rem; background-color: var(--qdb-tint); color: var(--qdb-ink); padding: .7rem 1rem; }
+.qdb-filter .form-select { width: auto; max-width: 100%; }
 .qdb-filter input::placeholder, .qdb-filter output { color: var(--qdb-muted); }
 .qdb-filter output { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .93rem; }
 .qdb-group > h2 { margin-top: 1.6rem; border-bottom: none; }
@@ -213,7 +214,9 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
   .qdb-group .table thead { position: absolute; clip-path: inset(50%); }
   .qdb-group .table td:first-child { width: 100%; border: 0; padding-bottom: .1rem; }
   .qdb-group .table td:last-child { padding-top: .18rem; }
-  .qdb-filter { flex-wrap: wrap; }
+  .qdb-filter { flex-wrap: wrap; gap: .65rem; }
+  .qdb-filter .form-select { min-width: 0; flex: 1; padding-right: 2.4rem; }
+  .qdb-filter input { font-size: .94rem; }
   .navbar .navbar-brand { font-size: .95rem; }
 }
 @media (max-width: 575px) {

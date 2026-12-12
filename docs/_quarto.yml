@@ -93,7 +93,7 @@ website:
       style: "docked"
       collapse-level: 1
       contents:
-        - text: "Reference"
+        - text: "API index"
           href: "reference.qmd"
         - section: "Configuration"
           contents:

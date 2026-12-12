@@ -65,7 +65,7 @@ function _navigation(config, catalog)
             "style"=>"docked", "contents"=>[overview; entries]))
     end
     push!(left, _Options("text"=>"Reference", "href"=>"reference.qmd"))
-    contents = Any[_Options("text"=>"Reference", "href"=>"reference.qmd")]
+    contents = Any[_Options("text"=>"API index", "href"=>"reference.qmd")]
     if catalog !== nothing
         for (group, members) in catalog.groups
             links = [_Options("text"=>catalog.pages[b], "href"=>_reference_href(catalog.pages[b])) for b in members]
