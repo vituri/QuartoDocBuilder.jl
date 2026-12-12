@@ -167,7 +167,8 @@ function linkify_github_refs(text::String, repo::String)
         return text
     end
 
-    result = text
+    # Inline code such as `@docs` and existing Markdown links are literal.
+    result, protected = _mask_regions(text, r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|!?\[[^\]\n]*\]\([^\n)]*\)")
 
     # Link cross-repo issues: user/repo#123 -> [user/repo#123](https://github.com/user/repo/issues/123)
     result = replace(result, r"(\w+/\w+)#(\d+)" => s"[\1#\2](https://github.com/\1/issues/\2)")
@@ -180,7 +181,7 @@ function linkify_github_refs(text::String, repo::String)
     # But not email addresses
     result = replace(result, r"(?<![a-zA-Z0-9.])@(\w+)(?!\.\w)" => s"[@\1](https://github.com/\1)")
 
-    result
+    _unmask_regions(result, protected)
 end
 
 """

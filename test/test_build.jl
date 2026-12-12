@@ -520,3 +520,10 @@ end
         end
     end
 end
+
+@testset "Changelog preserves literal GitHub references" begin
+    literal = "`@docs`, ```@ref``` and `#42` from [@author](https://example.org)"
+    @test linkify_github_refs(literal, "owner/repo") == literal
+    @test linkify_github_refs("$literal by @author in #42", "owner/repo") ==
+          "$literal by [@author](https://github.com/author) in [#42](https://github.com/owner/repo/issues/42)"
+end
