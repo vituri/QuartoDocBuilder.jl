@@ -79,6 +79,8 @@ module QuartoDocBuilder
 using Markdown
 using REPL
 using TOML
+using OrderedCollections: OrderedDict
+import YAML
 
 # ============================================================================
 # Configuration (must be loaded first as other modules depend on it)
@@ -193,6 +195,7 @@ export check_links, check_internal_links, format_linkcheck_report
 # ============================================================================
 # Site Building (depends on all above)
 # ============================================================================
+include("website.jl")
 include("build.jl")
 
 export quarto_yaml_from_config

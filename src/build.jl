@@ -6,36 +6,6 @@ function _ensure_docs_dir()
     mkpath("docs")
 end
 
-function _append_navbar_item!(lines::Vector{String}, item::NavbarItem, indent::Int)
-    if isempty(item.text) && isempty(item.icon) && isempty(item.href) && isempty(item.menu)
-        return
-    end
-
-    prefix = " " ^ indent
-    if !isempty(item.text)
-        push!(lines, prefix * "- text: \"" * _yaml_escape(item.text) * "\"")
-    elseif !isempty(item.icon)
-        push!(lines, prefix * "- icon: " * item.icon)
-    else
-        push!(lines, prefix * "- href: " * item.href)
-    end
-
-    if !isempty(item.icon) && !isempty(item.text)
-        push!(lines, prefix * "  icon: " * item.icon)
-    end
-
-    if !isempty(item.href) && (!isempty(item.text) || !isempty(item.icon))
-        push!(lines, prefix * "  href: " * item.href)
-    end
-
-    if !isempty(item.menu)
-        push!(lines, prefix * "  menu:")
-        for child in item.menu
-            _append_navbar_item!(lines, child, indent + 4)
-        end
-    end
-end
-
 """
     quarto_index(; title::String="")
 
@@ -110,7 +80,7 @@ function quarto_build_refpage(module_name; output = "docs/reference.qmd", recurs
   end
 
   s = """---
-engine: julia
+engine: markdown
 ---
 
 # Reference
@@ -119,325 +89,6 @@ $(string(short_docs...))
 """
 
   write(output, s)
-end
-
-# ============================================================================
-# New config-based functions (added for pkgdown-like features)
-# ============================================================================
-
-"""
-    quarto_yaml_from_config(config::QuartoConfig; force::Bool=false)
-
-Generate the `_quarto.yml` file from a `QuartoConfig` struct.
-
-Supports:
-- Light/dark mode toggle
-- Dropdown menus for articles
-- Custom navbar items
-- Custom footer
-- Theme pairing (light/dark themes)
-
-# Arguments
-- `config::QuartoConfig`: Configuration struct
-- `force::Bool`: Overwrite existing file if true (default: false)
-"""
-function quarto_yaml_from_config(config::QuartoConfig; force::Bool=false)
-    _ensure_docs_dir()
-
-    if isfile("docs/_quarto.yml") && !force
-        @warn "docs/_quarto.yml already exists! Use force=true to overwrite."
-        return nothing
-    end
-
-    module_str = config.module_name !== nothing ? string(nameof(config.module_name)) : "Documentation"
-    repo = config.repo
-
-    yaml = String[]
-
-    # Project section
-    push!(yaml, """
-project:
-  type: website
-  output-dir: $(config.output_dir)
-  resources:
-    - objects.inv
-""")
-
-    # Execute section
-    push!(yaml, """
-execute:
-  freeze: $(config.freeze)
-  cache: $(config.cache)
-  warning: $(config.warning)
-""")
-
-    # Website section
-    website_yaml = """
-website:
-  page-navigation: true
-  bread-crumbs: true
-
-  search:
-    show-item-context: true
-    type: overlay
-"""
-
-    # Add repo URL and edit links if repo is configured
-    if !isempty(repo)
-        website_yaml *= """
-  repo-url: https://github.com/$repo
-  repo-actions: [edit, issue]
-  repo-branch: main
-"""
-    end
-
-    push!(yaml, website_yaml)
-
-    # Build navbar
-    navbar_yaml = _build_navbar_yaml(config, module_str)
-    push!(yaml, navbar_yaml)
-
-    # Build sidebars
-    sidebar_yaml = _build_sidebar_yaml(config)
-    push!(yaml, sidebar_yaml)
-
-    # Comments (Giscus)
-    giscus_repo = !isempty(config.giscus_repo) ? config.giscus_repo : repo
-    if config.comments && !isempty(giscus_repo)
-        push!(yaml, """
-  comments:
-    giscus:
-      repo: $giscus_repo
-      reactions-enabled: true
-      loading: lazy
-      mapping: pathname
-""")
-    end
-
-    # Footer
-    footer_yaml = _build_footer_yaml(config)
-    push!(yaml, footer_yaml)
-
-    # Engine
-    push!(yaml, """
-engine: julia
-""")
-
-    # Format with theme support
-    format_yaml = _build_format_yaml(config)
-    push!(yaml, format_yaml)
-
-    final_yaml = join(yaml, "\n")
-    write("docs/_quarto.yml", final_yaml)
-    @info "Created docs/_quarto.yml"
-end
-
-"""
-Internal: Build navbar YAML section.
-
-Supports multiple dropdown sections.
-"""
-function _build_navbar_yaml(config::QuartoConfig, module_str::String)
-    repo = config.repo
-    left_items = NavbarItem[
-        NavbarItem(text = "$module_str.jl", href = "index.qmd")
-    ]
-
-    if !isempty(config.get_started)
-        push!(left_items, NavbarItem(text = "Get Started", href = config.get_started))
-    end
-
-    push!(left_items, NavbarItem(text = "Reference", href = "reference.qmd"))
-
-    sorted_sections = sort(config.sections, by = s -> s.order)
-
-    for section in sorted_sections
-        section_dir = "docs/" * section.dir
-        index_file = !isempty(section.index_file) ? section.index_file : "$(section.dir).qmd"
-
-        if isdir(section_dir)
-            section_files = sort(discover_articles(section_dir); by=f -> get_article_order("docs/" * f))
-
-            if !isempty(section_files) && section.dropdown && length(section_files) <= section.dropdown_limit
-                menu_items = NavbarItem[
-                    NavbarItem(text = get_article_title("docs/" * f), href = f)
-                    for f in section_files
-                ]
-                push!(left_items, NavbarItem(text = section.title, menu = menu_items))
-            elseif !isempty(section_files) || isfile("docs/$index_file")
-                push!(left_items, NavbarItem(text = section.title, href = index_file))
-            end
-        elseif isfile("docs/$index_file")
-            push!(left_items, NavbarItem(text = section.title, href = index_file))
-        end
-    end
-
-    if config.news && isfile(config.news_file)
-        push!(left_items, NavbarItem(text = "News", href = "news.qmd"))
-    end
-
-    append!(left_items, config.navbar_left)
-
-    lines = [
-        "  navbar:",
-        "    background: primary",
-        "",
-        "    left:",
-    ]
-
-    for item in left_items
-        _append_navbar_item!(lines, item, 6)
-    end
-
-    right_items = copy(config.navbar_right)
-    # Note: the version selector is NOT added as a navbar item here. Quarto
-    # HTML-escapes the `text:` field, so raw markup would render as literal
-    # text. Instead version-selector.js builds the dropdown and injects it into
-    # the navbar DOM at runtime (see _version_selector_js).
-    if !isempty(right_items)
-        push!(lines, "")
-        push!(lines, "    right:")
-
-        for item in right_items
-            _append_navbar_item!(lines, item, 6)
-        end
-    end
-
-    if !isempty(repo)
-        append!(lines, [
-            "",
-            "    tools:",
-            "      - icon: github",
-            "        href: https://github.com/$repo",
-            "        text: \"Source\"",
-        ])
-    end
-
-    join(lines, "\n")
-end
-
-"""
-Internal: Build sidebar YAML section.
-
-Supports multiple sections with their own sidebars.
-"""
-function _build_sidebar_yaml(config::QuartoConfig)
-    yaml = """
-  sidebar:
-    - title: "Reference"
-      style: "docked"
-      background: light
-      contents:
-        - reference.qmd
-        - auto: "reference/*"
-"""
-
-    # Build sidebars for each section
-    for section in config.sections
-        if !section.sidebar
-            continue
-        end
-
-        section_dir = section.dir
-        index_file = !isempty(section.index_file) ? section.index_file : "$(section.dir).qmd"
-
-        if isdir("docs/" * section_dir)
-            yaml *= """
-    - title: "$(section.title)"
-      style: "docked"
-      background: light
-      contents:
-        - $index_file
-        - auto: "$section_dir/*"
-"""
-        end
-    end
-
-    yaml
-end
-
-"""
-Internal: Build footer YAML section.
-"""
-function _build_footer_yaml(config::QuartoConfig)
-    footer = config.footer
-
-    if isempty(footer.left) && isempty(footer.center) && isempty(footer.right)
-        # Default footer
-        return """
-  page-footer: "Website generated with [Quarto](https://quarto.org/) and [QuartoDocBuilder.jl](https://github.com/vituri/QuartoDocBuilder.jl)"
-"""
-    end
-
-    yaml = "  page-footer:\n"
-    !isempty(footer.left) && (yaml *= "    left: \"" * _yaml_escape(footer.left) * "\"\n")
-    !isempty(footer.center) && (yaml *= "    center: \"" * _yaml_escape(footer.center) * "\"\n")
-    !isempty(footer.right) && (yaml *= "    right: \"" * _yaml_escape(footer.right) * "\"\n")
-
-    yaml
-end
-
-"""
-Internal: Build format YAML section with theme support.
-"""
-function _build_format_yaml(config::QuartoConfig)
-    theme = config.theme
-
-    # Build CSS list
-    css_files = ["styles.css"]
-    if config.version.enabled
-        push!(css_files, "version-selector.css")
-    end
-    css_yaml = "[" * join(["\"$f\"" for f in css_files], ", ") * "]"
-
-    yaml = """
-format:
-  html:
-    css: $css_yaml
-    code-copy: true
-    code-overflow: wrap
-    preview-links: true
-    toc: true
-    toc-depth: 3
-    toc-expand: true
-"""
-    # Add version selector JS if enabled
-    if config.version.enabled
-        yaml *= """    include-after-body:
-      - text: |
-          <script src="version-selector.js"></script>
-"""
-    end
-    # Use default theme if none specified
-    bootswatch = isempty(theme.bootswatch) ? "flatly" : theme.bootswatch
-    has_custom_scss = _has_custom_theme_scss(theme)
-
-    function format_theme_value(theme_name::String)
-        if has_custom_scss
-            return "[$theme_name, custom.scss]"
-        end
-        return theme_name
-    end
-
-    # Theme with light/dark support
-    if theme.dark_mode
-        dark_theme = get_dark_theme(bootswatch)
-        yaml *= """    theme:
-      light: $(format_theme_value(bootswatch))
-      dark: $(format_theme_value(dark_theme))
-"""
-    else
-        yaml *= """    theme: $(format_theme_value(bootswatch))
-"""
-    end
-
-    # Syntax highlighting
-    if !isempty(theme.code_highlight)
-        yaml *= """    highlight-style: $(theme.code_highlight)
-"""
-    end
-
-    yaml
 end
 
 """
@@ -619,7 +270,7 @@ function _build_site(config::QuartoConfig, render::Bool)
     _ensure_docs_dir()
 
     # Create .gitignore
-    quarto_git_ignore(config.output_dir)
+    quarto_git_ignore(_output_dir(config))
 
     # Create reference directory and pages
     if !isdir("docs/reference")
@@ -647,8 +298,9 @@ function _build_site(config::QuartoConfig, render::Bool)
         # Create index file if it doesn't exist
         if !isfile(index_path)
             desc = !isempty(section.desc) ? section.desc : "Explore the $(section.title) section."
+            mkpath(dirname(index_path))
             write(index_path, """---
-title: "$(section.title)"
+title: "$(_yaml_escape(section.title))"
 listing:
   - id: $(section.dir)-listing
     contents: "$(section.dir)/*.qmd"
@@ -664,17 +316,15 @@ $desc
         end
     end
 
-    # Discover section indexes on the very first build, too.
-    quarto_yaml_from_config(config; force=true)
-
     # Generate news page
     if config.news && isfile(config.news_file)
         quarto_news_page(config)
     end
 
+    quarto_yaml_from_config(config; force=true)
+
     # Copy README as index with module name as title
-    module_str = string(nameof(module_name))
-    quarto_index(title = module_str * ".jl")
+    quarto_index(title=_sitename(config))
 
     # Generate individual function documentation pages, using collision-safe
     # page names so submodule bindings sharing a `.var` get distinct files.
@@ -743,7 +393,7 @@ $desc
         cd("docs") do
             run(`$cli render`)
         end
-        return abspath("docs", config.output_dir)
+        return abspath("docs", _output_dir(config))
     end
     return abspath("docs")
 end

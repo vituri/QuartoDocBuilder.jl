@@ -285,3 +285,38 @@ end
     end
 
 end
+
+@testset "Native Quarto options round-trip" begin
+    with_temp_project() do _
+        write("settings.toml", """
+        [project]
+        sitename = 'API: "α"'
+        description = "Tools for Julia"
+        site_url = "https://example.com/pkg/"
+        repo = "author/Pkg.jl"
+        [quarto.website.search]
+        limit = 42
+        [quarto.format.html]
+        code-fold = true
+        [quarto.project]
+        output-dir = "public"
+        """)
+        config = merge_config(load_config("settings.toml"), QuartoConfig(
+            module_name=AutolinkSample, version=VersionConfig(dev_branch="trunk"),
+            quarto=Dict("website"=>Dict("search"=>Dict("copy-button"=>false)))))
+        quarto_build_site(config)
+        doc = QuartoDocBuilder.YAML.load_file("docs/_quarto.yml")
+        website = doc["website"]
+        @test website["title"] == "API: \"α\""
+        @test website["search"]["limit"] == 42
+        @test website["search"]["copy-button"] === false
+        @test website["search"]["keyboard-shortcut"] == ["/"]
+        @test website["open-graph"] === true
+        @test website["repo-branch"] == "trunk"
+        @test website["repo-subdir"] == "docs"
+        @test doc["format"]["html"]["code-fold"] === true
+        @test doc["project"]["output-dir"] == "public"
+        @test "public/" in readlines("docs/.gitignore")
+        @test doc["project"]["resources"] == ["objects.inv"]
+    end
+end

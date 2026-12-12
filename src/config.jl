@@ -176,6 +176,10 @@ Main configuration struct for QuartoDocBuilder.
 - `output_dir::String`: Output directory for rendered site (default: "site")
 - `repo::String`: GitHub repository in "user/repo" format
 
+- `sitename`, `description`, `logo`, `site_url`: Website title, summary, navbar image and public URL
+- `quarto`: Native Quarto options, as nested dictionaries with string keys.
+  Mappings merge recursively. Lists and scalar options replace their defaults.
+
 ## Execution
 - `freeze::String`: Quarto freeze option (default: "auto")
 - `cache::String`: Quarto cache option (default: "true")
@@ -239,6 +243,12 @@ Base.@kwdef struct QuartoConfig
     module_name::Union{Module, Nothing} = nothing
     output_dir::String = "site"
     repo::String = ""
+
+    sitename::String = ""
+    description::String = ""
+    logo::String = ""
+    site_url::String = ""
+    quarto::Dict{String,Any} = Dict{String,Any}()
 
     # Execution
     freeze::String = "auto"
@@ -632,6 +642,11 @@ function _toml_to_config(data::Dict)
         module_name = nothing,  # Will be set when calling quarto_build_site
         output_dir = get(project, "output_dir", "site"),
         repo = repo,
+        sitename = get(project, "sitename", ""),
+        description = get(project, "description", ""),
+        logo = get(project, "logo", ""),
+        site_url = get(project, "site_url", ""),
+        quarto = get(data, "quarto", Dict()),
         freeze = string(get(execution, "freeze", "auto")),
         cache = string(get(execution, "cache", "true")),
         warning = string(get(execution, "warning", "false")),
@@ -697,6 +712,11 @@ function merge_config(base::QuartoConfig, overrides::QuartoConfig)
         module_name = overrides.module_name !== nothing ? overrides.module_name : base.module_name,
         output_dir = !isempty(overrides.output_dir) && overrides.output_dir != "site" ? overrides.output_dir : base.output_dir,
         repo = !isempty(overrides.repo) ? overrides.repo : base.repo,
+        sitename = !isempty(overrides.sitename) ? overrides.sitename : base.sitename,
+        description = !isempty(overrides.description) ? overrides.description : base.description,
+        logo = !isempty(overrides.logo) ? overrides.logo : base.logo,
+        site_url = !isempty(overrides.site_url) ? overrides.site_url : base.site_url,
+        quarto = _merge_options(base.quarto, overrides.quarto),
         freeze = overrides.freeze != "auto" ? overrides.freeze : base.freeze,
         cache = overrides.cache != "true" ? overrides.cache : base.cache,
         warning = overrides.warning != "false" ? overrides.warning : base.warning,
