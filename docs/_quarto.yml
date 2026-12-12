@@ -23,6 +23,7 @@ website:
     limit: 12
   navbar:
     background: "light"
+    logo: "assets/mark.svg"
     left:
       - text: "Get started"
         href: "tutorials/getting-started.qmd"
@@ -44,6 +45,8 @@ website:
             href: "how-to/import-manual.qmd"
           - text: "Customize Theme"
             href: "how-to/customize-theme.qmd"
+          - text: "Build an interactive homepage"
+            href: "how-to/homepage.qmd"
           - text: "Organize Reference Page"
             href: "how-to/organize-reference.qmd"
           - text: "Configure the Build"
@@ -87,6 +90,8 @@ website:
           href: "how-to/import-manual.qmd"
         - text: "Customize Theme"
           href: "how-to/customize-theme.qmd"
+        - text: "Build an interactive homepage"
+          href: "how-to/homepage.qmd"
         - text: "Organize Reference Page"
           href: "how-to/organize-reference.qmd"
         - text: "Configure the Build"
@@ -346,6 +351,7 @@ website:
               href: "reference/quarto_setup_instructions.qmd"
             - text: "setup_documentation"
               href: "reference/setup_documentation.qmd"
+  description: "Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call."
   site-url: "https://vituri.github.io/QuartoDocBuilder.jl/dev/"
   open-graph: true
   twitter-card: true
@@ -358,6 +364,7 @@ website:
   page-footer:
     left: "Developed by [G. Vituri](https://github.com/vituri)"
     right: "Built with [QuartoDocBuilder.jl](https://github.com/vituri/QuartoDocBuilder.jl)"
+  favicon: "assets/mark.svg"
 engine: "julia"
 format:
   html:
@@ -367,6 +374,7 @@ format:
     css:
       - "styles.css"
       - "version-selector.css"
+      - "assets/site.css"
     code-copy: true
     code-overflow: "wrap"
     anchor-sections: true

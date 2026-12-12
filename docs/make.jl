@@ -1,19 +1,38 @@
 # Run with julia --project=docs docs/make.jl from the repository root.
 using QuartoDocBuilder
 
+include("examples/build_wave.jl")
+write_wave(@__DIR__)
+
 config = QuartoConfig(
     module_name = QuartoDocBuilder,
     repo = "vituri/QuartoDocBuilder.jl",
 
     site_url = "https://vituri.github.io/QuartoDocBuilder.jl/" * get(ENV, "DOC_VERSION", "dev") * "/",
+    logo = "assets/mark.svg",
+    description = "Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.",
+    home = HomeConfig(
+        headline="Build Julia docs with Quarto",
+        preview="_wave.qmd",
+        links=[
+            HomeLink("Design your homepage", "how-to/homepage.qmd", "Build this interactive example from a Julia function and its docstring."),
+            HomeLink("Reuse a Documenter manual", "how-to/import-manual.qmd", "Reuse Markdown guides, API links and executable examples."),
+            HomeLink("Publish on GitHub Pages", "how-to/deploy-github-pages.qmd", "Build your site automatically and keep past releases available."),
+        ],
+        body="_home.qmd",
+    ),
     exports_only = true,
     checkdocs = :exports,
     strict = true,
     comments = false,
     version = VersionConfig(enabled=true),
     quarto = Dict(
-        "website" => Dict("search" => Dict("limit"=>12, "collapse-after"=>3)),
-        "format" => Dict("html" => Dict("code-annotations"=>"hover", "smooth-scroll"=>true))
+        "website" => Dict("favicon"=>"assets/mark.svg", "search" => Dict("limit"=>12, "collapse-after"=>3)),
+        "format" => Dict("html" => Dict(
+            "css"=>["styles.css", "version-selector.css", "assets/site.css"],
+            "code-annotations"=>"hover",
+            "smooth-scroll"=>true,
+        ))
     ),
     get_started = "tutorials/getting-started.qmd",
     sections = [

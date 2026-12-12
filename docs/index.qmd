@@ -7,15 +7,15 @@ repo-actions: false
 
 ::::: {.qdb-home}
 
-:::: {.qdb-intro .grid}
+:::: {.qdb-intro .grid .qdb-showcase .qdb-with-paths}
 
 ::: {.qdb-lead .g-col-12 .g-col-md-8}
 
 ```{=html}
-<header class="quarto-title-block" id="title-block-header"><h1 class="title">QuartoDocBuilder.jl</h1></header>
+<header class="quarto-title-block" id="title-block-header"><h1 class="title">Build Julia docs with Quarto</h1></header>
 ```
 
-Turn Julia docstrings, a README and tutorials into a searchable Quarto website. Start with one function call and customize the result in Julia or TOML.
+Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.
 
 [Get started](tutorials/getting-started.qmd){.btn .btn-primary} [API reference](reference.qmd){.btn .btn-outline-primary}
 
@@ -23,91 +23,42 @@ Turn Julia docstrings, a README and tutorials into a searchable Quarto website. 
 
 ::: {.g-col-12 .g-col-md-4}
 
-```{=html}
-<svg class="qdb-book" aria-hidden="true" viewBox="0 0 360 276" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <path d="M20 190 157 262 340 166 204 97Z" fill="currentColor" opacity=".07"/>
-    <path d="M26 171 157 240 333 147 202 80Z" fill="#5041ba" stroke="#423397" stroke-width="6"/>
-    <path d="M26 151V170L157 239V220Z" fill="#9287ec"/>
-    <path d="M158 220V236L329 146V131Z" fill="#ccc9ff"/>
-    <path d="M25 148 157 218 332 126 202 59Z" fill="#7364dc" stroke="#5041ba" stroke-width="5"/>
-    <path d="M202 39 326 105 158 195 34 130Z" fill="#d4d2ff" stroke="#5c50bd" stroke-width="2"/>
-    <path d="M200 26 326 93 158 181 34 116Z" fill="#ebeaff" stroke="#5446b0" stroke-width="2"/>
-    <path d="M34 94 201 7 326 72 158 160Z" fill="#fafaff" stroke="#5446b0" stroke-width="2.4"/>
-    <path d="M124 72 202 31M144 82 220 42M165 92 198 75" stroke="#8681d4" stroke-width="6"/>
-    <path d="M161 132 280 70M223 84 260 64" stroke="#c3bff4" stroke-width="5"/>
-    <g transform="matrix(.93 -.49 .93 .49 86 99)">
-      <circle cy="-12" r="11" fill="#33995b"/>
-      <circle cx="-13" cy="11" r="11" fill="#d34c53"/>
-      <circle cx="13" cy="11" r="11" fill="#9260bc"/>
-    </g>
-    <path d="M238 155 265 141V196L251 191 238 210Z" fill="#f7b146" stroke="#b65a26" stroke-width="1.8"/>
-  </g>
-</svg>
-```
+{{< include "_wave.qmd" >}}
 
 :::
 
 ::::
 
-## Build your first site
+:::: {.qdb-paths}
 
-Install the [Quarto CLI](https://quarto.org/docs/get-started/). From your Julia
-package directory, create a documentation environment.
+::: {.qdb-path}
 
-```julia
-using Pkg
-Pkg.activate("docs")
-Pkg.develop(path=".")
-Pkg.add(url="https://github.com/vituri/QuartoDocBuilder.jl")
-```
+[Design your homepage](how-to/homepage.qmd)
 
-Save these two lines in `docs/make.jl`, replacing `MyPackage` with your module.
+Build this interactive example from a Julia function and its docstring.
 
-```julia
-using MyPackage, QuartoDocBuilder
-quarto_build_site(MyPackage; root=dirname(@__DIR__), render=true)
-```
+:::
 
-Run `julia --project=docs docs/make.jl` to produce `docs/site/index.html`.
-Use `quarto preview docs` to browse locally. Omit `render=true` when a separate
-CI step runs `quarto render docs`.
+::: {.qdb-path}
 
-## What readers get
+[Reuse a Documenter manual](how-to/import-manual.qmd)
 
-- An editable homepage, light and dark themes, keyboard search with `/` and a reading mode.
-- An API index with live filtering, grouped navigation and links to Julia source.
-- Tutorials and guides with breadcrumbs, copyable code, previous and next links.
-- Release notes from `NEWS.md` and optional version switching on GitHub Pages.
+Reuse Markdown guides, API links and executable examples.
 
-## Make it yours
+:::
 
-Put Quarto pages under `docs/tutorials/` or `docs/guides/` for automatic
-navigation. Use `pages` to choose an explicit reading order. For example, with
-`docs/intro.qmd` and `docs/examples.qmd` in place, try the following.
+::: {.qdb-path}
 
-```julia
-quarto_build_site(MyPackage;
-    pages=["Introduction" => "intro.qmd", "Examples" => "examples.qmd"],
-    exports_only=true,
-    checkdocs=:exports,
-    strict=true,
-    quarto=Dict("format" => Dict("html" => Dict("code-fold" => true))),
-    render=true,
-)
-```
+[Publish on GitHub Pages](how-to/deploy-github-pages.qmd)
 
-A [`QuartoConfig`](reference/QuartoConfig.qmd) accepts the same site options. You can also reuse selected
-Documenter Markdown pages, run Documenter doctests and link packages through
-`objects.inv`. Check the generated `docs/_quarto.yml` into version control if
-useful. Put lasting changes in the build configuration.
+Build your site automatically and keep past releases available.
 
-## Documentation
+:::
 
-See the [guides and API reference](https://vituri.github.io/QuartoDocBuilder.jl/)
-or browse [the build script for this site](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl).
+::::
 
+{{< include "_home.qmd" >}}
 
 :::::
 
-<!-- QuartoDocBuilder: 63c818857cab05571b65d10565c4492589e76154293c0ed693f3f4a89874944a -->
+<!-- QuartoDocBuilder: d2d012aee04866f9c0ce0ac5e68011ef1cf6b88de326c09dd733973045dd1129 -->

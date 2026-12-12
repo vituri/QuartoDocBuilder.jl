@@ -1,0 +1,90 @@
+---
+title: "Build an interactive homepage"
+description: "Pair a generated docstring with a working example and its Julia source."
+order: 2
+---
+
+The [homepage](../index.qmd) combines a function's docstring, a chart and the
+source in a Quarto tabset. The browser needs only the static files.
+
+## Choose the layout
+
+Create `docs/_preview.qmd` with a plot, code sample or tabset and add it to
+the build. Keep the leading underscore so Quarto treats it as a partial.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+quarto_build_site(MyPackage;
+    description="Explore how a Fourier series approximates a signal.",
+    home=HomeConfig(
+        headline="Signals in Julia",
+        preview="_preview.qmd",
+        links=[HomeLink("API reference", "reference.qmd", "Find a function.")],
+    ),
+    render=true,
+)
+```
+
+The preview appears beside the introduction on a wide screen and below it
+on a phone. Set `body="_home.qmd"` to supply a custom page below the links.
+Omit it to keep the README. Paths inside partials are relative to `docs/`.
+
+::: {.callout-tip}
+## Keep the generated index
+
+Edit the partials to keep automatic updates. If you edit `docs/index.qmd`
+directly, the builder preserves your changes. To resume generation, rename
+the edited file to `_previous.qmd` and rebuild.
+:::
+
+## Generate the preview
+
+Save this function in `docs/square_wave.jl`.
+
+```julia
+"""
+    square_wave(x, n)
+
+Approximate a square wave with `n` odd harmonics.
+"""
+function square_wave(x, n)
+    terms = (sin(k * x) / k for k in 1:2:2n-1)
+    return (4 / π) * sum(terms)
+end
+```
+
+The [`quarto_doc`](../reference/quarto_doc.qmd) function turns the docstring
+into Quarto Markdown. Use it in `docs/make.jl` before calling
+[`quarto_build_site`](../reference/quarto_build_site.qmd).
+
+~~~~julia
+include("square_wave.jl")
+doc = only(quarto_doc(square_wave))
+source = read(joinpath(@__DIR__, "square_wave.jl"), String)
+write(joinpath(@__DIR__, "_preview.qmd"), """
+::: {.panel-tabset}
+
+## Preview
+
+$doc
+
+## Julia source
+
+````julia
+$source
+````
+
+:::
+""")
+~~~~
+
+## Add a live plot
+
+For each of twelve values of `n` we compute 449 samples with Julia. Each set
+becomes an SVG path. Moving the slider selects a path, so trying the example
+requires no Julia session in the browser. Compare one harmonic with twelve.
+The jumps become steeper, but the peaks still overshoot the target.
+
+[View the full chart generator](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/examples/build_wave.jl)
+or [try the example](../index.qmd#harmonics).

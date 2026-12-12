@@ -1,0 +1,79 @@
+## Build your first site
+
+Install the [Quarto CLI](https://quarto.org/docs/get-started/), then open Julia in
+your package directory. Create a separate environment for the documentation.
+
+```julia
+using Pkg
+Pkg.activate("docs")
+Pkg.develop(path=".")
+Pkg.add(url="https://github.com/vituri/QuartoDocBuilder.jl")
+```
+
+Save a build script as `docs/make.jl`. Replace `MyPackage` with your module.
+
+::: {.panel-tabset}
+
+### Minimal
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+quarto_build_site(MyPackage; root=dirname(@__DIR__), render=true)
+```
+
+### With a guide
+
+Create `docs/guide.qmd`, then add it to your navigation.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+quarto_build_site(MyPackage;
+    root=dirname(@__DIR__),
+    pages=["Guide" => "guide.qmd"],
+    get_started="guide.qmd",
+    exports_only=true,
+    render=true,
+)
+```
+
+### From TOML
+
+Save your settings in `docs/_quartodoc.toml`.
+
+```toml
+[project]
+exports_only = true
+
+[home]
+headline = "Explore signals in Julia"
+```
+
+Load the file in `docs/make.jl`.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+settings = load_config(joinpath(@__DIR__, "_quartodoc.toml"))
+config = merge_config(settings, QuartoConfig(module_name=MyPackage))
+quarto_build_site(config; root=dirname(@__DIR__), render=true)
+```
+
+:::
+
+Run the script from the package root. Quarto writes the site to `docs/site/`.
+
+```bash
+julia --project=docs docs/make.jl
+quarto preview docs
+```
+
+## Explore this site
+
+The [API index](reference.qmd) comes from the package's exported names and
+docstrings. Try filtering for `home` and follow the source link on
+[HomeConfig](reference/HomeConfig.qmd) to find its definition.
+
+[Read the build script](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl)
+to see how the navigation, theme and reference groups fit together.
