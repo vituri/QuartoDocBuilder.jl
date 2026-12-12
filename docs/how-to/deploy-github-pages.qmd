@@ -1,128 +1,122 @@
 ---
 title: "Deploy to GitHub Pages"
-description: "Set up automatic deployment with GitHub Actions"
+description: "Choose a workflow, preview the version picker and publish documentation for each release."
 order: 1
 ---
 
-This guide shows how to automatically deploy your documentation to GitHub Pages.
+Start with a working [local build](../tutorials/getting-started.qmd). The
+generated workflows run `julia --project=docs docs/make.jl` and then invoke
+Quarto separately. Leave `render=false` in your CI build script to avoid
+rendering twice.
 
-## Generate GitHub Actions Workflow
+## Choose a workflow
 
-QuartoDocBuilder can generate a GitHub Actions workflow for you:
+Run one of these generators from the repository root. Each writes
+`.github/workflows/docs.yml`. If you already have a workflow there, save
+it first and review the changes before committing.
+
+::: {.panel-tabset}
+
+### One site
 
 ```julia
 using QuartoDocBuilder
 quarto_github_action()
 ```
 
-This creates `.github/workflows/docs.yml`.
+Use **GitHub Actions** as the Pages source in your repository settings.
+The workflow builds pull requests and deploys the site from `main` or `master`
+using the Pages deployment action. See
+[the generator options](../reference/quarto_github_action.qmd) for Julia
+and Quarto versions and the output directory.
 
-You can override the defaults:
+### Versioned sites
 
 ```julia
-quarto_github_action(
-    quarto_version = "pre-release",       # Quarto version (pre-release has Julia support)
-    julia_version = "1",                  # Julia version
-    output_dir = "site",                  # Quarto output directory
-    trigger_branches = ["main", "master"] # branches that trigger the build
+using QuartoDocBuilder
+quarto_github_action_versioned(dev_branch="main", keep_versions=5)
+```
+
+The [versioned generator](../reference/quarto_github_action_versioned.qmd)
+maintains a `gh-pages` branch. Each release tag such as `v1.2.0` gets its own
+directory. The workflow also copies that release into `stable/` and publishes
+the development branch under `dev/`. The root redirects to `stable/` once a
+release is available. The [workflow for this site](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/.github/workflows/docs.yml)
+uses this layout.
+
+### One branch
+
+```julia
+using QuartoDocBuilder
+quarto_github_action_simple(branch="gh-pages")
+```
+
+The [simple generator](../reference/quarto_github_action_simple.qmd)
+writes a single copy of the site to the chosen branch. Use a dedicated
+publication branch for generated files.
+
+:::
+
+::: {.callout-important}
+## Publishing from a branch
+
+For the branch workflows, choose **Deploy from a branch** and the root of
+the publication branch in Pages settings. Check your repository's deployment
+setup. Pushes made with the default `GITHUB_TOKEN` do not trigger a branch
+Pages build. Use a separate Pages deployment step or an appropriate publishing
+credential. See [GitHub's publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+:::
+
+## Enable the version picker
+
+With a versioned workflow, set the same development branch in `docs/make.jl`.
+This also sets the branch used by the edit links.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+quarto_build_site(MyPackage;
+    root=dirname(@__DIR__),
+    repo="owner/MyPackage.jl",
+    version=VersionConfig(enabled=true, dev_branch="main"),
 )
 ```
 
-## Workflow Contents
+Each copy reads `versions.json` from the shared parent directory. Choosing
+a release opens the same page if available, or that release's homepage.
+The picker stays hidden when you preview a single site without a manifest.
 
-The generated workflow:
+## Preview version switching locally
 
-1. Triggers on pushes (and PRs) to the configured branches
-2. Installs Julia and Quarto, caching Julia packages
-3. Runs `julia --project=docs docs/make.jl` to build the Quarto project
-4. Runs `quarto render`
-5. Uploads `docs/site` and deploys it to GitHub Pages (on `main`/`master`)
+After rendering `docs/site/`, run this Julia snippet in the package root.
+It places two copies of your current build under a new temporary directory
+so you can try the picker without publishing a release.
 
-```yaml
-name: Build and Deploy Documentation
-
-on:
-  push:
-    branches: ["main", "master"]
-  pull_request:
-    branches: ["main", "master"]
-  workflow_dispatch:
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: '1'
-      - name: Install Julia dependencies
-        run: |
-          julia --project=docs -e '
-            using Pkg
-            Pkg.develop(PackageSpec(path=pwd()))
-            Pkg.instantiate()
-          '
-      - name: Build documentation (Julia)
-        run: julia --project=docs docs/make.jl
-      - uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          version: pre-release
-      - name: Render Quarto site
-        run: cd docs && quarto render
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/site
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment
+```julia
+preview = mktempdir(cleanup=false)
+for version in ["dev", "stable"]
+    cp("docs/site", joinpath(preview, version))
+end
+write(joinpath(preview, "versions.json"), """
+{
+  "versions": [
+    {"version": "dev", "url": "/dev/"},
+    {"version": "stable", "url": "/stable/"}
+  ]
+}
+""")
+run(`python3 -m http.server 8000 --bind 127.0.0.1 --directory $preview`)
 ```
 
-## Enable GitHub Pages
+Open `http://127.0.0.1:8000/dev/`, visit an API page and switch to **stable**.
+The path after the version should stay the same. Stop the local Python server
+with Ctrl+C and remove the temporary copies when finished.
 
-1. Go to your repository **Settings**
-2. Click **Pages** in the sidebar
-3. Under "Build and deployment", select **GitHub Actions**
-4. Push to `main` to trigger the first build
+## Check the published site
 
-## Custom Domain
-
-To use a custom domain:
-
-1. Add a `CNAME` file to `docs/` with your domain
-2. Configure DNS records for your domain
-3. Enable HTTPS in GitHub Pages settings
-
-## Troubleshooting
-
-### Build Fails
-
-Check the Actions log for errors. Common issues:
-
-- Missing dependencies in `docs/Project.toml`
-- Quarto rendering errors
-- Julia compilation errors
-
-### Pages Not Updating
-
-- Ensure the workflow completed successfully
-- Check that `docs/site/` is being uploaded
-- Wait a few minutes for GitHub to deploy
-
-### 404 Errors
-
-- Verify `output_dir = "site"` in your config
-- Check that `_quarto.yml` is generated correctly
+- If a build fails, inspect the Julia and Quarto steps separately. Confirm
+  the package and its dependencies are available in `docs/Project.toml`.
+- If pages are missing, check that the workflow's `output_dir` matches the
+  generated `project.output-dir` in `docs/_quarto.yml`.
+- If a version is missing, inspect `versions.json` at the root and verify
+  that the corresponding directory contains an `index.html`.

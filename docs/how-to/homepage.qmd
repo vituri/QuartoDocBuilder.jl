@@ -12,6 +12,10 @@ source in a Quarto tabset. The browser needs only the static files.
 Create `docs/_preview.qmd` with a plot, code sample or tabset and add it to
 the build. Keep the leading underscore so Quarto treats it as a partial.
 
+::: {.panel-tabset}
+
+### Julia
+
 ```julia
 using MyPackage, QuartoDocBuilder
 
@@ -25,6 +29,27 @@ quarto_build_site(MyPackage;
     render=true,
 )
 ```
+
+### TOML
+
+In your [configuration file](configure.qmd#loading-configuration-from-toml),
+set the same options under `project` and `home`.
+
+```toml
+[project]
+description = "Explore how a Fourier series approximates a signal."
+
+[home]
+headline = "Signals in Julia"
+preview = "_preview.qmd"
+
+[[home.links]]
+title = "API reference"
+href = "reference.qmd"
+description = "Find a function."
+```
+
+:::
 
 The preview appears beside the introduction on a wide screen and below it
 on a phone. Set `body="_home.qmd"` to supply a custom page below the links.
