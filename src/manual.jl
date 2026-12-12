@@ -60,6 +60,42 @@ function _docs_block(body, config, catalog, index, source)
     join(blocks, "\n\n")
 end
 
+# Only accept an explicit module list, never arbitrary Julia assignments.
+function _autodocs_names(body, config, catalog, source)
+    m = match(r"^\s*Modules\s*=\s*\[([^\]]+)\]\s*$", body)
+    m === nothing && error("Expected Modules = [Package, Package.Submodule] in @autodocs in $source")
+    modules = filter(!isempty, strip.(split(m[1], ',')))
+    names = String[]
+    for name in modules
+        members = filter(catalog.bindings) do b
+            full = _qualified_relative_name(b, config.module_name)
+            owner = join([string(nameof(config.module_name)); split(full, '.')[1:end-1]], ".")
+            owner == name
+        end
+        isempty(members) && error("No documented bindings for $name in $source. Check include_submodules and exports_only.")
+        append!(names, [catalog.pages[b] for b in members])
+    end
+    join(names, "\n")
+end
+
+function _manual_contents(pages, dest, depth=0)
+    lines = String[]
+    indent = "    "^depth
+    for entry in pages
+        page = _page_target(entry)
+        if page isa AbstractVector
+            push!(lines, "$indent- $(first(entry))")
+            push!(lines, _manual_contents(page, dest, depth + 1))
+        else
+            file = endswith(page, ".md") ? "docs/src/$page" : "docs/$page"
+            label = entry isa Pair ? first(entry) : get_article_title(file)
+            href = replace(relpath("docs/" * _manual_href(page), dirname(dest)), '\\'=>'/')
+            push!(lines, "$indent- [$label]($href)")
+        end
+    end
+    join(lines, "\n")
+end
+
 function _convert_manual(text, source, dest, config, catalog)
     base = replace(relpath("docs/reference", dirname(dest)), '\\'=>'/')
     index = _reference_index(config.module_name, catalog.pages, base)
@@ -69,8 +105,13 @@ function _convert_manual(text, source, dest, config, catalog)
         m = match(fence, token)
         _, info, code = m.captures
         directive = strip(info)
-        if directive == "@docs"
-            return _docs_block(code, config, catalog, index, source)
+        if directive in ("@docs", "@autodocs")
+            body = directive == "@docs" ? code : _autodocs_names(code, config, catalog, source)
+            return _docs_block(body, config, catalog, index, source)
+        elseif directive == "@index" && isempty(strip(code))
+            return join(("- [`$name`]($(index.entries[name]))" for name in sort(collect(values(catalog.pages)))), "\n")
+        elseif directive == "@contents" && isempty(strip(code))
+            return _manual_contents(config.pages, dest)
         elseif directive in ("@example", "@setup")
             hidden = directive == "@setup" ? "#| include: false\n" : ""
             return "```{julia}\n$hidden$code```"

@@ -445,3 +445,19 @@ end
         @test startswith(read("docs/custom.scss", String), "/*-- scss:defaults --*/")
     end
 end
+
+@testset "Documenter automatic blocks" begin
+    with_temp_project() do _
+        mkpath("docs/src")
+        write("docs/src/start.md", "# Start\n\n```@contents\n```\n\n```@index\n```\n")
+        write("docs/src/api.md", "# API\n\n```@autodocs\nModules = [AutolinkSample]\n```\n")
+        pages = ["start.md", "Library"=>["api.md"]]
+        quarto_build_site(AutolinkSample; pages=pages, strict=true)
+        index = read("docs/manual/start.qmd", String)
+        @test occursin("[API](api.qmd)", index)
+        @test occursin("[`alpha_func`](../reference/alpha_func.qmd)", index)
+        @test occursin("Primary entry point", read("docs/manual/api.qmd", String))
+        write("docs/src/api.md", "```@autodocs\nModules = [Unknown]\n```\n")
+        @test_throws ErrorException quarto_build_site(AutolinkSample; pages=pages)
+    end
+end

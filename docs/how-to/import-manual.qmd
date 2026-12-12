@@ -30,6 +30,9 @@ Edit the original Markdown. Handwritten `.qmd` pages remain in place.
 | Input in `docs/src/*.md` | Quarto result |
 |:--|:--|
 | `@docs` fence | Inlined documentation with a link to the full API page. Use one binding per line, optionally qualified. |
+| `@autodocs` with `Modules = [MyPackage]` | Inlines all selected bindings in each listed module. Enable `include_submodules` for nested modules. |
+| Empty `@index` | Alphabetical links to all selected bindings. |
+| Empty `@contents` | Nested list of links in `pages` order. |
 | `@ref` link | Link to a binding in the API or a registered external inventory. |
 | Unnamed `@example` | Executable Julia cell with output. |
 | Unnamed `@setup` | Hidden Julia cell. All cells on a page share state. |
