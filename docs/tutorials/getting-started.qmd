@@ -114,7 +114,7 @@ Keep the reference open while trying the examples.
 
 - Press `/` to search. In [Reference](../reference.qmd), try filtering for `theme`.
 - Toggle the color scheme or use reader mode to hide the sidebars.
-- Edit `docs/index.qmd` to take ownership of the homepage. Until then it follows
-  your README. Delete the edited file to regenerate it from scratch.
+- Try the [feature showcase](../showcase.qmd) or [design your homepage](../how-to/homepage.qmd)
+  with a live example. Editing `docs/index.qmd` directly stops automatic updates.
 - Continue with [multiple sections](multiple-sections.qmd) or
   [import an existing manual](../how-to/import-manual.qmd).

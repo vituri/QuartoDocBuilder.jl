@@ -2,6 +2,7 @@
 using QuartoDocBuilder
 
 include("examples/build_wave.jl")
+include("examples/build_report.jl")
 write_wave(@__DIR__)
 
 config = QuartoConfig(
@@ -16,7 +17,7 @@ config = QuartoConfig(
         preview="_wave.qmd",
         links=[
             HomeLink("Design your homepage", "how-to/homepage.qmd", "Build this interactive example from a Julia function and its docstring."),
-            HomeLink("Reuse a Documenter manual", "how-to/import-manual.qmd", "Reuse Markdown guides, API links and executable examples."),
+            HomeLink("Explore the showcase", "showcase.qmd", "Try the API index, an imported manual and native Quarto features."),
             HomeLink("Publish on GitHub Pages", "how-to/deploy-github-pages.qmd", "Build your site automatically and keep past releases available."),
         ],
         body="_home.qmd",
@@ -26,8 +27,26 @@ config = QuartoConfig(
     strict = true,
     comments = false,
     version = VersionConfig(enabled=true),
+    pages = [
+        "Feature showcase" => "showcase.qmd",
+        "Imported manual" => "selectors.md",
+    ],
     quarto = Dict(
-        "website" => Dict("favicon"=>"assets/mark.svg", "search" => Dict("limit"=>12, "collapse-after"=>3)),
+        "website" => Dict(
+            "favicon"=>"assets/mark.svg",
+            "search"=>Dict("limit"=>12, "collapse-after"=>3),
+            "navbar"=>Dict("left"=>[
+                Dict("text"=>"Get started", "href"=>"tutorials/getting-started.qmd"),
+                Dict("text"=>"Showcase", "href"=>"showcase.qmd"),
+                Dict("text"=>"Guides", "menu"=>[
+                    Dict("text"=>"Tutorials", "href"=>"tutorials.qmd"),
+                    Dict("text"=>"How-to guides", "href"=>"how-to.qmd"),
+                    Dict("text"=>"Under the hood", "href"=>"explanation.qmd"),
+                ]),
+                Dict("text"=>"API", "href"=>"reference.qmd"),
+                Dict("text"=>"News", "href"=>"news.qmd"),
+            ]),
+        ),
         "format" => Dict("html" => Dict(
             "css"=>["styles.css", "version-selector.css", "assets/site.css"],
             "code-annotations"=>"hover",
@@ -128,4 +147,5 @@ config = QuartoConfig(
     )
 )
 
+write_report(@__DIR__, config)
 quarto_build_site(config; root=dirname(@__DIR__), render="--render" in ARGS)

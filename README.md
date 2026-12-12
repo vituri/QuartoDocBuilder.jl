@@ -77,5 +77,6 @@ using the generator.
 
 ## Documentation
 
-See the [guides and API reference](https://vituri.github.io/QuartoDocBuilder.jl/)
+Explore the [feature showcase](https://vituri.github.io/QuartoDocBuilder.jl/dev/showcase.html),
+read the [guides and API reference](https://vituri.github.io/QuartoDocBuilder.jl/)
 or browse [the build script for this site](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl).

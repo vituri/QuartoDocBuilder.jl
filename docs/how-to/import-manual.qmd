@@ -4,6 +4,9 @@ description: "Bring over Markdown, nested navigation, docstrings and runnable ex
 order: 1
 ---
 
+Try the [imported page](../manual/selectors.qmd) to compare the Markdown source
+and the rendered result.
+
 Keep the original Markdown in `docs/src/`. Add the files to `pages` in reading
 order. Native Quarto pages can sit alongside them, with paths relative to `docs/`.
 

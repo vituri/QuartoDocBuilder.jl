@@ -1,0 +1,136 @@
+---
+title: "Feature showcase"
+description: "See how this site uses Julia and Quarto, then try the same features in your package."
+html-math-method: mathml
+---
+
+## From Julia to an interactive page
+
+On the [homepage](index.qmd#harmonics), move the slider to compare a single
+sine curve with a sum of odd harmonics. The **Julia source** tab shows the
+function that computed each curve. The **Preview** tab displays its docstring
+and output.
+
+::: {.panel-tabset}
+
+### Result
+
+The first $n$ odd harmonics give the approximation in @eq-wave.
+Each new term adds a frequency with a smaller amplitude.
+
+$$
+S_n(x) = \frac{4}{\pi} \sum_{k=1}^{n}
+\frac{\sin((2k-1)x)}{2k-1}
+$$ {#eq-wave}
+
+::: {.callout-tip collapse="true"}
+## What happens near a jump?
+
+The oscillations crowd closer to the jump as you add terms. Their peak
+overshoot persists. This is the Gibbs phenomenon.
+:::
+
+### Quarto source
+
+````markdown
+The first $n$ odd harmonics give the approximation in @eq-wave.
+
+$$
+S_n(x) = \frac{4}{\pi} \sum_{k=1}^{n}
+\frac{\sin((2k-1)x)}{2k-1}
+$$ {#eq-wave}
+
+::: {.callout-tip collapse="true"}
+## What happens near a jump?
+
+The oscillations crowd closer to the jump as you add terms.
+Their peak overshoot persists. This is the Gibbs phenomenon.
+:::
+````
+
+:::
+
+[Build the interactive homepage](how-to/homepage.qmd) or
+[customize themes, syntax colors and fonts](how-to/customize-theme.qmd).
+The [stylesheet for this site](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/assets/site.css)
+sets the colors and typography for both light and dark modes.
+
+## Explore the API {#api}
+
+{{< include _report.qmd >}}
+
+::: {.callout-note collapse="true"}
+## Generate this report for your package
+
+```julia
+using QuartoDocBuilder
+
+coverage = documentation_coverage(config.module_name)
+groups = group_objects(config.module_name, config.reference)
+```
+
+Here `config` is the [QuartoConfig](reference/QuartoConfig.qmd) for the site.
+The [report generator](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/examples/build_report.jl)
+writes a Quarto partial before each build.
+:::
+
+Use the [reference filter](reference.qmd) to find `quarto_build_site`. Open
+the result and follow **View source** to Julia. Choose
+[selectors and reference groups](how-to/organize-reference.qmd) to organize
+a large API, including [submodules](how-to/organize-reference.qmd#documenting-submodules).
+
+## Write and navigate guides
+
+Press `/` to search, or switch to reader mode on a guide to hide the sidebars.
+Each section has a linked overview and previous and next pages.
+
+- [Tutorials](tutorials.qmd) and [how-to guides](how-to.qmd) use automatic
+  section discovery, Quarto listings and the `order` field in page metadata.
+- [The imported manual](manual/selectors.qmd) uses an explicit reading order.
+  Compare the Documenter input with the rendered `@docs`, `@ref` and `@contents`.
+- [Docstring processing](explanation/docstring-processing.qmd) explains how
+  Julia headings, signatures, examples, admonitions and math become Quarto.
+- [Cross-package links](how-to/cross-package-links.qmd) connect your guide to
+  other packages. Download [this site's inventory](objects.inv) to link back.
+
+## Release a checked site
+
+Use the numbered annotations to see what each setting controls.
+
+```julia
+using MyPackage, QuartoDocBuilder
+
+quarto_build_site(MyPackage;
+    exports_only=true,
+    checkdocs=:exports,                    # <1>
+    strict=true,                           # <2>
+    version=VersionConfig(enabled=true),    # <3>
+    repo="owner/MyPackage.jl",             # <4>
+)
+```
+
+1. Check for exported symbols without docstrings.
+2. Stop the build on missing documentation, broken local page links or unresolved explicit references.
+3. Enable the version picker when a deployed `versions.json` is available.
+4. Link back to the repository for source, edits and issues.
+
+Use [Documenter doctests](how-to/import-manual.qmd#check-examples-in-docstrings)
+for docstring examples. Check external URLs separately with
+[`check_links`](reference/check_links.qmd). Both require an explicit call.
+
+[News](news.qmd) comes from `NEWS.md`. [Deploy to GitHub Pages](how-to/deploy-github-pages.qmd)
+to publish release and development sites. You can also
+[enable Giscus discussions](how-to/configure.qmd#giscus-comments) for your
+repository. This site keeps comments off.
+
+## Reproduce this site
+
+Read [the build script](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/make.jl)
+or compare [Julia and TOML settings](how-to/customize-theme.qmd#native-quarto-options).
+For a local copy, run these commands from a checkout of QuartoDocBuilder.jl.
+
+```bash
+julia --project=docs -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate()'
+julia --project=docs docs/make.jl
+quarto preview docs
+```

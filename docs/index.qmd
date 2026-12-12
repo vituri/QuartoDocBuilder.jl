@@ -41,9 +41,9 @@ Build this interactive example from a Julia function and its docstring.
 
 ::: {.qdb-path}
 
-[Reuse a Documenter manual](how-to/import-manual.qmd)
+[Explore the showcase](showcase.qmd)
 
-Reuse Markdown guides, API links and executable examples.
+Try the API index, an imported manual and native Quarto features.
 
 :::
 
@@ -61,4 +61,4 @@ Build your site automatically and keep past releases available.
 
 :::::
 
-<!-- QuartoDocBuilder: d2d012aee04866f9c0ce0ac5e68011ef1cf6b88de326c09dd733973045dd1129 -->
+<!-- QuartoDocBuilder: 8261f7cd58b942548e95c6fca1de15ed33422c30e13bda734d9d34afe5c176fb -->

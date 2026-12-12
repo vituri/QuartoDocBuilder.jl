@@ -197,3 +197,36 @@ body.quarto-dark {
 @media (min-width: 768px) {
   .qdb-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1rem, 3.2vw, 3.2rem); }
 }
+
+/* A linked figure generated from the current API groups. */
+.api-chart {
+  padding-block: .7rem;
+  border-block: 1px solid var(--qdb-line);
+  margin: 1.4rem 0;
+}
+.api-chart p {
+  display: grid;
+  grid-template-columns: minmax(12rem, 2fr) 3fr 1.8rem;
+  gap: 1rem;
+  align-items: center;
+  margin: 0;
+  padding: .32rem 0;
+  font-size: .94rem;
+}
+.api-chart a { text-decoration: none; }
+.api-chart a:hover { text-decoration: underline; }
+.api-chart strong { text-align: right; font-variant-numeric: tabular-nums; }
+.api-chart .bar { background: var(--qdb-tint); border-radius: .15rem; }
+.api-chart .bar::after {
+  display: block;
+  content: "";
+  width: var(--size);
+  height: .55rem;
+  background: var(--qdb-link);
+  border-radius: inherit;
+}
+.api-chart p:hover .bar::after { background: var(--plot-target); }
+.qdb-inline { border-left: 3px solid var(--qdb-line); padding-left: 1rem; }
+@media (max-width: 575px) {
+  .api-chart p { grid-template-columns: 1.3fr 1fr 1.3rem; gap: .5rem; }
+}
