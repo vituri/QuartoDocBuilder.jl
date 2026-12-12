@@ -128,6 +128,9 @@ function quarto_styles_from_config(config::QuartoConfig)
     # Generate CSS
     if should_apply_defaults
         css = _base_styles()
+        if !isempty(theme.font_heading)
+            css *= "\nbody { --qdb-display: $(theme.font_heading); }\n"
+        end
         # The bundled palette uses its own properties as well as Bootstrap.
         # Let the dark palette remain independent of the light foreground.
         if _has_custom_theme_scss(theme)

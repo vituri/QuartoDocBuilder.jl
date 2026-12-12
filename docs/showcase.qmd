@@ -52,8 +52,9 @@ Their peak overshoot persists. This is the Gibbs phenomenon.
 
 [Build the interactive homepage](how-to/homepage.qmd) or
 [customize themes, syntax colors and fonts](how-to/customize-theme.qmd).
-The [stylesheet for this site](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/assets/site.css)
-sets the colors and typography for both light and dark modes.
+The default theme supplies this site's typography, colors and tabs.
+The [extra stylesheet](https://github.com/vituri/QuartoDocBuilder.jl/blob/main/docs/assets/site.css)
+styles the plot, navigation and API chart.
 
 ## Explore the API {#api}
 

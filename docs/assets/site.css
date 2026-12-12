@@ -1,52 +1,9 @@
-/* The same ink, paper and type across the manual and the API. */
-:root {
-  --qdb-ink: #241e39;
-  --qdb-muted: #56516b;
-  --qdb-paper: #fcfbfe;
-  --qdb-line: #e0dbec;
-  --qdb-link: #5c3fb8;
-  --qdb-tint: #f3f0fa;
-  --plot-target: #098779;
-  --panel: #fff;
-  --display: "Bitstream Charter", Charter, Cambria, Georgia, serif;
-}
-body.quarto-dark {
-  --qdb-paper: #191723;
-  --qdb-ink: #f7f4ff;
-  --qdb-muted: #c3bfd3;
-  --qdb-line: #3e3950;
-  --qdb-link: #bfb1ff;
-  --qdb-tint: #28243b;
-  --plot-target: #5acebe;
-  --panel: #221f30;
-}
-.quarto-title h1, .qdb-lead h1, .qdb-home h2 {
-  font-family: var(--display);
-  letter-spacing: -.035em;
-}
-.qdb-home { max-width: 68rem; }
-.grid.qdb-showcase {
-  padding-top: clamp(3rem, 4.4vw, 4rem);
-  padding-bottom: clamp(2rem, 3.4vw, 3.2rem);
-}
-.qdb-lead h1 {
-  font-size: clamp(2.6rem, 5.35vw, 4.65rem);
-  text-wrap: balance;
-  line-height: 1.04;
-  letter-spacing: -.045em;
-  margin-bottom: 1.35rem;
-}
-.qdb-lead p { max-width: 38ch; font-size: clamp(1.12rem, 1.6vw, 1.3rem); }
-.qdb-lead .btn { font-size: .98rem; padding: .63rem 1.07rem; border-radius: .42rem; }
-.qdb-lead .btn-primary:after { content: " →"; margin-left: .35rem; }
-.qdb-lead .btn-outline-primary:not(:hover) { color: var(--qdb-ink); }
-.qdb-home > :not(.qdb-intro,.qdb-paths) { max-width: 43rem; }
-.qdb-home h2 { font-size: 2rem; border: 0; margin-bottom: .35rem; }
-.qdb-paths { gap: 1.3rem 3.2rem; }
-.qdb-path p:first-child a::after { margin-left: .35rem; }
-.navbar { padding-block: .54rem; }
+/* Site-specific additions to the bundled theme. */
+:root { --plot-target: #098779; --panel: #fff; }
+body.quarto-dark { --plot-target: #5acebe; --panel: #221f30; }
+
 .navbar .navbar-logo { width: 1.65rem; height: 1.65rem; max-height: none; }
-.navbar .navbar-brand { font-size: 1.12rem; }
+@media (min-width: 768px) { .navbar .navbar-brand { font-size: 1.12rem; } }
 .navbar .navbar-nav .nav-link { color: var(--qdb-ink); font-weight: 560; font-size: .91rem; }
 .navbar .navbar-nav { column-gap: .62rem; }
 @media (min-width: 992px) {
@@ -59,26 +16,7 @@ body.quarto-dark {
   .navbar .quarto-navbar-tools { gap: .28rem; }
 }
 
-/* Native Quarto tabsets, including the live docstring on the cover. */
-.panel-tabset .nav-tabs {
-  padding-inline: .35rem;
-  border-color: var(--qdb-line);
-  gap: .25rem;
-}
-.panel-tabset .nav-tabs .nav-link {
-  font-size: .94rem;
-  font-weight: 600;
-  color: var(--qdb-muted);
-  border: 0;
-  border-bottom: 2px solid transparent;
-  padding: .58rem .8rem;
-}
-.panel-tabset .nav-tabs .nav-link:is(:hover,.active) {
-  border-color: var(--qdb-link);
-  color: var(--qdb-link);
-  background: transparent;
-}
-.panel-tabset .tab-content { border-color: var(--qdb-line); border-radius: 0 0 .6rem .6rem; }
+/* The interactive Fourier example. */
 .panel-tabset.wave {
   border: 1px solid var(--qdb-line);
   border-radius: .86rem;
@@ -136,14 +74,10 @@ body.quarto-dark {
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 767px) {
-  .grid.qdb-showcase { padding-top: 2.5rem; }
-  .qdb-lead h1 { font-size: clamp(2.45rem, 11.2vw, 3.75rem); }
-  .qdb-lead .btn { padding: .6rem .85rem; font-size: .95rem; }
   .wave .tab-content { padding: .95rem; }
   .wave .tab-pane:last-child pre.sourceCode { font-size: .73rem; }
   .wave .tab-pane:last-child div.sourceCode { padding: .36rem; }
   .wave svg text { font-size: 18px; }
-  .navbar .navbar-brand { font-size: .95rem; }
 }
 
 /* Keep Quarto's own keyboard shortcut and search dialog. */
@@ -179,20 +113,6 @@ body.quarto-dark {
     padding: .05rem .32rem;
     margin-left: auto;
   }
-}
-@media (max-width: 575px) {
-  #quarto-header .navbar { padding: .38rem .7rem; }
-  #quarto-header .navbar-container { padding: 0; }
-  .navbar .navbar-toggler { margin-right: .32rem; }
-  .navbar .navbar-brand { margin-right: .21rem; }
-  .navbar .navbar-brand-container { max-width: none; }
-  .navbar .navbar-logo { width: 1.42rem; height: 1.42rem; }
-}
-@media (max-width: 354px) {
-  .navbar .navbar-brand-logo { display: none; }
-  .navbar .navbar-brand { font-size: .87rem; }
-  .qdb-lead p:last-child { gap: .5rem; }
-  .qdb-lead .btn { font-size: .9rem; padding: .56rem .57rem; }
 }
 @media (min-width: 768px) {
   .qdb-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1rem, 3.2vw, 3.2rem); }

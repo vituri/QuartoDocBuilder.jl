@@ -4,7 +4,17 @@ description: "Change colors, fonts, and appearance"
 order: 2
 ---
 
-QuartoDocBuilder supports extensive theme customization through `ThemeConfig`.
+The [default theme](../reference/ThemeConfig.qmd) gives you this site's
+serif titles, light and dark colors, responsive homepage and Quarto tabs.
+Use it with a single call.
+
+```julia
+quarto_build_site(MyPackage; render=true)
+```
+
+To add your own brand, try the [homepage example](homepage.qmd) and
+[custom colors](#custom-colors). To style one specific component, layer
+an [extra stylesheet](#native-quarto-options) over the default theme.
 
 ## Basic Theme Selection
 

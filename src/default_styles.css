@@ -1,20 +1,21 @@
 /* QuartoDocBuilder • reading and navigation */
 :root {
-  --qdb-paper: #fff;
-  --qdb-ink: #182340;
-  --qdb-muted: #53607a;
-  --qdb-link: #5141b6;
-  --qdb-line: #dfe3ef;
-  --qdb-tint: #f4f5fb;
+  --qdb-ink: #241e39;
+  --qdb-muted: #56516b;
+  --qdb-paper: #fcfbfe;
+  --qdb-line: #e0dbec;
+  --qdb-link: #5c3fb8;
+  --qdb-tint: #f3f0fa;
+  --qdb-display: "Bitstream Charter", Charter, Cambria, Georgia, serif;
   --qdb-tag: #146753;
 }
 body.quarto-dark {
-  --qdb-paper: #151a29;
-  --qdb-ink: #f0f1fe;
-  --qdb-muted: #bac1d6;
-  --qdb-link: #bbb2ff;
-  --qdb-line: #353b53;
-  --qdb-tint: #20273c;
+  --qdb-paper: #191723;
+  --qdb-ink: #f7f4ff;
+  --qdb-muted: #c3bfd3;
+  --qdb-line: #3e3950;
+  --qdb-link: #bfb1ff;
+  --qdb-tint: #28243b;
   --qdb-tag: #80dec1;
   color-scheme: dark;
 }
@@ -36,6 +37,7 @@ body {
   background: var(--qdb-paper) !important;
   border-bottom: 1px solid var(--qdb-line);
   line-height: 1.35;
+  padding-block: .54rem;
 }
 .navbar .navbar-brand {
   color: var(--qdb-ink);
@@ -69,6 +71,10 @@ nav[role="doc-toc"] { line-height: 1.4; }
 main :is(h1,h2,h3,h4,h5) { color: var(--qdb-ink); font-weight: 680; letter-spacing: -.024em; }
 main h1 { font-size: clamp(1.85rem, 3.5vw, 2.55rem); overflow-wrap: anywhere; }
 main h2 { border-bottom-color: var(--qdb-line); padding-bottom: .45rem; margin-top: 2.2rem; font-size: 1.6rem; }
+.quarto-title h1, .qdb-lead h1, .qdb-home h2 {
+  font-family: var(--qdb-display);
+  letter-spacing: -.035em;
+}
 main h3 { font-size: 1.27rem; }
 main a:not(.btn,.anchorjs-link), .page-navigation a, footer a {
   color: var(--qdb-link);
@@ -91,8 +97,29 @@ main .table > :not(caption) > * > * { padding: .73rem .65rem; border-color: var(
 main .table th { color: var(--qdb-muted); font-size: .87rem; }
 .nav-footer { background: var(--qdb-paper); color: var(--qdb-muted); border-top: 1px solid var(--qdb-line); }
 
-/* Landing page. The README returns to a prose measure below the book. */
-.qdb-home { max-width: 67rem; margin: 0 auto; }
+/* Native Quarto tabsets, including the live docstring on the cover. */
+.panel-tabset .nav-tabs {
+  padding-inline: .35rem;
+  border-color: var(--qdb-line);
+  gap: .25rem;
+}
+.panel-tabset .nav-tabs .nav-link {
+  font-size: .94rem;
+  font-weight: 600;
+  color: var(--qdb-muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: .58rem .8rem;
+}
+.panel-tabset .nav-tabs .nav-link:is(:hover,.active) {
+  border-color: var(--qdb-link);
+  color: var(--qdb-link);
+  background: transparent;
+}
+.panel-tabset .tab-content { border-color: var(--qdb-line); border-radius: 0 0 .6rem .6rem; }
+
+/* Landing page and optional preview beside the introduction. */
+.qdb-home { max-width: 68rem; margin: 0 auto; }
 .grid.qdb-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.85fr) minmax(12rem, 1fr);
@@ -103,26 +130,37 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
   margin-bottom: 2rem;
 }
 .grid.qdb-intro > div { grid-column: auto; }
-.qdb-lead h1 { font-size: clamp(2.25rem, 4.85vw, 4rem); letter-spacing: -.035em; line-height: 1.08; margin: 0 0 1rem; }
-.qdb-lead p { font-size: clamp(1.1rem, 1.8vw, 1.36rem); line-height: 1.47; color: var(--qdb-muted); max-width: 45ch; }
+.qdb-lead h1 {
+  font-size: clamp(2.25rem, 4.85vw, 4rem);
+  text-wrap: balance;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  margin: 0 0 1.35rem;
+}
+.qdb-home h2 { font-size: 2rem; border: 0; margin-bottom: .35rem; }
+.qdb-lead p { font-size: clamp(1.12rem, 1.6vw, 1.3rem); line-height: 1.47; color: var(--qdb-muted); max-width: 38ch; }
 .qdb-lead p:last-child { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 0; }
-.qdb-lead .btn { font-weight: 610; padding: .66rem 1.23rem; border-radius: .5rem; font-size: 1rem; }
+.qdb-lead .btn { font-weight: 610; padding: .63rem 1.07rem; border-radius: .42rem; font-size: .98rem; }
 .qdb-lead .btn-primary { color: var(--qdb-paper); background: var(--qdb-link); border-color: var(--qdb-link); }
-.qdb-lead .btn-outline-primary { color: var(--qdb-link); border-color: var(--qdb-line); }
+.qdb-lead .btn-primary::after { content: " →"; margin-left: .35rem; }
+.qdb-lead .btn-outline-primary { color: var(--qdb-ink); border-color: var(--qdb-line); }
 .qdb-lead .btn:hover { background: var(--qdb-ink); border-color: var(--qdb-ink); color: var(--qdb-paper); }
 .qdb-book { width: 100%; max-height: 17rem; object-fit: contain; }
-.qdb-home > :not(.qdb-intro,.qdb-paths) { max-width: 48rem; margin-inline: auto; }
+.qdb-home > :not(.qdb-intro,.qdb-paths) { max-width: 43rem; margin-inline: auto; }
 
 .grid.qdb-showcase {
+  padding-top: clamp(3rem, 4.4vw, 4rem);
+  padding-bottom: clamp(2rem, 3.4vw, 3.2rem);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
   gap: clamp(1.5rem, 4vw, 4.2rem);
 }
+.qdb-showcase .qdb-lead h1 { font-size: clamp(2.6rem, 5.35vw, 4.65rem); }
 .qdb-showcase > :last-child { min-width: 0; }
 .grid.qdb-with-paths { margin-bottom: 0; }
 .qdb-paths {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem 2.25rem;
+  gap: 1.3rem clamp(1rem, 3.2vw, 3.2rem);
   border-bottom: 1px solid var(--qdb-line);
   padding-block: 1.25rem;
   margin-bottom: 3rem;
@@ -137,7 +175,7 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
   color: var(--qdb-ink);
   margin-bottom: .2rem;
 }
-.qdb-path p:first-child a::after { content: " →"; color: var(--qdb-link); }
+.qdb-path p:first-child a::after { margin-left: .35rem; content: " →"; color: var(--qdb-link); }
 .qdb-path p:first-child a::before { content: ""; position: absolute; inset: 0; }
 .qdb-path p:first-child a:is(:hover,:focus-visible) { color: var(--qdb-link); }
 
@@ -164,18 +202,33 @@ main .table th { color: var(--qdb-muted); font-size: .87rem; }
 @media (max-width: 767px) {
   .grid.qdb-intro { display: flex; align-items: flex-start; flex-direction: column-reverse; gap: 1rem; }
   .qdb-intro > :last-child { max-width: 7rem; margin: 0; }
-  .grid.qdb-showcase { flex-direction: column; gap: 2rem; }
+  .grid.qdb-showcase { flex-direction: column; gap: 2rem; padding-top: 2.5rem; }
+  .qdb-showcase .qdb-lead h1 { font-size: clamp(2.45rem, 11.2vw, 3.75rem); }
   .qdb-showcase > :last-child { max-width: none; width: 100%; }
   .qdb-paths { grid-template-columns: 1fr; margin-bottom: 2rem; }
   .qdb-lead { min-width: 0; width: 100%; }
   .qdb-lead h1 { font-size: min(8.5vw, 3rem); }
-  .qdb-lead .btn { padding: .55rem .85rem; font-size: .95rem; }
+  .qdb-lead .btn { padding: .6rem .85rem; font-size: .95rem; }
   .qdb-group .table :is(tbody,tr,td) { display: block; }
   .qdb-group .table thead { position: absolute; clip-path: inset(50%); }
   .qdb-group .table td:first-child { width: 100%; border: 0; padding-bottom: .1rem; }
   .qdb-group .table td:last-child { padding-top: .18rem; }
   .qdb-filter { flex-wrap: wrap; }
-  .navbar .navbar-brand { font-size: 1rem; }
+  .navbar .navbar-brand { font-size: .95rem; }
+}
+@media (max-width: 575px) {
+  #quarto-header .navbar { padding: .38rem .7rem; }
+  #quarto-header .navbar-container { padding: 0; }
+  .navbar .navbar-toggler { margin-right: .32rem; }
+  .navbar .navbar-brand { margin-right: .21rem; }
+  .navbar .navbar-brand-container { max-width: calc(100% - 8rem); }
+  .navbar .navbar-logo { max-height: 1.42rem; }
+}
+@media (max-width: 354px) {
+  .navbar .navbar-brand-logo:has(+ .navbar-brand) { display: none; }
+  .navbar .navbar-brand { font-size: .87rem; }
+  .qdb-lead p:last-child { gap: .5rem; }
+  .qdb-lead .btn { font-size: .9rem; padding: .56rem .57rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
