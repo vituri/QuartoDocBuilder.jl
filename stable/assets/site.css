@@ -1,0 +1,212 @@
+/* Site-specific additions to the bundled theme. */
+:root { --plot-target: #098779; --panel: #fff; }
+body.quarto-dark { --plot-target: #5acebe; --panel: #221f30; }
+
+.navbar .navbar-logo { width: 1.65rem; height: 1.65rem; max-height: none; }
+@media (min-width: 768px) { .navbar .navbar-brand { font-size: 1.12rem; } }
+.navbar .navbar-nav .nav-link { color: var(--qdb-ink); font-weight: 560; font-size: .91rem; }
+.navbar .navbar-nav { column-gap: .62rem; }
+@media (min-width: 992px) {
+  .navbar .navbar-nav.me-auto { margin-left: auto; margin-right: .7rem !important; }
+  .navbar .version-selector-container label { position: absolute; clip-path: inset(50%); }
+  .navbar #version-selector {
+    min-width: 0; max-width: 6rem; border: none;
+    color: var(--qdb-ink); font-size: .9rem; padding-left: 0;
+  }
+  .navbar .quarto-navbar-tools { gap: .28rem; }
+}
+
+/* The interactive Fourier example. */
+.panel-tabset.wave {
+  border: 1px solid var(--qdb-line);
+  border-radius: .86rem;
+  background: var(--panel);
+  box-shadow: 0 6px 24px #32265208;
+  margin: 0;
+}
+.wave .nav-tabs {
+  padding: .08rem .64rem 0;
+  background: var(--qdb-tint);
+  border-radius: .86rem .86rem 0 0;
+}
+.wave .tab-content {
+  display: grid;
+  border: 0;
+  padding: 1.2rem 1.4rem .88rem;
+}
+.wave .tab-pane {
+  display: block;
+  grid-area: 1 / 1;
+  min-width: 0;
+  align-self: start;
+}
+.wave .tab-pane:not(.active) { visibility: hidden; }
+.wave .tab-pane p { color: var(--qdb-muted); margin-bottom: .75rem; font-size: .97rem; }
+.wave .tab-pane:first-child div.sourceCode {
+  padding: 0; margin: 0 0 .25rem; border: 0; background: transparent;
+}
+.wave .tab-pane:first-child pre.sourceCode { padding: 0; font-size: 1.06rem; font-weight: 650; }
+.wave .tab-pane:first-child pre span { color: var(--qdb-ink); }
+.wave .tab-pane:last-child div.sourceCode { margin: 0 0 1rem; }
+.wave .tab-pane:last-child p { font-weight: 600; }
+.wave svg { width: 100%; display: block; }
+.wave svg text { font-size: 14px; fill: var(--qdb-muted); }
+.wave .grid-lines { stroke: var(--qdb-line); fill: none; }
+.wave .target { stroke: var(--plot-target); stroke-dasharray: 4 4; stroke-width: 1.65; fill: none; }
+.wave .sum { stroke: var(--qdb-link); stroke-width: 2.6; stroke-linejoin: round; fill: var(--qdb-link); fill-opacity: .095; }
+.wave-control {
+  display: flex;
+  align-items: center;
+  gap: .95rem;
+  border-top: 1px solid var(--qdb-line);
+  margin-top: .65rem;
+  padding-top: .76rem;
+  font-weight: 600;
+  font-size: .91rem;
+}
+.wave-control input { min-width: 0; flex: 1; accent-color: var(--qdb-link); cursor: pointer; }
+.wave-control output {
+  color: var(--qdb-link);
+  background: var(--qdb-tint);
+  border-radius: .4rem;
+  width: 2rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .wave .tab-content { padding: .95rem; }
+  .wave .tab-pane:last-child pre.sourceCode { font-size: .73rem; }
+  .wave .tab-pane:last-child div.sourceCode { padding: .36rem; }
+  .wave svg text { font-size: 18px; }
+}
+
+/* Keep Quarto's own keyboard shortcut and search dialog. */
+@media (min-width: 1120px) {
+  .navbar #quarto-search.type-overlay { order: 3; width: auto; margin-left: .45rem; }
+  #quarto-search.type-overlay .aa-DetachedSearchButton {
+    background: var(--qdb-tint);
+    color: var(--qdb-muted);
+    border-radius: .46rem;
+    height: 2.2rem;
+    width: 8rem;
+    display: flex;
+    align-items: center;
+    gap: .42rem;
+    padding-inline: .64rem;
+    font-size: .86rem;
+  }
+  #quarto-search.type-overlay .aa-DetachedSearchButton:hover { color: var(--qdb-link); }
+  #quarto-search.type-overlay .aa-DetachedSearchButtonIcon,
+  #quarto-search.type-overlay .aa-DetachedSearchButton .aa-SubmitIcon {
+    display: block;
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  #quarto-search.type-overlay .aa-DetachedSearchButtonPlaceholder { display: inline; }
+  #quarto-search.type-overlay .aa-DetachedSearchButtonPlaceholder::before { content: "Search"; }
+  #quarto-search.type-overlay .aa-DetachedSearchButton::after {
+    content: "/";
+    font: .76rem ui-monospace, monospace;
+    background: var(--qdb-paper);
+    border: 1px solid var(--qdb-line);
+    border-radius: .22rem;
+    padding: .05rem .32rem;
+    margin-left: auto;
+  }
+}
+@media (min-width: 768px) {
+  .qdb-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1rem, 3.2vw, 3.2rem); }
+}
+
+/* A linked figure generated from the current API groups. */
+.api-chart {
+  padding-block: .7rem;
+  border-block: 1px solid var(--qdb-line);
+  margin: 1.4rem 0;
+}
+.api-chart p {
+  display: grid;
+  grid-template-columns: minmax(12rem, 2fr) 3fr 1.8rem;
+  gap: 1rem;
+  align-items: center;
+  margin: 0;
+  padding: .32rem 0;
+  font-size: .94rem;
+}
+.api-chart a { text-decoration: none; }
+.api-chart a:hover { text-decoration: underline; }
+.api-chart strong { text-align: right; font-variant-numeric: tabular-nums; }
+.api-chart .bar { background: var(--qdb-tint); border-radius: .15rem; }
+.api-chart .bar::after {
+  display: block;
+  content: "";
+  width: var(--size);
+  height: .55rem;
+  background: var(--qdb-link);
+  border-radius: inherit;
+}
+.api-chart p:hover .bar::after { background: var(--plot-target); }
+.qdb-inline { border-left: 3px solid var(--qdb-line); padding-left: 1rem; }
+@media (max-width: 575px) {
+  .api-chart p { grid-template-columns: 1.3fr 1fr 1.3rem; gap: .5rem; }
+}
+
+/* The sampling experiment runs inside Quarto's local OJS runtime. */
+.sample-lab {
+  margin: 1.5rem 0;
+  padding: 1.2rem clamp(.6rem, 2vw, 1.6rem) .85rem;
+  background: var(--panel);
+  border: 1px solid var(--qdb-line);
+  border-radius: .85rem;
+}
+.sample-lab input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--qdb-link); }
+.sample-lab svg { display: block; width: 100%; }
+.sample-lab :is(.cell, .cell-output-display, .observablehq) { margin: 0; }
+.signal-key { display: flex; gap: 1.5rem; justify-content: center; font-size: .94rem; margin: .35rem 0 1rem; }
+.signal-key span::before {
+  display: inline-block;
+  content: "";
+  vertical-align: middle;
+  border-top: 3px solid var(--qdb-link);
+  margin-right: .42rem;
+  width: 1.6rem;
+}
+.signal-key span:last-child::before { border-color: var(--plot-target); border-top-style: dashed; }
+.signal-key b { font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) {
+  .signal-key { font-size: .86rem; gap: .75rem; }
+  .signal-key span::before { width: 1rem; }
+}
+
+/* Give the two build steps and their output distinct roles in the figure. */
+#fig-build .node rect {
+  rx: 7px;
+  fill: var(--qdb-tint) !important;
+  stroke: var(--qdb-line) !important;
+}
+#fig-build .node .nodeLabel { color: var(--qdb-ink) !important; }
+#fig-build .program rect { fill: var(--qdb-link) !important; stroke: var(--qdb-link) !important; }
+#fig-build .program .nodeLabel { color: var(--qdb-paper) !important; font-weight: 600; }
+#fig-build .output rect { stroke: var(--plot-target) !important; stroke-width: 2px; }
+#fig-build .output .nodeLabel { color: var(--qdb-tag) !important; font-weight: 600; }
+#fig-build figcaption { text-align: center; }
+#fig-build .flowchart-link { stroke: var(--qdb-muted) !important; stroke-width: 1.4px !important; }
+#fig-build marker path { fill: var(--qdb-muted) !important; stroke: var(--qdb-muted) !important; }
+
+/* Each task keeps both explanations together on narrow displays. */
+.comparison table { table-layout: fixed; line-height: 1.48; font-size: .95rem; }
+.comparison :is(th,td) { overflow-wrap: anywhere; vertical-align: top; }
+.comparison :is(th,td):first-child { width: 21%; font-weight: 650; }
+.comparison table thead th { background: var(--qdb-tint); color: var(--qdb-ink); }
+.comparison tr:hover td { background: var(--qdb-tint); }
+@media (max-width: 767px) {
+  .comparison :is(table,tbody,tr,td) { display: block; width: 100%; }
+  .comparison thead { position: absolute; clip-path: inset(50%); }
+  .comparison table.table td { border: 0; padding-inline: 0; }
+  .comparison td:first-child { width: 100%; background: var(--qdb-tint); }
+  .comparison table.table td:first-child { padding: .6rem; }
+  .comparison td + td::before { display: block; font-size: .84rem; font-weight: 650; color: var(--qdb-muted); }
+  .comparison td:nth-child(2)::before { content: "QuartoDocBuilder.jl"; }
+  .comparison td:nth-child(3)::before { content: "Documenter.jl"; }
+  .comparison td:last-child { margin-bottom: .65rem; }
+}

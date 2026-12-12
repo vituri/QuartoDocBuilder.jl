@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.12.3">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>API reference – QuartoDocBuilder.jl</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./reference/default_config.html" rel="next">
+<link href="./assets/mark.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c98d46286ea6717abcfd108b4e902a4d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d4069bd8a83c40ce8469b85415ecd587.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c98d46286ea6717abcfd108b4e902a4d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-02e474dd388816c78ca25a4f58cd832f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d107b458648a6c5126a2d28442c7cd3d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-02e474dd388816c78ca25a4f58cd832f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": true,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 12,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "show-item-context": "tree",
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="version-selector.css">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="API reference – QuartoDocBuilder.jl">
+<meta property="og:description" content="Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.">
+<meta property="og:site_name" content="QuartoDocBuilder.jl">
+<meta name="twitter:title" content="API reference – QuartoDocBuilder.jl">
+<meta name="twitter:description" content="Turn docstrings, examples and guides into a searchable website for your Julia package. Start with one function call.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/mark.svg" alt="" class="navbar-logo light-content">
+    <img src="./assets/mark.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">QuartoDocBuilder.jl</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./tutorials/getting-started.html"> 
+<span class="menu-text">Get started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./showcase.html"> 
+<span class="menu-text">Showcase</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+        <li>
+    <a class="dropdown-item" href="./how-to.html">
+ <span class="dropdown-text">How-to guides</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./explanation.html">
+ <span class="dropdown-text">Under the hood</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./compare.html">
+ <span class="dropdown-text">Compare with Documenter</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="./reference.html" aria-current="page"> 
+<span class="menu-text">API</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./news.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/vituri/QuartoDocBuilder.jl" title="Source" class="quarto-navigation-tool px-1" aria-label="Source"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Jump to a group</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-configuration" id="toc-sec-configuration" class="nav-link active" data-scroll-target="#sec-configuration">Configuration</a></li>
+  <li><a href="#sec-content-selectors" id="toc-sec-content-selectors" class="nav-link" data-scroll-target="#sec-content-selectors">Content Selectors</a></li>
+  <li><a href="#sec-site-building" id="toc-sec-site-building" class="nav-link" data-scroll-target="#sec-site-building">Site Building</a></li>
+  <li><a href="#sec-docstring-processing" id="toc-sec-docstring-processing" class="nav-link" data-scroll-target="#sec-docstring-processing">Docstring Processing</a></li>
+  <li><a href="#sec-articles-news" id="toc-sec-articles-news" class="nav-link" data-scroll-target="#sec-articles-news">Articles &amp; News</a></li>
+  <li><a href="#sec-auto-linking" id="toc-sec-auto-linking" class="nav-link" data-scroll-target="#sec-auto-linking">Auto-linking</a></li>
+  <li><a href="#sec-inventories" id="toc-sec-inventories" class="nav-link" data-scroll-target="#sec-inventories">Inventories</a></li>
+  <li><a href="#sec-link-checking-versioning" id="toc-sec-link-checking-versioning" class="nav-link" data-scroll-target="#sec-link-checking-versioning">Link Checking &amp; Versioning</a></li>
+  <li><a href="#sec-github-integration" id="toc-sec-github-integration" class="nav-link" data-scroll-target="#sec-github-integration">GitHub Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">API reference</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="qdb-filter" hidden="">
+  <input type="search" class="form-control" placeholder="Filter by name, group or description" aria-label="Filter reference">
+  <select class="form-select" aria-label="Jump to a group" hidden="">
+    <option value="">Jump to a group</option>
+  </select>
+  <output aria-live="polite"></output>
+</div>
+<section id="sec-configuration" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-configuration">Configuration</h2>
+<p>Types and functions for configuring documentation generation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/default_config.html"><code>default_config</code></a></td>
+<td style="text-align: left;">Generate a configuration with sensible defaults for a module. Attempts to auto-detect repository from git remote.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/detect_repo.html"><code>detect_repo</code></a></td>
+<td style="text-align: left;">Try to detect the GitHub repository from git remote. Returns empty string if not found.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/detect_version.html"><code>detect_version</code></a></td>
+<td style="text-align: left;">Detect the current package version from Project.toml. Searches in current directory and parent directory. Returns empty string if not found.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/determine_version_segment.html"><code>determine_version_segment</code></a></td>
+<td style="text-align: left;">Determine the version segment for the URL path based on git state. Returns “dev”, “vX.Y.Z”, or “stable” depending on context.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/FooterConfig.html"><code>FooterConfig</code></a></td>
+<td style="text-align: left;">Configuration for page footer.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/get_current_branch.html"><code>get_current_branch</code></a></td>
+<td style="text-align: left;">Get the current git branch name. Returns empty string if not in a git repository.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/get_current_tag.html"><code>get_current_tag</code></a></td>
+<td style="text-align: left;">Get the current git tag if on a tagged commit. Returns empty string if not on a tag.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/get_dark_theme.html"><code>get_dark_theme</code></a></td>
+<td style="text-align: left;">Get the corresponding dark theme for a light Bootswatch theme.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/HomeConfig.html"><code>HomeConfig</code></a></td>
+<td style="text-align: left;">Customize the generated homepage. A plain-text <code>headline</code> replaces the visible site name. Set <code>preview</code> and <code>body</code> to Quarto include files relative to <code>docs/</code> to replace …</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/HomeLink.html"><code>HomeLink</code></a></td>
+<td style="text-align: left;">A shortcut below the homepage introduction. Use a path relative to <code>docs/</code> or an absolute URL. The title and description accept inline Markdown.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/is_release_tag.html"><code>is_release_tag</code></a></td>
+<td style="text-align: left;">Check if current git state is a release tag (v<em>.</em>.*)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/load_config.html"><code>load_config</code></a></td>
+<td style="text-align: left;">Load configuration from a TOML file. Returns <code>nothing</code> if the file doesn’t exist.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/merge_config.html"><code>merge_config</code></a></td>
+<td style="text-align: left;">Merge two configurations, with <code>overrides</code> taking precedence for any field that differs from its default constructor value. Useful for combining file-based config with pr…</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/NavbarItem.html"><code>NavbarItem</code></a></td>
+<td style="text-align: left;">Configuration for navbar items.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/QuartoConfig.html"><code>QuartoConfig</code></a></td>
+<td style="text-align: left;">Main configuration struct for QuartoDocBuilder.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/QuartoDocBuilder.html"><code>QuartoDocBuilder</code></a></td>
+<td style="text-align: left;">A Julia package for building documentation websites using Quarto, inspired by R’s pkgdown package and Documenter.jl.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/ReferenceGroup.html"><code>ReferenceGroup</code></a></td>
+<td style="text-align: left;">Configuration for a reference section group.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/SectionConfig.html"><code>SectionConfig</code></a></td>
+<td style="text-align: left;">Configuration for a navbar section (supports multiple dropdowns).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/ThemeConfig.html"><code>ThemeConfig</code></a></td>
+<td style="text-align: left;">Configuration for theming and appearance.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/validate_config.html"><code>validate_config</code></a></td>
+<td style="text-align: left;">Validate a configuration struct. Returns true if valid. Prints warnings for any issues found.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/VersionConfig.html"><code>VersionConfig</code></a></td>
+<td style="text-align: left;">Configuration for multi-version documentation.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-content-selectors" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-content-selectors">Content Selectors</h2>
+<p>pkgdown-style helpers for organizing reference pages by matching function names.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/apply_selector.html"><code>apply_selector</code></a></td>
+<td style="text-align: left;">Apply a selector to filter a vector of symbols.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/auto_group_objects.html"><code>auto_group_objects</code></a></td>
+<td style="text-align: left;">Automatically group objects by type (functions, types, constants). Used as fallback when no custom grouping is specified.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/autodocs_group.html"><code>autodocs_group</code></a></td>
+<td style="text-align: left;">Create a ReferenceGroup that automatically includes all documented symbols from a module. Similar to Documenter.jl’s <span class="citation" data-cites="autodocs">@autodocs</span> macro.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/check_missing_docstrings.html"><code>check_missing_docstrings</code></a></td>
+<td style="text-align: left;">Check for exported symbols that are missing documentation. Returns a list of undocumented symbols.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/contains.html"><code>contains</code></a></td>
+<td style="text-align: left;">Create a selector that matches symbols containing <code>substring</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/documentation_coverage.html"><code>documentation_coverage</code></a></td>
+<td style="text-align: left;">Calculate documentation coverage statistics for a module.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/ends_with.html"><code>ends_with</code></a></td>
+<td style="text-align: left;">Create a selector that matches symbols ending with <code>suffix</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/filter_objects.html"><code>filter_objects</code></a></td>
+<td style="text-align: left;">Filter module objects using a list of selectors. Applies selectors in order and returns unique matches.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/group_objects.html"><code>group_objects</code></a></td>
+<td style="text-align: left;">Group module objects according to ReferenceGroup specifications. Returns a vector of (group, symbols) pairs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/has_docstring.html"><code>has_docstring</code></a></td>
+<td style="text-align: left;">Create a selector that matches symbols with documentation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/is_const_symbol.html"><code>is_const_symbol</code></a></td>
+<td style="text-align: left;">Create a selector that matches constant symbols.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/is_exported.html"><code>is_exported</code></a></td>
+<td style="text-align: left;">Create a selector that matches exported symbols.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/is_function_symbol.html"><code>is_function_symbol</code></a></td>
+<td style="text-align: left;">Create a selector that matches function symbols.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/is_type_symbol.html"><code>is_type_symbol</code></a></td>
+<td style="text-align: left;">Create a selector that matches type/struct symbols.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/matches.html"><code>matches</code></a></td>
+<td style="text-align: left;">Create a selector that matches symbols against a regex pattern.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/parse_content_selector.html"><code>parse_content_selector</code></a></td>
+<td style="text-align: left;">Parse a content selector string into a selector function or symbol.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/reference_page_names.html"><code>reference_page_names</code></a></td>
+<td style="text-align: left;">Compute a collision-safe per-page file name for each documented binding.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/starts_with.html"><code>starts_with</code></a></td>
+<td style="text-align: left;">Create a selector that matches symbols starting with <code>prefix</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-site-building" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-site-building">Site Building</h2>
+<p>Core functions for generating documentation sites.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_build_refpage.html"><code>quarto_build_refpage</code></a></td>
+<td style="text-align: left;">Write a searchable API index grouped by binding kind.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_build_refpage_grouped.html"><code>quarto_build_refpage_grouped</code></a></td>
+<td style="text-align: left;">Write the API index using <a href="./reference/ReferenceGroup.html"><code>ReferenceGroup</code></a> selectors. Remaining entries appear under Other.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_build_site.html"><code>quarto_build_site</code></a></td>
+<td style="text-align: left;">Generate a Quarto project in <code>root/docs</code>. Set <code>render=true</code> to run the Quarto CLI and produce HTML in the same call. Returns the absolute project or output path.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_git_ignore.html"><code>quarto_git_ignore</code></a></td>
+<td style="text-align: left;">Add missing Quarto build artifacts to <code>docs/.gitignore</code>, retaining user rules.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_index.html"><code>quarto_index</code></a></td>
+<td style="text-align: left;">Generate the index.qmd file from README.md with proper YAML front matter.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_rebuild_all.html"><code>quarto_rebuild_all</code></a></td>
+<td style="text-align: left;">Rebuild the entire documentation site, overwriting existing files.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_rebuild_reference.html"><code>quarto_rebuild_reference</code></a></td>
+<td style="text-align: left;">Refresh the API index, pages, cross-references, inventory and matching sidebar.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_styles_from_config.html"><code>quarto_styles_from_config</code></a></td>
+<td style="text-align: left;">Generate CSS/SCSS files based on configuration.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_yaml_from_config.html"><code>quarto_yaml_from_config</code></a></td>
+<td style="text-align: left;">Write <code>docs/_quarto.yml</code>. Use <code>config.quarto</code> to override any nested Quarto option, including search, code folding, branding, language or extra resources.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-docstring-processing" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-docstring-processing">Docstring Processing</h2>
+<p>Functions for extracting and formatting Julia docstrings to Quarto format.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/get_objects_from_module.html"><code>get_objects_from_module</code></a></td>
+<td style="text-align: left;">Get all documented objects from a module using Base.Docs.meta(). Returns a vector of Docs.Binding objects (preserving module context).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_callout_block.html"><code>quarto_callout_block</code></a></td>
+<td style="text-align: left;">Create a callout block with the string <code>s</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_doc.html"><code>quarto_doc</code></a></td>
+<td style="text-align: left;">Build the documentation for a binding or value <code>b</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_doc_page.html"><code>quarto_doc_page</code></a></td>
+<td style="text-align: left;">Given a symbol or binding <code>s</code>, write its .qmd doc into the folder <code>dir</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_doc_short.html"><code>quarto_doc_short</code></a></td>
+<td style="text-align: left;">Create a short reference-index entry for a binding or value <code>b</code>. Used by <a href="./reference/quarto_build_refpage.html"><code>quarto_build_refpage</code></a> to build the reference index.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_format.html"><code>quarto_format</code></a></td>
+<td style="text-align: left;">Format a block of markdown code to Quarto.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-articles-news" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-articles-news">Articles &amp; News</h2>
+<p>Article discovery and changelog generation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/ArticleInfo.html"><code>ArticleInfo</code></a></td>
+<td style="text-align: left;">Information about a discovered article.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/create_article_template.html"><code>create_article_template</code></a></td>
+<td style="text-align: left;">Create a template article file.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/create_news_template.html"><code>create_news_template</code></a></td>
+<td style="text-align: left;">Create a template NEWS.md file.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/detect_get_started.html"><code>detect_get_started</code></a></td>
+<td style="text-align: left;">Find a “Get Started” article by looking for files matching common naming patterns.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/discover_articles.html"><code>discover_articles</code></a></td>
+<td style="text-align: left;">Auto-discover .qmd article files in the specified directory. Returns paths relative to the docs directory.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/discover_articles_recursive.html"><code>discover_articles_recursive</code></a></td>
+<td style="text-align: left;">Recursively discover .qmd article files in the specified directory and subdirectories.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/get_article_info.html"><code>get_article_info</code></a></td>
+<td style="text-align: left;">Extract metadata from an article file.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/get_article_order.html"><code>get_article_order</code></a></td>
+<td style="text-align: left;">Extract the order from an article’s YAML frontmatter. Returns 999 as default if not specified.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/get_article_title.html"><code>get_article_title</code></a></td>
+<td style="text-align: left;">Extract the title from an article’s YAML frontmatter or first header.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/has_news.html"><code>has_news</code></a></td>
+<td style="text-align: left;">Check if a NEWS.md file exists.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/linkify_github_refs.html"><code>linkify_github_refs</code></a></td>
+<td style="text-align: left;">Convert GitHub references in text to clickable links.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/news_summary.html"><code>news_summary</code></a></td>
+<td style="text-align: left;">Get a brief summary of the latest version from NEWS.md. Useful for including in the README or homepage.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/NewsVersion.html"><code>NewsVersion</code></a></td>
+<td style="text-align: left;">Represents a version entry in NEWS.md.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/parse_news.html"><code>parse_news</code></a></td>
+<td style="text-align: left;">Parse NEWS.md into structured version entries.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_news_page.html"><code>quarto_news_page</code></a></td>
+<td style="text-align: left;">Generate a formatted changelog page from NEWS.md.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-auto-linking" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-auto-linking">Auto-linking</h2>
+<p>Automatic cross-reference linking in documentation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/autolink_external.html"><code>autolink_external</code></a></td>
+<td style="text-align: left;">Add links to external package documentation, resolving every reference through the package’s Sphinx <a href="./reference/Inventory.html"><code>Inventory</code></a>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/autolink_references.html"><code>autolink_references</code></a></td>
+<td style="text-align: left;">Convert function references in backticks to hyperlinks.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/build_reference_index.html"><code>build_reference_index</code></a></td>
+<td style="text-align: left;">Build a lookup table mapping function names to their reference page URLs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/clear_external_docs.html"><code>clear_external_docs</code></a></td>
+<td style="text-align: left;">Clear all registered external documentation URLs and inventories.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/create_reference_report.html"><code>create_reference_report</code></a></td>
+<td style="text-align: left;">Generate a report of all documented functions and their reference URLs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/ExternalDocsRegistry.html"><code>ExternalDocsRegistry</code></a></td>
+<td style="text-align: left;">Registry of external package documentation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/ExternalRef.html"><code>ExternalRef</code></a></td>
+<td style="text-align: left;">Represents a reference to an external package’s documentation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/find_undefined_references.html"><code>find_undefined_references</code></a></td>
+<td style="text-align: left;">Find all backtick-quoted identifiers that don’t have documentation. Useful for identifying missing documentation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/get_external_docs_url.html"><code>get_external_docs_url</code></a></td>
+<td style="text-align: left;">Get the base documentation URL for an external package.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/link_julia_docs.html"><code>link_julia_docs</code></a></td>
+<td style="text-align: left;">Add links to Julia Base documentation for common types and functions.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/list_external_docs.html"><code>list_external_docs</code></a></td>
+<td style="text-align: left;">List all registered external documentation URLs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/parse_external_ref.html"><code>parse_external_ref</code></a></td>
+<td style="text-align: left;">Parse an external reference string like “DataFrames.DataFrame”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/ReferenceIndex.html"><code>ReferenceIndex</code></a></td>
+<td style="text-align: left;">Index of function names to their documentation URLs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/register_common_packages.html"><code>register_common_packages</code></a></td>
+<td style="text-align: left;">Register common Julia packages with their documentation URLs. Includes DataFrames, Plots, Makie, Flux, JuMP, and more.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/register_external_docs.html"><code>register_external_docs</code></a></td>
+<td style="text-align: left;">Register an external package’s documentation for cross-referencing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/resolve_external_ref.html"><code>resolve_external_ref</code></a></td>
+<td style="text-align: left;">Resolve an external reference to its documentation URL using the package’s Sphinx <a href="./reference/Inventory.html"><code>Inventory</code></a>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/resolve_reference.html"><code>resolve_reference</code></a></td>
+<td style="text-align: left;">Resolve a function name to its documentation URL.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-inventories" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-inventories">Inventories</h2>
+<p>Sphinx objects.inv read/write for cross-package linking.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/generate_inventory.html"><code>generate_inventory</code></a></td>
+<td style="text-align: left;">Build an <a href="./reference/Inventory.html"><code>Inventory</code></a> describing every documented binding in <code>mod</code>, matching the page layout produced by QuartoDocBuilder: each documented name <code>&lt;name&gt;</code> maps to th…</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/Inventory.html"><code>Inventory</code></a></td>
+<td style="text-align: left;">An in-memory representation of a Sphinx <code>objects.inv</code> inventory.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/InventoryItem.html"><code>InventoryItem</code></a></td>
+<td style="text-align: left;">A single entry in a Sphinx <code>objects.inv</code> inventory.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/load_inventory.html"><code>load_inventory</code></a></td>
+<td style="text-align: left;">Load a Sphinx <code>objects.inv</code> inventory from <code>source</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/resolve_inventory.html"><code>resolve_inventory</code></a></td>
+<td style="text-align: left;">Resolve an object <code>name</code> against <code>inv</code>, returning a full URL (the inventory’s <code>root_url</code> joined with the item URI) or <code>nothing</code> if not found.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/write_inventory.html"><code>write_inventory</code></a></td>
+<td style="text-align: left;">Write <code>inv</code> to <code>path</code> in the Sphinx <code>objects.inv</code> version-2 format: a four-line plain-text header followed by a zlib-compressed body. Returns <code>path</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-link-checking-versioning" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-link-checking-versioning">Link Checking &amp; Versioning</h2>
+<p>Utilities for validating docs links and managing multi-version documentation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/check_internal_links.html"><code>check_internal_links</code></a></td>
+<td style="text-align: left;">Check internal/relative links in documentation files. Verifies that referenced files exist.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/check_link.html"><code>check_link</code></a></td>
+<td style="text-align: left;">Check if a URL is accessible.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/check_links.html"><code>check_links</code></a></td>
+<td style="text-align: left;">Check all links in documentation files.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/extract_links.html"><code>extract_links</code></a></td>
+<td style="text-align: left;">Extract all URLs from markdown text.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/extract_links_from_file.html"><code>extract_links_from_file</code></a></td>
+<td style="text-align: left;">Extract all URLs from a file with line numbers.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/format_linkcheck_report.html"><code>format_linkcheck_report</code></a></td>
+<td style="text-align: left;">Format a link check report as markdown.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/generate_versions_manifest.html"><code>generate_versions_manifest</code></a></td>
+<td style="text-align: left;">Generate or update the versions.json manifest file.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/LinkCheckReport.html"><code>LinkCheckReport</code></a></td>
+<td style="text-align: left;">Summary report of link checking results.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/LinkCheckResult.html"><code>LinkCheckResult</code></a></td>
+<td style="text-align: left;">Result of checking a single link.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/read_versions_manifest.html"><code>read_versions_manifest</code></a></td>
+<td style="text-align: left;">Read existing versions from a versions.json manifest file.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/write_version_selector_assets.html"><code>write_version_selector_assets</code></a></td>
+<td style="text-align: left;">Write the version selector JavaScript and CSS files to the docs directory.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-github-integration" class="level2 qdb-group">
+<h2 class="qdb-group anchored" data-anchor-id="sec-github-integration">GitHub Integration</h2>
+<p>CI/CD workflow generation and deployment helpers.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_docs_project_toml.html"><code>quarto_docs_project_toml</code></a></td>
+<td style="text-align: left;">Generate a docs/Project.toml for the documentation environment.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_github_action.html"><code>quarto_github_action</code></a></td>
+<td style="text-align: left;">Generate a GitHub Actions workflow for building and deploying documentation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_github_action_simple.html"><code>quarto_github_action_simple</code></a></td>
+<td style="text-align: left;">Generate a simpler GitHub Actions workflow using gh-pages branch deployment. This is the traditional approach that doesn’t require GitHub Pages configuration.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_github_action_versioned.html"><code>quarto_github_action_versioned</code></a></td>
+<td style="text-align: left;">Generate a GitHub Actions workflow for building and deploying versioned documentation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/quarto_makejl_template.html"><code>quarto_makejl_template</code></a></td>
+<td style="text-align: left;">Generate a docs/make.jl template file.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./reference/quarto_setup_instructions.html"><code>quarto_setup_instructions</code></a></td>
+<td style="text-align: left;">Return setup instructions for GitHub Pages deployment.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./reference/setup_documentation.html"><code>setup_documentation</code></a></td>
+<td style="text-align: left;">One-stop setup for documentation infrastructure.</td>
+</tr>
+</tbody>
+</table>
+<script>
+// Keep the index usable as plain linked tables with JavaScript disabled.
+document.addEventListener("DOMContentLoaded", () => {
+  const filter = document.querySelector(".qdb-filter");
+  const sections = [...document.querySelectorAll("section.qdb-group")];
+  if (!filter || !sections.length) return;
+
+  const input = filter.querySelector("input");
+  const jump = filter.querySelector("select");
+  const toc = document.querySelector("#TOC");
+  const groups = sections.map(section => {
+    const title = section.querySelector("h2").textContent.trim();
+    const option = new Option(title, section.id);
+    jump.add(option);
+    return {
+      section, option,
+      link: toc?.querySelector('a[href$="#' + section.id + '"]')?.closest("li"),
+      rows: [...section.querySelectorAll("tbody tr")].map(row => ({
+        row, text: (title + " " + row.textContent).toLowerCase()
+      }))
+    };
+  });
+
+  // Use a compact group picker only when Quarto hides the table of contents.
+  const layout = () => {
+    jump.hidden = jump.disabled || groups.length < 2 || !!toc?.getClientRects().length;
+  };
+  jump.addEventListener("change", () => {
+    if (jump.value) window.location.hash = jump.value;
+    jump.value = "";
+  });
+  window.addEventListener("resize", layout);
+  const update = () => {
+    const words = input.value.toLowerCase().trim().split(/\s+/);
+    let total = 0;
+    for (const {section, link, option, rows} of groups) {
+      let count = 0;
+      for (const {row, text} of rows) {
+        row.hidden = !words.every(word => text.includes(word));
+        if (!row.hidden) count++;
+      }
+      section.hidden = !count;
+      option.hidden = !count;
+      option.disabled = !count;
+      if (link) link.hidden = !count;
+      total += count;
+    }
+    jump.disabled = !total;
+    if (toc) toc.hidden = !total;
+    filter.querySelector("output").value = total === 1 ? "1 entry" : total + " entries";
+    layout();
+  };
+  input.addEventListener("input", update);
+  filter.hidden = false;
+  update();
+});
+</script>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/vituri\.github\.io\/QuartoDocBuilder\.jl\/v0\.5\.0\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            plugins: [hideOnEscAndFocusOut],
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./reference/default_config.html" class="pagination-link" aria-label="default_config">
+        <span class="nav-page-text">default_config</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Developed by <a href="https://github.com/vituri">G. Vituri</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://github.com/vituri/QuartoDocBuilder.jl">QuartoDocBuilder.jl</a></p>
+</div>
+  </div>
+</footer>
+<script src="./version-selector.js"></script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
